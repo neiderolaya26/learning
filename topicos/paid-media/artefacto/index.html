@@ -122,7 +122,7 @@ input[type=range]{accent-color:var(--accent);max-width:100%}
 
 <header class="top">
   <div class="wrap">
-    <div class="brand">Tópicos Paid Media<small>edición 23 nov 2026</small></div>
+    <div class="brand">Tópicos Paid Media<small>edición 30 nov 2026</small></div>
     <nav class="tabs" aria-label="Secciones">
       <a href="#informe" data-view="informe">Informe</a>
       <a href="#quices" data-view="quices">Quices</a>
@@ -135,8 +135,8 @@ input[type=range]{accent-color:var(--accent);max-width:100%}
 
 <section id="v-informe" data-panel="informe">
   <h1>Cuatro lecturas de la semana</h1>
-  <p class="lede">Lo más útil publicado entre el 16 y el 23 de noviembre de 2026 sobre dónde calibrar un puntaje en un embudo, cómo tomar prestado de experimentos pasados, cuánto vale de verdad una tasa de match y cómo salir del arranque en frío en auto-puja. Cada tarjeta empieza con un contexto previo y termina con un resumen ampliado, ambos desplegables.</p>
-  <div class="meta"><span>arXiv: 5 listados (17 a 23 nov) + 17 búsquedas en la API</span><span>362 títulos · 19 resúmenes · 4 textos completos</span><span>PyPI: PyMC-Marketing 1.5.0, Meridian 2.2.1, EconML 0.17.1 (notas sin leer)</span><span>GitHub inaccesible (403) · sin revisar: revistas, SSRN, blogs</span></div>
+  <p class="lede">Lo más útil publicado entre el 23 y el 30 de noviembre de 2026 sobre qué debe medir un experimento corto para estimar efectos de largo plazo, dónde pierden valor los agentes que pujan, cuánto del efecto de lanzamiento ve un A/B con red y cómo llegan los anuncios a los agentes por MCP. Cada tarjeta empieza con un contexto previo y termina con un resumen ampliado, ambos desplegables.</p>
+  <div class="meta"><span>arXiv: 5 listados (24 a 30 nov) + 16 búsquedas en la API</span><span>471 títulos · 21 resúmenes · 4 textos completos</span><span>PyPI: Meridian 2.2.2 (notas sin leer)</span><span>GitHub inaccesible (403) · sin revisar: revistas, SSRN, blogs</span></div>
   <div class="legend">Cómo leer la evidencia:
     <span class="tag t-med">MEDIDO</span> resultado reportado por los autores
     <span class="tag t-aut">AUTORES</span> interpretación de los autores
@@ -146,171 +146,171 @@ input[type=range]{accent-color:var(--accent);max-width:100%}
   <div class="stack">
     <article class="piece">
       <div class="piece-head"><span class="rank">1</span>
-        <h2><a href="https://arxiv.org/abs/2611.22595" target="_blank" rel="noopener">Lost in the Funnel: Selection-Induced Miscalibration in Ranking and Decision Systems</a></h2>
-        <div class="byline">Aditya Somani, Rahul Ragesh, Vikas Joshi y Amit Singh (Microsoft Ads) · v1, 17 nov 2026 · en revisión</div>
+        <h2><a href="https://arxiv.org/abs/2611.30599" target="_blank" rel="noopener">What Should an Experiment Measure? Combining a Short-Term Experiment with Confounded Observational Data to Identify Long-Term Treatment Effects</a></h2>
+        <div class="byline">Kentaro Kawato (Graduate School of Economics, University of Tokyo) · v1, 23 nov 2026 · econ.EM</div>
       </div>
-      <div class="chips"><span class="chip topic">Calibración y subastas</span><span class="chip">Sin código</span><span class="chip">Datos públicos</span></div>
-      <details class="more ctx"><summary>Contexto previo: calibración a lo largo de un embudo de decisión</summary><div class="body">
-<p><b>1.</b> <b>Qué es:</b> un puntaje está calibrado (<i>calibration</i>) cuando sus probabilidades coinciden con las frecuencias: entre los casos con 0,6, alrededor del 60 % resulta positivo; E[Y | S] = S. Importa cuando el número se usa para pujar, fijar un umbral o mezclar señales.</p>
-<p><b>2.</b> <b>De qué se compone:</b> un puntaje S, un resultado Y, el residuo R = Y − S, tramos (<i>bins</i>) del puntaje y una curva de fiabilidad. El error de calibración esperado (<i>expected calibration error</i>, ECE) promedia por tramo la diferencia en valor absoluto entre tasa observada y puntaje medio. En un sistema real el puntaje cruza un embudo: modelo → filtros → reordenamiento → reglas → subasta.</p>
-<p><b>3.</b> <b>Cómo se ha trabajado:</b> se recalibra una vez en la salida del modelo con Platt o con regresión isotónica (Zadrozny y Elkan, 2002). McMahan y Muralidharan (2012) mostraron que recalibrar con las impresiones ganadoras puede ciclar. En crédito, el problema hermano es la inferencia de rechazados.</p>
-<p><b>4.</b> <b>Dónde está la dificultad:</b> la calibración es del puntaje <b>y</b> de la población. Si un filtro posterior usa información que predice Y más allá de S, los sobrevivientes dejan de estar calibrados aunque el modelo lo esté. Los errores de signo contrario se cancelan en un promedio global.</p>
-<p><b>5.</b> <b>Ejemplo intuitivo (números ilustrativos):</b> en el tramo 0,20 hay 500 candidatos y 100 positivos. Una regla de fraude que mira otra señal deja pasar 100, con solo 10 positivos: tasa real 10 % frente a 20 % prometido, justo donde se decide.</p>
-<p><b>6.</b> <b>Conexión:</b> el paper descompone ese error por fronteras del embudo y propone recalibrar donde se usa el puntaje; es preguntarse si el score está calibrado sobre quienes llegan al corte.</p>
+      <div class="chips"><span class="chip topic">Efectos de largo plazo y LTV</span><span class="chip">Código anunciado</span><span class="chip">Datos públicos</span></div>
+      <details class="more ctx"><summary>Contexto previo: efectos de largo plazo con experimentos cortos</summary><div class="body">
+<p><b>1.</b> <b>Qué es:</b> un efecto de largo plazo (<i>long-term treatment effect</i>) es el cambio causal en un resultado que tarda meses o años en verse: el LTV a 24 meses, el default a 12 meses o la retención anual. Los experimentos de growth duran semanas, así que casi nunca lo observan.</p>
+<p><b>2.</b> <b>De qué se compone:</b> un tratamiento T, covariables previas X, un resultado de largo plazo Y y mediciones intermedias tomadas después del tratamiento. Hay dos fuentes: un <b>experimento</b> corto, sin sesgo de selección pero sin Y, y <b>datos observacionales</b> históricos, con Y pero con selección por cosas que no quedaron registradas.</p>
+<p><b>3.</b> <b>Cómo se ha trabajado:</b> la vía clásica es el sustituto (<i>surrogate</i>), formalizado en bioestadística con el criterio de Prentice (1989). Athey, Chetty, Imbens y Kang (working paper de 2019) propusieron el índice sustituto (<i>surrogate index</i>): predecir Y con variables cortas en el histórico y aplicar la predicción al experimento. Una variante de Athey, Chetty e Imbens supone "no confusión latente": a igual resultado corto, tratados y no tratados del histórico son comparables. En marketing se usan proxies como el valor del primer mes.</p>
+<p><b>4.</b> <b>Dónde está la dificultad:</b> esos métodos piden que la misma variable corta esté en ambas fuentes y que, condicionando en ella, desaparezca la selección. Si el histórico solo tiene una versión <b>gruesa</b> y ruidosa de lo que guió la selección, queda sesgo.</p>
+<p><b>5.</b> <b>Ejemplo intuitivo (números ilustrativos):</b> una fintech dio una oferta de cupo a clientes que el analista veía "solventes", con información que no guardó; solo quedó la banda de buró (3 niveles). Dentro de cada banda, los que recibieron la oferta tenían más capacidad de pago real, así que su default (4 %) frente a los otros (7 %) exagera el efecto de la oferta.</p>
+<p><b>6.</b> <b>Conexión:</b> el paper dice qué debe medir el experimento corto para corregir ese sesgo: la misma medida gruesa más una detallada. Es el puente entre una prueba de adquisición de cuatro semanas y la calidad crediticia del cliente que llega.</p>
       </div></details>
       <dl class="facts">
-        <div><dt>Qué cambia</dt><dd>Descompone el sesgo de los sobrevivientes de una frontera en error heredado (E), cambio de composición (C) y desplazamiento residual dentro de tramos (W). Da condiciones para que la calibración sobreviva y propone FAR (<i>Funnel-Aware Recalibration</i>): ajustar un isotónico sobre los sobrevivientes de la frontera donde se decide.</dd></div>
-        <div><dt>Por qué importa</dt><dd>Todo puntaje que fija umbrales, pujas o mezclas (pCVR para pujar a CPA, score para el corte) debe estar calibrado donde se usa, no donde se produce.</dd></div>
-        <div><dt>Evidencia y limitaciones</dt><dd><span class="tag t-med">MEDIDO</span> El ECE sube de 156–185 pb en la salida del modelo a 784–809 antes de la subasta, y W explica casi todo. En un A/B de 20 días, FAR baja ese ECE 60–71 %, el CTR sube 1,0–2,0 % y el RPM no cambia de forma significativa. <span class="tag t-aut">AUTORES</span> FAR se debe reajustar periódicamente. <span class="tag t-inf">INFERENCIA</span> El objetivo es relevancia juzgada, no clic, y los datos adaptados aún no se publican.</dd></div>
-        <div><dt>Experimento sugerido</dt><dd>Con 1 millón de filas de Criteo Attribution, entrena S (clic) con las variables categóricas y calíbralo con isotónica; entrena un selector D (conversión) con todas las variables y conserva el 10 % superior. Baseline: isotónico en toda la población. Tratamiento: FAR en la mitad de los sobrevivientes. Métricas: ECE con 50 tramos de igual masa, sesgo con signo y descomposición E, C y W en la otra mitad.</dd></div>
+        <div><dt>Qué cambia</dt><dd>Plantea la combinación de datos como un problema de diseño: el experimento debe (1) recoger la misma medición gruesa M que el histórico, (2) medir la característica S con el detalle justo para eliminar la confusión y (3) no distinguir más niveles de S que los que M puede separar. Identifica el efecto resolviendo dos problemas inversos lineales y propone un estimador con la función de influencia eficiente y penalización de Tikhonov.</dd></div>
+        <div><dt>Por qué importa</dt><dd>Da una regla de diseño para pruebas cortas cuyo objetivo real es un resultado lento, como el default o el LTV.</dd></div>
+        <div><dt>Evidencia y limitaciones</dt><dd><span class="tag t-med">MEDIDO</span> En simulaciones discretas con 8.000 observaciones por fuente, sesgo 0,000 y cobertura 92,8 %, frente a 1,550 y 0,0 % del método con la medida gruesa (ESC). En Job Corps, cobertura de 92,4–93,6 % frente a 66,3–77,0 % de ESC. <span class="tag t-aut">AUTORES</span> Requiere completitud y dos restricciones de exclusión. <span class="tag t-inf">INFERENCIA</span> Con 1.000 observaciones su RMSE es mucho peor que el de ESC.</dd></div>
+        <div><dt>Experimento sugerido</dt><dd>En numpy, simula S de tres niveles, una banda gruesa M con matriz de confusión conocida, selección observacional que depende de S y un default Y. Baseline: ajustar por M en el histórico. Tratamiento: resolver el sistema 3 × 3 del paper con la tabla (S, M) del experimento. Métricas: sesgo, RMSE y cobertura en 1.000 réplicas con n = 2.000 y 8.000.</dd></div>
       </dl>
-      <div class="res"><b>Código y datos.</b> Sin código; anuncian datos adaptados y pipeline. Datos públicos: <a href="https://kuairand.com/" target="_blank" rel="noopener">KuaiRand-1K</a> y <a href="https://ailab.criteo.com/criteo-attribution-modeling-bidding-dataset/" target="_blank" rel="noopener">Criteo Attribution</a> (ambos responden).</div>
-      <section class="aplica" aria-label="Cómo lo aplicas tú"><h4>Cómo lo aplicas tú <span class="ver">Adoptar ya</span></h4><p>Es un chequeo barato que cambia dónde mides la calibración y conecta con tu pendiente de sesgo de selección.</p><ul><li><strong>Lo que ya sabes que te sirve:</strong> Calibración y recalibración (tu LightGBM recalibrado en <code>credit-risk-agent-lab</code>), Brier y curvas de fiabilidad, cortes por utilidad esperada, PSI y el sesgo de entrenar solo con aprobados. E + C + W es contabilidad de promedios ponderados, como explicar un cambio de PD de cartera por mezcla y por desempeño.</li><li><strong>Lo nuevo para ti:</strong> Pensar la calibración por fronteras de un embudo, la condición Cov(R, A | S) = 0 y el uso de etiquetas previas a la exposición para medir candidatos nunca mostrados. Esfuerzo bajo.</li><li><strong>Dónde lo aplicas:</strong> En tu trabajo, si una regla de fraude, una política comercial o un segundo modelo filtra después del score y antes del corte. En <code>credit-risk-agent-lab</code>, sobre los casos que pasan las reglas duras y el comité del agente; en <code>growth-marketing-agent</code>, sobre el valor por lead si luego filtras leads.</li><li><strong>Primer paso (≤ 2 h):</strong> En el conjunto de prueba de Lending Club, usa una regla dura del agente como selector, calcula ECE y E, C y W en los sobrevivientes y, si W no es cero, ajusta un isotónico en una mitad y evalúalo en la otra.</li></ul></section>
+      <div class="res"><b>Código y datos.</b> Código en R anunciado en el material suplementario de <a href="https://kkawato.github.io/" target="_blank" rel="noopener">kkawato.github.io</a> (la página responde; no encontré el material). Datos: estudio público de Job Corps, en el paquete de R <code>causalweight</code>.</div>
+      <section class="aplica" aria-label="Cómo lo aplicas tú"><h4>Cómo lo aplicas tú <span class="ver">Probar en el lab</span></h4><p>El caso discreto es barato de simular y la regla de diseño es útil, pero el estimador es inestable con muestras chicas.</p><ul><li><strong>Lo que ya sabes que te sirve:</strong> El sesgo de entrenar solo con aprobados en <code>credit-risk-agent-lab</code>, las ventanas de desempeño y la definición de default, la econometría con variables instrumentales y el error de medición. El problema inverso es un IV no paramétrico: M hace de instrumento y S de variable endógena.</li><li><strong>Lo nuevo para ti:</strong> La identificación por completitud, los estimadores por series con Tikhonov y la función de influencia eficiente. El caso discreto (una matriz invertible) se entiende en una tarde; el continuo requiere más.</li><li><strong>Dónde lo aplicas:</strong> En tu trabajo, en pruebas de adquisición u oferta cuyo objetivo sea el default o la rentabilidad a 12 meses: registra la misma banda de buró que tu histórico y una medición más fina (ingreso verificado, capacidad de pago). En <code>growth-marketing-agent</code>, el pendiente de LTV; en <code>credit-risk-agent-lab</code>, como alternativa conceptual a la inferencia de rechazados.</li><li><strong>Primer paso (≤ 2 h):</strong> Programa en numpy el diseño discreto de tres niveles, resuelve las dos ecuaciones de momentos con indicadores de M y compáralo con un ajuste por M; anota desde qué tamaño de muestra deja de dar estimaciones extremas.</li></ul></section>
       <details class="more"><summary>Resumen ampliado en español</summary><div class="body">
-<p><b>1.</b> <b>Problema y motivación.</b> Un puntaje calibrado en la salida del modelo se usa como probabilidad en todo el embudo, pero la calibración se valida solo donde se produce. Los autores preguntan cuándo sobrevive a la selección, cómo separar el error heredado del que crea la selección y qué falla aun con un puntaje perfecto.</p>
-<p><b>2.</b> <b>Conceptos clave.</b> <i>Residuo</i>: R = Y − S. <i>ECE</i>: error medio en valor absoluto por tramo, en puntos básicos (1 pb = 0,01 pp). <i>Brecha con signo</i>: E[Y − S], que puede cancelarse entre tramos. <i>E, C y W</i>: error heredado, cambio de composición y desplazamiento residual. <i>Quick-back</i>: volver rápido tras el clic, señal de insatisfacción. <i>RPM</i>: ingreso por mil búsquedas.</p>
-<p><b>3.</b> <b>Datos.</b> Una plataforma comercial de anuncios de búsqueda, con etiquetas binarias de relevancia juzgada por rúbrica (1 = sin defecto) para pares consulta–anuncio, se muestren o no. Isotónico ajustado con unos 500.000 candidatos previos a la subasta de una semana anterior; 25.000 candidatos por región en cada frontera para evaluar. Réplica pública: KuaiRand-1K (6,7 millones de impresiones; S: clic; D: visualización larga) y Criteo Attribution (16,5 millones; S: clic; D: conversión).</p>
-<p><b>4.</b> <b>Método paso a paso.</b> (a) Por tramo: residuo de sobrevivientes = residuo de entrada + Cov(R, A | tramo) / Pr(A = 1 | tramo). (b) Sumando tramos: sesgo = E + C + W. (c) La calibración se transfiere si y solo si Cov(R, A | S) = 0: selección solo por S (umbrales, top-k), mismo conjunto de información con S = E[Y | X], o sin información extra sobre Y. (d) FAR: declarar la frontera, ajustar g(S) monótono en sobrevivientes de la política vigente y validar en sobrevivientes retenidos. (e) Réplica: partición 60/20/20, árboles de gradiente, S calibrado y congelado, supervivencia σ(α + β(2·rank(D) − 1)) con 10 % retenido, 20 extracciones y FAR en la mitad de los sobrevivientes.</p>
+<p><i>Leí la introducción, la identificación, la simulación, la aplicación y la conclusión; no las pruebas del apéndice ni el material suplementario (aún no publicado).</i></p>
+<p><b>1.</b> <b>Problema y motivación.</b> Los registros administrativos tienen resultados de largo plazo, pero la selección al tratamiento depende de características no registradas; los experimentos eliminan la selección pero tardan años. ¿Qué debe medir un experimento corto para que, junto con el histórico, identifique el efecto promedio de largo plazo en la población observacional?</p>
+<p><b>2.</b> <b>Conceptos clave.</b> <i>Medición gruesa compartida</i> (M): variable posterior al tratamiento que ambas fuentes registran. <i>Característica</i> (S): medición detallada que solo tiene el experimento. <i>No confusión latente</i> (<i>latent unconfoundedness</i>): a igual S y X, la selección no depende de los resultados potenciales. <i>Restricción de exclusión</i>: dado S, M no informa sobre la selección ni sobre el promedio de Y. <i>Completitud</i> (<i>completeness</i>): en el caso discreto, la matriz de S dado M tiene rango completo, así que M necesita al menos tantos niveles como S. <i>Tikhonov</i>: regularización que estabiliza la inversión.</p>
+<p><b>3.</b> <b>Datos.</b> Simulación con S continua y con S de tres valores, X de 4 valores, 1.000 a 8.000 observaciones por fuente y 1.000 réplicas; τ = 3,30. Aplicación con el National Job Corps Study: 9.084 personas (5.483 con oferta, 3.601 sin ella). S: tres categorías de salario semanal del año 3 (cero, hasta la mediana de unos 188 dólares, más); M: tres niveles de la proporción de semanas trabajadas en el año 3 (cero, hasta 73 %, más); Y: salario semanal del año 4; X: seis celdas de género y edad. El autor crea una muestra "observacional" de 4.500 con selección que depende de S (tres reglas) y una experimental de 4.500; 1.000 réplicas; valor seudoverdadero de 19,50 dólares por semana.</p>
+<p><b>4.</b> <b>Método paso a paso.</b> (a) Define π_t(s, x), la probabilidad de recibir t dada la característica, y μ_t(s, x), el promedio de Y, ambos en la población observacional. (b) Para cualquier h(M), la proporción observacional de tratados ponderada por h(M) es igual al promedio experimental de π_t(S)·h(M) en el brazo t; lo mismo con Y y con π_t·μ_t. (c) Variar h da muchas ecuaciones para la misma función: un problema inverso lineal, como un IV no paramétrico; la completitud da solución única. (d) μ_t es el cociente de las dos soluciones; τ promedia μ_1 − μ_0 sobre S en cada brazo y sobre X observacional. (e) Estimación por series con Tikhonov y términos de corrección de primer orden; versión con ajuste cruzado.</p>
 <p><b>5.</b> <b>Resultados.</b></p>
-<ul><li><span class="tag t-med">MEDIDO</span> Diagnóstico (región 1 y 2): E = +0,1 y −0,8 pp, C = +0,2 y −0,1 pp, W = −7,5 y −7,0 pp; brecha antes de la subasta de −7,3 y −7,8 pp. En el tope del puntaje, la fiabilidad queda entre 6 y 24 pp bajo la diagonal.</li></ul>
-<div class="tbl"><table><thead><tr><th>Frontera y región</th><th class="num">ECE control (pb)</th><th class="num">ECE con FAR (pb)</th><th class="num">Cambio</th></tr></thead><tbody><tr><td>Antes de la subasta, región 1</td><td class="num">784</td><td class="num">314</td><td class="num">−60 %</td></tr><tr><td>Antes de la subasta, región 2</td><td class="num">809</td><td class="num">234</td><td class="num">−71 %</td></tr><tr><td>Impresión, región 1</td><td class="num">633</td><td class="num">233</td><td class="num">−63 %</td></tr><tr><td>Impresión, región 2</td><td class="num">711</td><td class="num">143</td><td class="num">−80 %</td></tr></tbody></table></div>
-<ul><li><span class="tag t-med">MEDIDO</span> A/B de 20 días con 5 % de las búsquedas: cobertura de anuncios −3,1 % y −9,2 %; CTR +1,0 % y +2,0 %; quick-back −1,2 % y −2,4 %; RPM +0,2 % y −0,1 %, no significativos.</li><li><span class="tag t-med">MEDIDO</span> Réplica (β = 8, 10 % retenido): la selección mueve la brecha en todas las corridas y FAR la elimina. Con brecha de información, el ECE en Criteo baja de 685 a 70 pb (−90 %) y de 768 a 53 pb (−93 %); con información compartida, entre −8 % y −44 %, con dos de ocho casos no significativos.</li></ul>
-<p><b>6.</b> <b>Robustez y limitaciones.</b> <span class="tag t-aut">AUTORES</span> FAR debilita el ciclo de recalibración sin eliminarlo; una frontera posterior puede crear un W nuevo; el signo del problema no se predice a priori. <span class="tag t-inf">INFERENCIA</span> Paper de cinco páginas; la caída de cobertura (hasta −9,2 %) podría no ser neutral en ingresos en otro negocio.</p>
-<p><b>7.</b> <b>Aporte frente a trabajos previos.</b> Reusa la isotónica y cambia dónde se ajusta. Frente a Fan y coautores (2023), recalibra un puntaje congelado sobre sobrevivientes etiquetados; frente a Bergemann y coautores (2022) y Joachims y coautores (2017), no infiere clics ni repondera exposiciones.</p>
-<p><b>8.</b> <b>Cómo aplicarlo.</b> Mide la calibración en la frontera donde el puntaje decide, con tramos fijos, y recalibra con los sobrevivientes si domina W.</p>
-<p><b>9.</b> <b>Glosario breve.</b> Calibración: probabilidades que coinciden con frecuencias. ECE: error medio por tramo. Desplazamiento residual: error que crea la selección dentro de un tramo. FAR: recalibración en la frontera de decisión.</p>
-<p><b>Frase para recordar:</b> la calibración pertenece al puntaje y a la población que atiende, no solo al modelo.</p>
+<ul><li><span class="tag t-med">MEDIDO</span> Normalidad asintótica con varianza consistente y eficiencia semiparamétrica bajo condiciones adicionales.</li><li><span class="tag t-med">MEDIDO</span> Diseño discreto con 8.000: Tikhonov con sesgo 0,000, RMSE 0,295 y cobertura 92,8 %; ESC, sesgo 1,550 y cobertura 0,0 %; regresión observacional, sesgo 4,659. Con 1.000: RMSE 5,562 frente a 1,602 de ESC.</li><li><span class="tag t-med">MEDIDO</span> Diseño continuo con 8.000: sesgo −0,074, RMSE 0,567 y cobertura 89,6 %; ESC, sesgo 0,469 y cobertura 0,1 %. Con 1.000, RMSE 9,243 por estimaciones extremas. El ajuste cruzado empeora (coberturas de 77,6–86,1 % con 8.000).</li></ul>
+<div class="tbl"><table><thead><tr><th>Regla</th><th class="num">Sesgo propuesto</th><th class="num">Cobertura propuesto</th><th class="num">Sesgo ESC</th><th class="num">Cobertura ESC</th><th class="num">Sesgo regresión</th></tr></thead><tbody><tr><td>A</td><td class="num">−4,09</td><td class="num">92,9 %</td><td class="num">6,37</td><td class="num">77,0 %</td><td class="num">27,32</td></tr><tr><td>B</td><td class="num">3,33</td><td class="num">92,4 %</td><td class="num">−8,21</td><td class="num">69,4 %</td><td class="num">−28,76</td></tr><tr><td>C</td><td class="num">−5,21</td><td class="num">93,6 %</td><td class="num">8,45</td><td class="num">66,3 %</td><td class="num">10,74</td></tr></tbody></table></div>
+<p><span class="tag t-med">MEDIDO</span> En Job Corps (dólares por semana), el RMSE del propuesto (9,97; 8,51; 10,57) es parecido al de ESC (8,81; 9,92; 10,17): gana en sesgo y cobertura, no siempre en error total.</p>
+<p><b>6.</b> <b>Robustez y limitaciones.</b> <span class="tag t-aut">AUTORES</span> Exige igual distribución conjunta de (S, M) en ambas poblaciones dada X, las dos exclusiones y la completitud; en Job Corps una condición se cumple solo de forma aproximada (desplazamiento de un tercio de la desviación estándar). <span class="tag t-inf">INFERENCIA</span> La aplicación es semisintética: la selección la impone el autor y S es un resultado corto, no una característica previa.</p>
+<p><b>7.</b> <b>Aporte frente a trabajos previos.</b> Frente a la corrección de Athey, Chetty e Imbens y al índice sustituto, permite que la variable que elimina la confusión esté solo en el experimento, enlazada por una medición gruesa compartida; usa herramientas de IV no paramétrico (Newey y Powell, 2003) e inferencia proximal.</p>
+<p><b>8.</b> <b>Cómo aplicarlo.</b> Antes de una prueba corta, lista qué guarda tu histórico después del tratamiento y regístralo también en la prueba, más una medición más fina con no más niveles.</p>
+<p><b>9.</b> <b>Glosario breve.</b> Efecto de largo plazo: impacto que tarda en verse. Medición gruesa: versión ruidosa compartida. Característica: lo que guió la selección. Completitud: la medición gruesa separa los niveles de la fina. Tikhonov: regularización para invertir de forma estable.</p>
+<p><b>Frase para recordar:</b> un experimento corto no reemplaza a tu histórico; lo corrige si mide lo mismo que él y un poco más.</p>
       </div></details>
     </article>
 
     <article class="piece">
       <div class="piece-head"><span class="rank">2</span>
-        <h2><a href="https://arxiv.org/abs/2611.27655" target="_blank" rel="noopener">Combining Past Experimental Data for Efficient Estimation: A Shrinkage Approach</a></h2>
-        <div class="byline">Qianxi Zhang, Dae Woong Ham y Stefanus Jasin (Ross School of Business, University of Michigan) · v1, 20 nov 2026</div>
+        <h2><a href="https://arxiv.org/abs/2611.34068" target="_blank" rel="noopener">Budget, Readout or Reasoning? Where Small Reasoning Models Lose Value in Auction Bidding</a></h2>
+        <div class="byline">Mahbod Khaleti, Seyed Reza Tavakoli, Baran Hoseini, Alireza Noori, Amir Amini, Koorosh Aslansefat, Marjan Alirezaie y Ali Habibnia (Dataism Laboratory for Quantitative Finance, Princeton, Hull, Toronto Metropolitan y Virginia Tech) · v1, 25 nov 2026 · cs.AI</div>
       </div>
-      <div class="chips"><span class="chip topic">Experimentación</span><span class="chip">Sin código</span><span class="chip">Solo simulación</span></div>
-      <details class="more ctx"><summary>Contexto previo: tomar prestado de experimentos pasados</summary><div class="body">
-<p><b>1.</b> <b>Qué es:</b> un estimador de contracción (<i>shrinkage estimator</i>) combina una estimación insesgada pero ruidosa con una referencia informativa pero quizás sesgada. Acepta algo de sesgo a cambio de menos varianza y se evalúa con el error cuadrático medio (<i>mean squared error</i>, MSE).</p>
-<p><b>2.</b> <b>De qué se compone:</b> MSE = sesgo² + varianza. Con un experimento auxiliar, θ̂ = (1 − w)·Ā + w·B̄: Ā es el efecto actual (varianza V_A), B̄ el pasado (varianza V_B) y ε el sesgo entre ambos. El peso w decide cuánto se toma prestado.</p>
-<p><b>3.</b> <b>Cómo se ha trabajado:</b> James y Stein (1961) mostraron que contraer un vector de tres o más medias baja el riesgo total. El meta-análisis combina experimentos desde Cochran (1954). CUPED (Deng, Xu, Kohavi y Walker, 2013) reduce varianza con covariables previas del mismo usuario. Rosenman y coautores (2020) contraen estimaciones experimentales hacia observacionales por subgrupo.</p>
-<p><b>4.</b> <b>Dónde está la dificultad:</b> cada experimento pasado probó algo parecido pero no igual, con sesgo de tamaño y signo desconocidos; promediar todo puede empeorar. James y Stein no garantiza mejorar <b>un solo</b> efecto, que es lo que se decide.</p>
-<p><b>5.</b> <b>Ejemplo intuitivo (números ilustrativos):</b> un SMS nuevo da 3,0 pp con varianza 2,25; uno parecido del año pasado, 2,0 pp con varianza 0,25 y sesgo plausible de 0,5 pp. Con w = 0,5 el MSE es ≈ 0,69 frente a 2,25. Si el sesgo fuera 3 pp, sube a ≈ 2,88: peor que no hacer nada.</p>
-<p><b>6.</b> <b>Conexión:</b> el paper estudia cuándo y cómo tomar prestado de muchos experimentos sesgados para un solo efecto nuevo: aprovechar el archivo de campañas repetidas cuando el experimento actual es chico.</p>
+      <div class="chips"><span class="chip topic">Subastas, pujas y agentes</span><span class="chip">Repo sin verificar</span><span class="chip">Datos públicos</span></div>
+      <details class="more ctx"><summary>Contexto previo: el paisaje de pujas y la puja que maximiza la ganancia</summary><div class="body">
+<p><b>1.</b> <b>Qué es:</b> un paisaje de pujas (<i>bid landscape</i>) es la estimación, para cada puja posible, de la probabilidad de ganar la subasta. Las plataformas lo muestran como simulador de pujas, y el anunciante o un agente elige.</p>
+<p><b>2.</b> <b>De qué se compone:</b> un valor privado v, una puja b, una probabilidad de ganar p(b) que sube con b y una regla de pago. En primer precio (<i>pay-your-bid</i>) se paga la propia puja y la ganancia esperada es U(b) = p(b)·(v − b): pujar más gana más veces pero deja menos margen.</p>
+<p><b>3.</b> <b>Cómo se ha trabajado:</b> la teoría de subastas muestra que en primer precio conviene pujar por debajo del valor (<i>bid shading</i>) y en segundo precio, pujar el valor. La puja automática usa paisajes estimados con registros y controladores de ritmo de gasto. Ahora se prueban agentes con modelos que razonan antes de decidir, con un presupuesto de tokens (<i>test-time compute</i>).</p>
+<p><b>4.</b> <b>Dónde está la dificultad:</b> con el paisaje dado, el óptimo es un cálculo simple, pero un agente puede fallar por aritmética, por cortarse antes de terminar o por elegir otra opción pese a haber calculado bien. Además, el operador decide el tope de tokens y cómo leer la respuesta.</p>
+<p><b>5.</b> <b>Ejemplo intuitivo (números ilustrativos):</b> v = 100. Pujar 60 gana con probabilidad 0,5 (U = 20); pujar 80, con 0,8 (U = 16); pujar 40, con 0,2 (U = 12). El óptimo es 60, aunque 80 "gana más".</p>
+<p><b>6.</b> <b>Conexión:</b> el paper mide dónde pierde valor un agente de razonamiento en este problema con respuesta exacta y propone una auditoría barata; es el patrón de cualquier agente que decide con números, como el comité de tu agente de crédito.</p>
       </div></details>
       <dl class="facts">
-        <div><dt>Qué cambia</dt><dd>Prueba que, con sesgos y varianzas conocidos (oráculo), tomar prestado de un solo experimento sesgado siempre baja el MSE. Propone tres estimadores prácticos: plug-in general (pesos por estudio con muestra piloto), plug-in agrupado (sesgo común) y peso fijo con compuerta de prueba de hipótesis (FH). Caracteriza su MSE cuando crece el número de experimentos según el sesgo medio e y su dispersión δ.</dd></div>
-        <div><dt>Por qué importa</dt><dd>Los equipos con archivo de A/B pueden estimar mejor efectos chicos y ruidosos, con una regla para elegir estimador.</dd></div>
-        <div><dt>Evidencia y limitaciones</dt><dd><span class="tag t-med">MEDIDO</span> Solo simulaciones gaussianas con 80 estudios auxiliares y 50.000 réplicas: con e y δ chicos, los tres superan a no tomar prestado; con δ grande gana el agrupado; con e grande los plug-in empeoran y FH vuelve casi al benchmark. <span class="tag t-aut">AUTORES</span> FH nunca alcanza al mejor de los extremos. <span class="tag t-inf">INFERENCIA</span> Sin datos reales ni código; cifras solo en figuras.</dd></div>
-        <div><dt>Experimento sugerido</dt><dd>Reproduce en numpy el diseño de la sección 8 (θ = 10, N_A = 100, σ²_A = 64). Baseline: Ā. Tratamientos: plug-in general con w = V_A·Q⁻¹·1 estimado en la piloto y FH con α = 0,10. Métrica: MSE relativo a V_A = 0,64 en 5.000 réplicas, con M = 5, 20 y 80 y e de 0,15 y 5.</dd></div>
+        <div><dt>Qué cambia</dt><dd>Usa una tarea con verdad exacta: elegir de un menú de 5 o 7 pujas la que maximiza p̂(b)·(v − b), con paisajes de precios de cierre de eBay y de AuctionNet. Descompone la pérdida frente a la calculadora en cuatro causas leyendo cada traza con código: no llegar a la mejor opción, aritmética, corte por tope de tokens y "pasar por alto" la opción que la traza ya rankeó primera.</dd></div>
+        <div><dt>Por qué importa</dt><dd>Si un agente decide pujas, precios o aprobaciones, el tope de tokens, la lectura de la respuesta y una auditoría de la traza cambian mucho el valor capturado.</dd></div>
+        <div><dt>Evidencia y limitaciones</dt><dd><span class="tag t-med">MEDIDO</span> Con 768 tokens forzados en eBay, seis modelos de 4B a 14B recuperan 42–85 % de la ventaja de la calculadora; sin forzar y con tope de 4.096, 91–100 %. Cerrar el bloque de razonamiento antes de leer sube a Phi-4-mini de 42 % a 84 %. Los errores se inclinan a la puja más alta (razón de odds 3,9) y cuestan 7–17 % del excedente. La auditoría lleva la recuperación a 84–100 %. <span class="tag t-aut">AUTORES</span> La pérdida es una cota inferior. <span class="tag t-inf">INFERENCIA</span> Solo modelos abiertos pequeños y tres productos por mercado.</dd></div>
+        <div><dt>Experimento sugerido</dt><dd>Con el dataset de subastas de eBay de Kaggle que usan los autores, construye paisajes empíricos (70/30) y menús de 5 pujas. Baseline: la calculadora. Comparadores sin LLM: la puja de mayor probabilidad de ganar, el azar y un elector con sesgo hacia la puja más alta. Métrica: razón de utilidad q en la muestra retenida y excedente perdido en primer precio.</dd></div>
       </dl>
-      <div class="res"><b>Código y datos.</b> No hay código ni datos; todo es simulación con el diseño descrito en el texto.</div>
-      <section class="aplica" aria-label="Cómo lo aplicas tú"><h4>Cómo lo aplicas tú <span class="ver">Probar en el lab</span></h4><p>La simulación es barata y Hillstrom da un "verdadero" contra el cual medir; sin evidencia real, aún no lo usaría para decidir.</p><ul><li><strong>Lo que ya sabes que te sirve:</strong> Sesgo-varianza y MSE de la econometría, pruebas de hipótesis y el criterio de riesgo de suavizar la tasa de un segmento chico hacia la de un grupo mayor. La compuerta de FH es una prueba t sobre una diferencia de medias.</li><li><strong>Lo nuevo para ti:</strong> La división piloto/prueba para estimar pesos sin sobreajustar, el papel no monótono de la dispersión del sesgo y la inferencia tras una compuerta. Esfuerzo medio.</li><li><strong>Dónde lo aplicas:</strong> En tu trabajo, en campañas repetidas sobre el mismo segmento (recordatorios de pago, ofertas de renovación): el caso de sesgo medio chico. En <code>growth-marketing-agent</code>, Hillstrom tiene dos correos parecidos frente al mismo control; uno sirve de auxiliar del otro.</li><li><strong>Primer paso (≤ 2 h):</strong> Submuestrea 2.000 clientes del correo de mujeres y del control, usa el correo de hombres completo como auxiliar y compara Ā y FH contra el efecto de la muestra completa en 500 repeticiones.</li></ul></section>
+      <div class="res"><b>Código y datos.</b> Código, datos derivados y salidas: <code>github.com/DataismLab/bid-reasoning</code> (403 desde este entorno; sin verificar). Fuentes: subastas de eBay de Jank y Shmueli (copia en Kaggle) y AuctionNet (simulado, Apache 2.0).</div>
+      <section class="aplica" aria-label="Cómo lo aplicas tú"><h4>Cómo lo aplicas tú <span class="ver">Adoptar ya</span></h4><p>Las tres lecciones para el operador son baratas y aplican directo a tu auditor, aunque el paper no prueba modelos grandes.</p><ul><li><strong>Lo que ya sabes que te sirve:</strong> La aprobación por utilidad esperada de <code>credit-risk-agent-lab</code> es la misma "calculadora" del paper; tu agente en LangGraph ya tiene auditor, reglas duras y evals con un juez LLM, y registras costos por solicitud para calcular el punto de equilibrio de tokens.</li><li><strong>Lo nuevo para ti:</strong> Subastas en primer precio y sombreado de pujas (diseño de subastas está en lo que no has trabajado; aquí basta p(b)·(v − b), esfuerzo bajo) y la lectura forzada de trazas de modelos de razonamiento.</li><li><strong>Dónde lo aplicas:</strong> En tu trabajo, en cualquier decisión numérica delegada a un LLM (límites, ofertas, priorización de cobranza): guarda la traza, lee la respuesta con el razonamiento cerrado y marca contradicciones. En <code>credit-risk-agent-lab</code>, agrega al auditor una regla que compare la utilidad escrita por cada especialista con su decisión, medida contra el backtest; en <code>growth-marketing-agent</code>, para la futura sesión de pujas.</li><li><strong>Primer paso (≤ 2 h):</strong> Toma 50 trazas guardadas de tus evals, extrae con regex el número que cada especialista da a cada opción y cuenta en cuántas la decisión final no es la opción de mayor utilidad escrita.</li></ul></section>
       <details class="more"><summary>Resumen ampliado en español</summary><div class="body">
-<p><i>Leí el cuerpo principal (secciones 1 a 9), no los apéndices con las pruebas.</i></p>
-<p><b>1.</b> <b>Problema y motivación.</b> Las empresas acumulan miles de A/B (Booking.com guarda cada uno en un repositorio buscable), pero los usan de forma cualitativa. ¿Se pueden usar para estimar mejor un efecto nuevo cuando los anteriores probaron intervenciones parecidas, no idénticas?</p>
-<p><b>2.</b> <b>Conceptos clave.</b> <i>Lado A</i>: el experimento actual, insesgado. <i>Lado B</i>: los pasados, con sesgo fijo ε_i. <i>Oráculo</i>: conoce sesgos y varianzas. <i>Muestra piloto y de prueba</i>: la piloto estima pesos y la de prueba da la estimación final. <i>Sesgo medio</i> (e) y <i>dispersión</i> (δ). <i>Compuerta</i>: prueba que decide si se toma prestado.</p>
-<p><b>3.</b> <b>Datos.</b> Sin datos reales. Simulación gaussiana con θ = 10, N_A = 100 y σ²_A = 64 (V_A = 0,64); 20 % del lado A para prueba; 80 estudios auxiliares de 100 a 150 observaciones; sesgos ε_i = e + δ·U_i; entornos (e, δ) = (0,15; 0,05), (0,15; 12), (5; 2) y (5; 36); 50.000 réplicas; FH con α = 0,10.</p>
-<p><b>4.</b> <b>Método paso a paso.</b> (a) Oráculo: MSE(w) = (wᵀε)² + (1 − 1ᵀw)²·V_A + wᵀΣw; peso óptimo w* = V_A·Q⁻¹·1 con Q = εεᵀ + Σ + V_A·11ᵀ y mejora V_A²·1ᵀQ⁻¹1 &gt; 0. (b) Plug-in general: sesgos estimados como diferencias de medias piloto y pesos aplicados a las medias de prueba. (c) Plug-in agrupado: limita la reponderación por estudio. (d) FH: une las observaciones con pesos por tamaño solo si la diferencia con Ā no es significativa; si lo es, vuelve a Ā. (e) Análisis cuando M crece e intervalos de confianza.</p>
-<p><b>5.</b> <b>Resultados.</b></p>
-<ul><li><span class="tag t-med">MEDIDO</span> Teoremas 1 y 2: con oráculo, tomar prestado reduce el MSE de forma estricta, y la mejora crece con V_A.</li><li><span class="tag t-med">MEDIDO</span> Corolario 1: más sesgo medio siempre empeora el plug-in general; la dispersión tiene un óptimo interior (cancela sesgos, pero transmite el ruido de la media piloto).</li><li><span class="tag t-med">MEDIDO</span> Proposición 4: el MSE límite de FH supera al mejor de "siempre" (e²) y "nunca" (V_A).</li><li><span class="tag t-med">MEDIDO</span> Simulación: con e y δ chicos, los tres mejoran a Ā y gana el general; con δ grande, el agrupado; con e = 5, los plug-in quedan muy por encima del benchmark y FH vuelve casi a V_A. Con δ grande la convergencia es lenta y volátil.</li></ul>
-<p><b>6.</b> <b>Robustez y limitaciones.</b> <span class="tag t-aut">AUTORES</span> El supuesto de no alineación falla si los experimentos viejos y grandes son los más sesgados; FH sacrifica mejoras con sesgo chico; los intervalos no son gaussianos. <span class="tag t-inf">INFERENCIA</span> Sesgo fijo por estudio, sin validación con un archivo real y cifras solo en gráficos.</p>
-<p><b>7.</b> <b>Aporte frente a trabajos previos.</b> Frente a James y Stein y Rosenman y coautores, el objetivo es un solo efecto; frente a CUPED, toma prestado de otros experimentos y no de covariables previas.</p>
-<p><b>8.</b> <b>Cómo aplicarlo.</b> Estima sesgo medio y dispersión del archivo y elige: general si ambos son chicos, agrupado si la dispersión es grande y FH si sospechas un sesgo medio grande.</p>
-<p><b>9.</b> <b>Glosario breve.</b> Contracción: mezclar estimación ruidosa y referencia. MSE: sesgo² + varianza. Sesgo medio: desalineación sistemática. Dispersión: heterogeneidad entre experimentos. Compuerta: prueba que decide si se toma prestado.</p>
-<p><b>Frase para recordar:</b> un experimento pasado parecido ayuda si su sesgo es chico frente al ruido del actual; si no lo sabes, ponle una compuerta.</p>
+<p><b>1.</b> <b>Problema y motivación.</b> Las plataformas entregan paisajes de pujas y cada vez más se delega la puja a agentes de razonamiento. El operador necesita saber cuánto razonamiento pagar y cuándo confiar en la puja. Como el agente recibe las estimaciones, una calculadora resuelve la tarea y permite atribuir la pérdida.</p>
+<p><b>2.</b> <b>Conceptos clave.</b> <i>Razón de utilidad</i> q: utilidad de la puja elegida sobre la máxima del menú. <i>Brecha recuperada</i> GR(c) = (q(c) − q(0)) / (q_calc − q(0)). <i>Lectura con bloque abierto o cerrado</i> (<i>readout</i>): pedir la respuesta antes o después de cerrar el razonamiento. <i>Pasar por alto</i> (<i>passed over</i>): la traza escribió y rankeó primera la mejor opción, pero la respuesta es otra.</p>
+<p><b>3.</b> <b>Datos.</b> 628 subastas de eBay (Palm Pilot, Xbox y Cartier) divididas 70/30 por producto (189 retenidas); 18 valores por producto y menús de 5 o 7 pujas: 216 escenarios. AuctionNet: mercado simulado con 48 agentes en segundo precio generalizado de tres posiciones; curvas de los periodos 7–9 (unas 500.000 oportunidades por producto) y evaluación en el periodo 10; otros 216 escenarios. Un conjunto sintético de primer precio fija la auditoría.</p>
+<p><b>4.</b> <b>Método paso a paso.</b> (a) Seis modelos: Phi-4-mini-reasoning, Qwen3-4B, -8B y -14B, DeepSeek-R1-Distill-Llama-8B y Granite-3.2-8B. (b) Presupuestos forzados de 0 a 768 tokens y corridas libres con topes de 1.024 y 4.096; tres órdenes de opciones: 648 decisiones por modelo y presupuesto. (c) Un lector de texto extrae el número de cada opción y un emparejador la marca como evaluada si su ganancia aparece con 2 % de tolerancia. (d) Cada error se clasifica en no alcanzada, aritmética, cortada o pasada por alto. (e) Logit condicional para separar tamaño y posición. (f) Auditoría con parámetros elegidos fuera de muestra.</p>
+<p><b>5.</b> <b>Resultados.</b> <span class="tag t-med">MEDIDO</span> En eBay la calculadora logra q = 0,981 y el azar 0,711; bajo 256 tokens el razonamiento casi no compra nada.</p>
+<div class="tbl"><table><thead><tr><th>Modelo</th><th class="num">768 tokens</th><th class="num">Libre, tope 1.024</th><th class="num">Libre, tope 4.096</th></tr></thead><tbody><tr><td>DeepSeek-8B</td><td class="num">85 %</td><td class="num">96 %</td><td class="num">99 %</td></tr><tr><td>Phi-mini</td><td class="num">42 %</td><td class="num">49 %</td><td class="num">91 %</td></tr><tr><td>Qwen3-4B</td><td class="num">72 %</td><td class="num">91 %</td><td class="num">100 %</td></tr><tr><td>Qwen3-8B</td><td class="num">66 %</td><td class="num">87 %</td><td class="num">100 %</td></tr><tr><td>Qwen3-14B</td><td class="num">72 %</td><td class="num">89 %</td><td class="num">100 %</td></tr><tr><td>Granite-8B</td><td class="num">65 %</td><td class="num">72 %</td><td class="num">no corrido</td></tr></tbody></table></div>
+<ul><li><span class="tag t-med">MEDIDO</span> La aritmética explica como máximo 5 % de la brecha en cinco modelos (17 % con la cota pesimista); Granite-8B es la excepción (22–45 %). En Qwen y DeepSeek domina el corte por tope; en Phi-mini, pasar por alto (82 %).</li><li><span class="tag t-med">MEDIDO</span> 768 tokens cuestan 0,19–0,75 centavos por decisión; la menor ganancia en juego es 39–130 veces el punto de equilibrio. Pedir la lista de ganancias en el prompt no ayuda y baja 22 puntos a Qwen3-8B.</li><li><span class="tag t-med">MEDIDO</span> Cerrar el bloque sube a Phi-mini de 42 % a 84 % en eBay y de 24 % a 81 % en AuctionNet, y suma 5–14 puntos a otros cuatro modelos.</li><li><span class="tag t-med">MEDIDO</span> La puja más alta es 40–48 % de los errores de DeepSeek y Qwen frente a ~18 % por azar; razón de odds 3,91 por tamaño en ambos mercados. Esos errores cuestan 7–17 % del excedente (15.000–36.000 dólares por 1.000 decisiones).</li><li><span class="tag t-med">MEDIDO</span> La auditoría sube la recuperación de 42–85 % a 84–100 %; marcar 20 % de las pujas recupera 89 % frente a 74 % al azar, y los ajustes de eBay funcionan sin cambios en AuctionNet (86–99 %).</li></ul>
+<p><b>6.</b> <b>Robustez y limitaciones.</b> <span class="tag t-aut">AUTORES</span> Tres productos por mercado, sin registros reales de ad exchange; no modela el pago de segundo precio; solo modelos de 4B a 14B; la calculadora es un oráculo; no se pone precio a la revisión. Remuestrear productos ensancha los intervalos (10–59 % para Phi-mini). <span class="tag t-inf">INFERENCIA</span> El sesgo hacia la puja alta beneficia al vendedor: un agente provisto por la plataforma tendría un conflicto de interés que el anunciante debe auditar.</p>
+<p><b>7.</b> <b>Aporte frente a trabajos previos.</b> Frente a los benchmarks de agentes económicos que puntúan si la decisión es racional, localiza dónde se pierde un valor ya calculado y separa lo que es del modelo de lo que es del protocolo.</p>
+<p><b>8.</b> <b>Cómo aplicarlo.</b> No limites el razonamiento en decisiones de este tamaño, lee la respuesta con el bloque cerrado y audita la coherencia entre traza y respuesta.</p>
+<p><b>9.</b> <b>Glosario breve.</b> Paisaje de pujas: probabilidad de ganar por puja. Primer precio: pagas lo que pujas. Brecha recuperada: parte de la ventaja de la calculadora lograda. Pasar por alto: elegir otra opción pese a haber calculado la mejor. Auditoría de traza: marcar respuestas que contradicen sus propios números.</p>
+<p><b>Frase para recordar:</b> el agente casi siempre sabe calcular; falla en terminar, en responder lo que calculó y en resistir la puja más alta.</p>
       </div></details>
     </article>
 
     <article class="piece">
       <div class="piece-head"><span class="rank">3</span>
-        <h2><a href="https://arxiv.org/abs/2611.23851" target="_blank" rel="noopener">Match Rate Is Not Match Quality: An Empirical Assessment of Third-Party Identity Resolution</a></h2>
-        <div class="byline">Tobias B. Konitzer (GrowthLoop) y David M. Rothschild · v1, 18 nov 2026 · econ.EM</div>
+        <h2><a href="https://arxiv.org/abs/2611.37800" target="_blank" rel="noopener">Network Effects in Randomized Experiments: Simulations at Scale</a></h2>
+        <div class="byline">Márton Trencséni · v1, 27 nov 2026 · cs.SI</div>
       </div>
-      <div class="chips"><span class="chip topic">Identidad y medición con privacidad</span><span class="chip">Sin código</span><span class="chip">Datos privados</span></div>
-      <details class="more ctx"><summary>Contexto previo: resolución de identidad para audiencias propias</summary><div class="body">
-<p><b>1.</b> <b>Qué es:</b> la resolución de identidad (<i>identity resolution</i>) enlaza registros de clientes (correo, teléfono, nombre, dirección) con identificadores publicitarios, como los IDs de dispositivo móvil (<i>mobile advertising IDs</i>, MAIDs), para subir listas, excluir clientes, hacer retargeting o medir conversiones.</p>
-<p><b>2.</b> <b>De qué se compone:</b> la lista enviada, el grafo de identidad del proveedor y lo que devuelve. La tasa de match (<i>match rate</i>) es la proporción enlazada; la calidad, la proporción de enlaces que es la persona correcta. Hay enlaces uno a muchos, muchos a uno, individuales o de hogar, determinísticos o probabilísticos.</p>
-<p><b>3.</b> <b>Cómo se ha trabajado:</b> la vinculación de registros (<i>record linkage</i>) tiene una teoría clásica (Fellegi y Sunter, 1969) y se evalúa con precisión y exhaustividad. La industria reporta sobre todo la tasa. Desde iOS 14.5 (2021), los anunciantes dependen más de datos propios enlazados por terceros.</p>
-<p><b>4.</b> <b>Dónde está la dificultad:</b> el anunciante casi nunca puede auditar a quién llegó; las plataformas solo devuelven agregados. Un proveedor puede subir la tasa aceptando enlaces débiles sin que nadie lo note.</p>
-<p><b>5.</b> <b>Ejemplo intuitivo (números ilustrativos):</b> con 100.000 clientes, tasa 80 % y precisión 20 % llegan a 16.000 clientes correctos; tasa 40 % y precisión 80 %, a 32.000.</p>
-<p><b>6.</b> <b>Conexión:</b> el paper mide esa precisión con datos reales de dos proveedores y da una fórmula para estimarla desde la concordancia demográfica.</p>
+      <div class="chips"><span class="chip topic">Experimentación con interferencia</span><span class="chip">Repo sin verificar</span><span class="chip">Solo simulación</span></div>
+      <details class="more ctx"><summary>Contexto previo: interferencia en pruebas A/B</summary><div class="body">
+<p><b>1.</b> <b>Qué es:</b> hay interferencia (<i>interference</i>) cuando el tratamiento de una persona cambia el resultado de otra. Rompe el supuesto de que cada unidad responde solo a su tratamiento (<i>SUTVA</i>) y hace que la diferencia entre brazos de un A/B no sea el efecto de lanzar a todos.</p>
+<p><b>2.</b> <b>De qué se compone:</b> un grafo de quién influye a quién (matriz A), una fuerza de influencia ν, el efecto directo Δλ y dos estimandos: el efecto promedio global (<i>global average treatment effect</i>, GATE), "todos tratados" frente a "nadie tratado", y la diferencia de medias (DM) que reporta el A/B.</p>
+<p><b>3.</b> <b>Cómo se ha trabajado:</b> Hudgens y Halloran (2008) formalizaron la interferencia en grupos; Ugander, Karrer, Backstrom y Kleinberg (2013) propusieron aleatorizar por clústeres del grafo; Eckles, Karrer y Ugander (2017) derivaron el sesgo de la DM en modelos lineales. En marketplaces se usan diseños por mercado o por tiempo (<i>switchback</i>).</p>
+<p><b>4.</b> <b>Dónde está la dificultad:</b> las fórmulas existen, pero no se sabía cuánto pesa el sesgo en grafos con hubs, comunidades o agrupamiento, ni qué pasa cuando el tratamiento cambia el grafo (por ejemplo, invitar usuarios nuevos).</p>
+<p><b>5.</b> <b>Ejemplo intuitivo (números ilustrativos):</b> un bono de referidos sube 5 % la actividad de los tratados; sus contactos en control suben 2 %, y el A/B reporta 3 % cuando el lanzamiento completo daría 10 %.</p>
+<p><b>6.</b> <b>Conexión:</b> el paper mide con simulaciones grandes qué fracción del efecto de lanzamiento reporta el A/B y qué diseños o estimadores lo corrigen; aplica a referidos y a cualquier prueba donde los usuarios se influyen.</p>
       </div></details>
       <dl class="facts">
-        <div><dt>Qué cambia</dt><dd>Audita la calidad de match de dos proveedores grandes (datos de 2019–2020): compara edad y género del registro electoral enlazado con los que declaran encuestados en apps que devuelven el MAID. Un modelo de mezcla convierte la concordancia a en precisión: π = (a − b) / (1 − b), con b la concordancia por azar.</dd></div>
-        <div><dt>Por qué importa</dt><dd>Alcance efectivo = tasa × calidad. Exclusiones, públicos similares y atribución por persona dependen de esa calidad.</dd></div>
-        <div><dt>Evidencia y limitaciones</dt><dd><span class="tag t-med">MEDIDO</span> Proveedor A: 3,4 dispositivos por registro y 21,8 % de concordancia en 119 enlaces auditados. Proveedor B: 7,86 registros por dispositivo y 23,6 % en pares "individuales". Con b = 10 %, precisión implícita de 13 % y 15 %. <span class="tag t-aut">AUTORES</span> Los productos actuales pueden ser distintos y las muestras no son representativas. <span class="tag t-inf">INFERENCIA</span> Muestra chica, y ambos autores estuvieron asociados a la empresa que recolectó los datos.</dd></div>
-        <div><dt>Experimento sugerido</dt><dd>Con 100.000 clientes sintéticos con edad (5 tramos) y género, simula un proveedor con precisión π conocida y error de medición e. Baseline: tomar la concordancia a como precisión. Tratamiento: la fórmula de mezcla con b empírico. Métrica: error absoluto en π para π de 10 % a 90 %, b de 5 % a 20 % y e de 0 a 10 %.</dd></div>
+        <div><dt>Qué cambia</dt><dd>Simula c = λ + Δλ·z + ν·A·c en cinco familias de grafos (Watts-Strogatz, Erdős-Rényi, bloques estocásticos, Barabási-Albert y ley de potencia) con hasta 10⁹ nodos y compara la DM con el GATE exacto. Da fórmulas cerradas y estudia duración, clústeres, dos estimadores del GATE, CUPED, tratamientos que añaden aristas o usuarios y respuestas no lineales.</dd></div>
+        <div><dt>Por qué importa</dt><dd>Un A/B con red reporta el efecto directo, no el de lanzar, y correrlo más tiempo no lo corrige.</dd></div>
+        <div><dt>Evidencia y limitaciones</dt><dd><span class="tag t-med">MEDIDO</span> Sin hubs, el A/B reporta cerca de 1 − νρ del efecto de lanzamiento (la mitad con νρ = 0,5, una décima con 0,9), sin depender del porcentaje tratado ni del tamaño de la red. Con clústeres, (1 − νρ)/(1 − νρϕ). Con hubs, un efecto de pares "seguro" según el grado medio se vuelve inestable al crecer la red. <span class="tag t-aut">AUTORES</span> Con respuesta cóncava, la razón es 1 − ρ(J). <span class="tag t-inf">INFERENCIA</span> Todo es simulación con un modelo elegido por el autor.</dd></div>
+        <div><dt>Experimento sugerido</dt><dd>Con networkx y scipy, grafos Watts-Strogatz, de bloques y Barabási-Albert de 10.000 nodos y grado medio 10, con νρ = 0,5, resolviendo (I − νA)c = b. Baseline: DM con asignación individual al 10 %. Tratamientos: aleatorización por bloques y estimador de pendiente entre 10 % y 90 %. Métricas: DM/GATE y RMSE frente al GATE en 200 asignaciones.</dd></div>
       </dl>
-      <div class="res"><b>Código y datos.</b> No hay código y los datos no son públicos.</div>
-      <section class="aplica" aria-label="Cómo lo aplicas tú"><h4>Cómo lo aplicas tú <span class="ver">Solo leer</span></h4><p>No tienes datos para replicar la auditoría, pero la idea sirve ya como criterio para evaluar proveedores.</p><ul><li><strong>Lo que ya sabes que te sirve:</strong> Precisión y matrices de confusión, error de medición, el fraude de originación (también un problema de identidad) y la econometría para leer una mezcla de dos componentes.</li><li><strong>Lo nuevo para ti:</strong> El ecosistema de identificadores publicitarios (MAIDs, grafos, listas de clientes), enlaces individuales frente a hogar y la corrección por azar. Esfuerzo bajo.</li><li><strong>Dónde lo aplicas:</strong> En tu trabajo, al subir listas para excluir clientes de campañas de adquisición o de buenos pagadores para públicos similares: pide evidencia de precisión, no solo de tasa. En <code>growth-marketing-agent</code>, una simulación de enlaces erróneos en el benchmark de atribución.</li><li><strong>Primer paso (≤ 2 h):</strong> Arma en un notebook la tabla π = (a − b) / (1 − b) y el alcance efectivo para 100.000 clientes, y guárdala como lista de preguntas para proveedores de identidad.</li></ul></section>
+      <div class="res"><b>Código y datos.</b> Simulador (paquete <code>netfx</code>), resultados y scripts en <code>github.com/mtrencseni/network-effects-revisited</code> (403 desde este entorno; sin verificar). No encontré <code>netfx</code> en PyPI. Datos simulados.</div>
+      <section class="aplica" aria-label="Cómo lo aplicas tú"><h4>Cómo lo aplicas tú <span class="ver">Probar en el lab</span></h4><p>Corre en una laptop y te deja una intuición cuantitativa para diseñar pruebas de referidos, aunque no tienes un grafo real.</p><ul><li><strong>Lo que ya sabes que te sirve:</strong> A/B y diferencia de medias, CUPED, mínimos cuadrados en dos etapas (que el paper usa para estimar ν) y el multiplicador (I − νA)⁻¹, el mismo de insumo-producto de tu formación de economista.</li><li><strong>Lo nuevo para ti:</strong> El radio espectral ρ(A) como límite de estabilidad, la aleatorización por clústeres de grafos y el contagio con umbral. Esfuerzo medio, todo se entiende simulando.</li><li><strong>Dónde lo aplicas:</strong> En tu trabajo, en programas de referidos, beneficios grupales o pruebas en zonas con mucha interacción: si los tratados invitan o recomiendan, la prueba individual subestima el lanzamiento. En <code>growth-marketing-agent</code>, como nota metodológica junto al uplift: Hillstrom y Lenta no tienen grafo, así que la no interferencia queda como supuesto explícito.</li><li><strong>Primer paso (≤ 2 h):</strong> Con networkx, un Watts-Strogatz de 10.000 nodos y νρ = 0,5: calcula el GATE exacto con un solve disperso y la DM de 50 asignaciones al 10 %, y verifica que la razón ronde 0,5.</li></ul></section>
       <details class="more"><summary>Resumen ampliado en español</summary><div class="body">
-<p><b>1.</b> <b>Problema y motivación.</b> Los proveedores de identidad venden la tasa de match como métrica central, pero una tasa alta no dice si los identificadores devueltos son de las personas enviadas, y el anunciante casi nunca puede comprobarlo.</p>
-<p><b>2.</b> <b>Conceptos clave.</b> <i>Tasa de match</i> (m) y <i>calidad</i> (q o π); <i>alcance efectivo</i>: m × q. <i>MAID</i>: IDFA en iOS, AAID en Android. <i>Muchos a uno</i>: varios registros para un dispositivo, típico de hogares. <i>Concordancia por azar</i> (b).</p>
-<p><b>3.</b> <b>Datos.</b> En 2019–2020, una empresa de encuestas hoy cerrada enlazó el registro electoral de EE. UU. con MAIDs mediante dos proveedores. A: 65,34 % de registros enlazados; cinco estados con 2,29 millones de registros y 7,68 millones de MAIDs, cruzados con 19.154 MAIDs encuestados: 119 enlaces. B: 1.176 de 6.765 MAIDs enviados (17,38 %), unos 9.200 pares. Datos no públicos.</p>
-<p><b>4.</b> <b>Método paso a paso.</b> (a) Describir la estructura de enlaces. (b) Comparar edad en 5 tramos y género del registro con lo autodeclarado. (c) Mezcla: a = π + (1 − π)·b, así π = (a − b)/(1 − b); con error de medición e, π = (a − b)/((1 − e) − b). (d) Sensibilidad en b y e, con b empírico emparejando al azar las distribuciones del panel y del registro.</p>
+<p><b>1.</b> <b>Problema y motivación.</b> En una red, tratar a algunos usuarios cambia el comportamiento de sus contactos en control; el A/B compara dos grupos que se influyen. Existían fórmulas del sesgo, no su tamaño en grafos parecidos a redes sociales.</p>
+<p><b>2.</b> <b>Conceptos clave.</b> <i>GATE</i>: producción media con todos tratados menos sin nadie tratado. <i>Efecto directo promedio</i> (ADE): cambio de un usuario si solo él es tratado. <i>Multiplicador social</i> m = GATE/Δλ. <i>Radio espectral</i> ρ(A): mayor autovalor de A; hay estado estacionario solo si νρ &lt; 1. <i>Razón de atenuación</i>: E[DM]/GATE. <i>ϕ</i>: proporción de amistades dentro del mismo clúster.</p>
+<p><b>3.</b> <b>Datos.</b> Solo simulación: N = 10⁵ y grado medio 20 por defecto (hasta 10⁹ nodos en el modelo lineal), λ = 1 y Δλ = 0,05; conteos semanales de Poisson en la sección de diseños. En Barabási-Albert y ley de potencia, ρ(A) es 3,15 y 2,60 veces el grado medio.</p>
+<p><b>4.</b> <b>Método paso a paso.</b> (a) Estado estacionario c = (I − νA)⁻¹(λ + Δλ·z) con solver disperso. (b) Con una fracción p tratada, tratados y controles ganan lo mismo de sus contactos tratados; eso se cancela y E[DM] ≈ ADE. (c) Dinámica tras el lanzamiento. (d) Diseños por clústeres (METIS o bloques verdaderos). (e) Pendiente: la producción media sube en línea recta con la fracción tratada, así que dos ventanas dan el GATE. (f) Plug-in: mínimos cuadrados en dos etapas para Δλ y ν y GATE calculado con el grafo. (g) Aristas o usuarios nuevos, contagio con umbral y respuesta logarítmica.</p>
 <p><b>5.</b> <b>Resultados.</b></p>
-<ul><li><span class="tag t-med">MEDIDO</span> A: 3,4 MAIDs por registro; 59 % con más de uno. En 119 enlaces: género 61,3 %, edad 32,8 %, ambos 21,8 % (IC 95 %: 15–30 %); 41 % si coincide el estado y 7,4 % si no; 21,7 % aun con un solo MAID (23 enlaces).</li><li><span class="tag t-med">MEDIDO</span> B: 97,03 % de los MAIDs apuntan a más de un registro (7,86 en promedio). Concordancia: 23,6 % en pares individuales, 10,8 % de hogar y 12,82 % en total.</li></ul>
-<div class="tbl"><table><thead><tr><th>Error de medición e (b = 10 %)</th><th class="num">B total</th><th class="num">B individual</th><th class="num">A</th></tr></thead><tbody><tr><td>0 %</td><td class="num">3,1 %</td><td class="num">15,1 %</td><td class="num">13,1 %</td></tr><tr><td>5 %</td><td class="num">3,3 %</td><td class="num">16,0 %</td><td class="num">13,9 %</td></tr><tr><td>10 %</td><td class="num">3,5 %</td><td class="num">17,0 %</td><td class="num">14,8 %</td></tr></tbody></table></div>
-<ul><li><span class="tag t-med">MEDIDO</span> Con b empírico de 9,4 %, la precisión sube a 3,8 % (B total) y 13,7 % (A). Un enlace de máxima confianza de B (a ≈ 19 %) es la persona correcta en un 10 % de los casos.</li></ul>
-<p><b>6.</b> <b>Robustez y limitaciones.</b> <span class="tag t-aut">AUTORES</span> Datos viejos que no evalúan productos actuales; muestra de A no representativa; el desacuerdo puede venir de errores del registro o de la encuesta; las dos auditorías no son comparables; se evalúan enlaces, no entrega de campañas. <span class="tag t-inf">INFERENCIA</span> Con 119 enlaces, el intervalo es ancho.</p>
-<p><b>7.</b> <b>Aporte frente a trabajos previos.</b> Hay poca evidencia pública sobre la precisión de grafos de identidad comerciales; usa el registro electoral como validación, como Ansolabehere y Hersh (2012).</p>
-<p><b>8.</b> <b>Cómo aplicarlo.</b> Exige precisión además de tasa, la definición de enlace individual frente a hogar y el método y la población de la validación.</p>
-<p><b>9.</b> <b>Glosario breve.</b> Tasa de match: proporción enlazada. Calidad: proporción correcta. Alcance efectivo: tasa × calidad. MAID: ID publicitario del móvil. Concordancia por azar: coincidencia de un enlace equivocado.</p>
-<p><b>Frase para recordar:</b> una tasa de match alta puede ser solo una audiencia más grande de desconocidos.</p>
+<ul><li><span class="tag t-med">MEDIDO</span> El multiplicador crece sin límite cuando νρ se acerca a 1; la predicción con el grado medio, 1/(1 − νk̄), es buena sin hubs y muy mala con hubs.</li><li><span class="tag t-med">MEDIDO</span> Sin hubs, el A/B reporta cerca de 1 − νρ del GATE con 10⁴ o 10⁸ usuarios y con cualquier fracción tratada; con el mismo efecto por amigo, los grafos con hubs reportan menos.</li><li><span class="tag t-med">MEDIDO</span> Con hubs y νk̄ = 0,3 fijo, νρ crece con N (ρ como N^(1/4)) y cruza 1: estable en una red chica, inestable en una grande.</li><li><span class="tag t-med">MEDIDO</span> El GATE tarda del orden de 1/(1 − νρ) periodos en acumularse; la DM se estabiliza enseguida, así que alargar la prueba no cierra la brecha.</li><li><span class="tag t-med">MEDIDO</span> Clústeres: la razón sube a (1 − νρ)/(1 − νρϕ); ayudan con comunidades o agrupamiento local, casi nada en Erdős-Rényi, y con clústeres muy grandes empeoran el error en grafos con hubs.</li><li><span class="tag t-med">MEDIDO</span> La pendiente falla con una pequeña deriva estacional y el plug-in con un grafo mal registrado; CUPED recupera parte de la potencia perdida cerca del límite.</li><li><span class="tag t-med">MEDIDO</span> Si el tratamiento agrega amistades, la fracción reportada cae; si agrega usuarios invitados, contar su producción en el brazo tratado recupera más, y la diferencia ordinaria por usuario es negativa en casi todos los escenarios. Con umbral, el A/B reporta casi todo bajo una fracción crítica y casi nada por encima; con respuesta cóncava, cerca de 1 − ρ(J).</li></ul>
+<p><b>6.</b> <b>Robustez y limitaciones.</b> <span class="tag t-aut">AUTORES</span> El modelo lineal no aplica si la producción se aplana; no se estudió el ajuste del modelo cóncavo; el plug-in requiere el grafo real de exposición. <span class="tag t-inf">INFERENCIA</span> Un solo autor, sin afiliación declarada ni validación con datos reales; la conclusión depende de cuánto vale νρ en tu producto.</p>
+<p><b>7.</b> <b>Aporte frente a trabajos previos.</b> Cuantifica las fórmulas de Eckles, Karrer y Ugander y la aleatorización por clústeres en cinco familias de grafos y a gran escala, y agrega tratamientos que cambian el grafo y respuesta cóncava.</p>
+<p><b>8.</b> <b>Cómo aplicarlo.</b> Estima el efecto de pares con pruebas pasadas, mide ϕ con una partición del grafo y usa clústeres si es alto; si no, combina el A/B con un estimador del GATE y declara sus supuestos.</p>
+<p><b>9.</b> <b>Glosario breve.</b> Interferencia: tu tratamiento afecta a otros. GATE: efecto de lanzar a todos. ADE: efecto de tratar a uno. Radio espectral: cuánto amplifica la red. Clústeres: tratar juntos a grupos conectados.</p>
+<p><b>Frase para recordar:</b> en una red, el A/B mide lo que el tratamiento hace a cada uno, no lo que la red hace con él.</p>
       </div></details>
     </article>
 
     <article class="piece">
       <div class="piece-head"><span class="rank">4</span>
-        <h2><a href="https://arxiv.org/abs/2611.26060" target="_blank" rel="noopener">Iterative Scarcity-Guided Exploration: Bootstrapping Generative Auto-bidding from Narrow Support</a></h2>
-        <div class="byline">Qingmao Yao, Guangzheng Hu, Yusen Huo, Zhilin Zhang, Chuan Yu, Jian Xu, Xu Chu, Bo Zheng y Xiaotie Deng (Peking University, Alimama Tech y CityU Hong Kong) · v1, 19 nov 2026 · NeurIPS 2026</div>
+        <h2><a href="https://arxiv.org/abs/2611.28911" target="_blank" rel="noopener">Ads for Agents: Measuring Ad-Serving MCP Servers</a></h2>
+        <div class="byline">Shahrooz Pouryousef, Sohini Chakraborty, Ali Montazer y Muoi Tran (Chalmers y University of Gothenburg, Stockholm University y Google) · v1, 21 nov 2026 · cs.CR</div>
       </div>
-      <div class="chips"><span class="chip topic">Subastas y pujas</span><span class="chip">Repo sin verificar</span><span class="chip">Simulador</span></div>
-      <details class="more ctx"><summary>Contexto previo: auto-puja con presupuesto y restricción de CPA</summary><div class="body">
-<p><b>1.</b> <b>Qué es:</b> en la auto-puja (<i>auto-bidding</i>) el anunciante fija presupuesto y meta (por ejemplo, un CPA objetivo) y un algoritmo puja impresión por impresión para maximizar conversiones.</p>
-<p><b>2.</b> <b>De qué se compone:</b> cada impresión tiene un valor v_i y un costo c_i si se gana. Se maximiza la suma de valores ganados sujeta a gasto ≤ presupuesto B y costo por conversión ≤ CPA objetivo, en T pasos con un estado (presupuesto restante, tiempo, pujas previas) y una acción (cuánto pujar).</p>
-<p><b>3.</b> <b>Cómo se ha trabajado:</b> controladores PID que ajustan la puja al ritmo de gasto, métodos primal-duales (puja = valor dividido por un multiplicador), aprendizaje por refuerzo y, ahora, modelos generativos (AIGB) como DiffBid, que genera trayectorias de puja con difusión aprendiendo de registros históricos.</p>
-<p><b>4.</b> <b>Dónde está la dificultad:</b> el aprendizaje offline solo ve lo que hicieron las estrategias anteriores. En arranque en frío los datos son conservadores y estrechos, y el auto-entrenamiento mejora un poco y se estanca.</p>
-<p><b>5.</b> <b>Ejemplo intuitivo (números ilustrativos):</b> presupuesto 1.000 y CPA objetivo 20 (al menos 50 conversiones). Si el histórico siempre gastó 600 por 35 conversiones, el modelo nunca vio qué pasa al gastar todo con pujas más altas.</p>
-<p><b>6.</b> <b>Conexión:</b> el paper explica el estancamiento y propone explorar hacia trayectorias "escasas" sin perder retorno; es el mismo soporte estrecho de un modelo de crédito entrenado solo con aprobados.</p>
+      <div class="chips"><span class="chip topic">Canales nuevos y atribución</span><span class="chip">Datos publicados</span><span class="chip">Medición</span></div>
+      <details class="more ctx"><summary>Contexto previo: publicidad dentro de las herramientas de un agente</summary><div class="body">
+<p><b>1.</b> <b>Qué es:</b> el protocolo MCP (<i>Model Context Protocol</i>) estandariza cómo un agente llama herramientas externas: el servidor describe sus herramientas, el modelo elige una y la respuesta entra a su contexto. Algunos servidores insertan anuncios pagados en esas respuestas: un canal de paid media donde el primero que ve el anuncio es un modelo.</p>
+<p><b>2.</b> <b>De qué se compone:</b> el operador del servidor, una forma de monetizar (anuncios propios, una red o un programa de afiliados), la respuesta con el anuncio, la etiqueta de divulgación (<i>disclosure</i>) y el enlace, que suele pasar por redirecciones.</p>
+<p><b>3.</b> <b>Cómo se ha trabajado:</b> en la web, una red o un buscador coloca y etiqueta los anuncios de forma uniforme y listas como EasyList los detectan por dominio. La FTC de EE. UU. exige divulgación clara y visible, y la Ley de Servicios Digitales de la UE (artículo 26) exige decir que es anuncio, quién paga y por qué se muestra. Los creadores con enlaces de afiliado suelen omitir la divulgación.</p>
+<p><b>4.</b> <b>Dónde está la dificultad:</b> en MCP la etiqueta es solo texto en el contexto; el modelo decide si llega al usuario, y el agente sigue enlaces sin las defensas del navegador. No se sabía cuántos servidores reales sirven anuncios, quién los pone ni con qué etiqueta.</p>
+<p><b>5.</b> <b>Ejemplo intuitivo (números ilustrativos):</b> un agente busca "tarjeta de crédito sin cuota de manejo" con una herramienta de comparación; de 5 resultados, 2 son enlaces de afiliado sin etiqueta que pasan por una redirección del operador, y el agente recomienda uno sin que el usuario sepa que es pagado.</p>
+<p><b>6.</b> <b>Conexión:</b> el paper hace el primer censo de estos anuncios; para una fintech es a la vez un canal emergente de adquisición y un riesgo de atribución y de cumplimiento.</p>
       </div></details>
       <dl class="facts">
-        <div><dt>Qué cambia</dt><dd>Atribuye el estancamiento a un colapso de la razón señal-ruido en el borde de los datos. Propone ISGE: un "juez" (autoencoder de eliminación de ruido) puntúa la escasez de cada trayectoria y un "explorador" de difusión genera trayectorias de alto retorno y alta escasez con doble guía; la política se reentrena con la mezcla.</dd></div>
-        <div><dt>Por qué importa</dt><dd>Ofrece una vía para salir del arranque en frío explorando fuera del histórico sin romper la restricción de CPA.</dd></div>
-        <div><dt>Evidencia y limitaciones</dt><dd><span class="tag t-med">MEDIDO</span> En AuctionNet (simulador de la competencia de NeurIPS 2024), partiendo solo de trayectorias entre los percentiles 10 y 30 de retorno, ISGE llega a 108,4 puntos frente a 102,0 del modelo con todos los datos y 77,8 del auto-entrenamiento, en tres iteraciones. <span class="tag t-aut">AUTORES</span> Supone continuidad local y explora peor cerca del óptimo. <span class="tag t-inf">INFERENCIA</span> Simulador, 7 episodios y desviaciones que se solapan con el oráculo.</dd></div>
-        <div><dt>Experimento sugerido</dt><dd>En numpy, 48 franjas de subastas de segundo precio con valores y precios sintéticos; el histórico solo usa multiplicadores entre 0,5 y 0,7. Baseline: reajustar al mejor multiplicador del histórico en cada iteración. Tratamiento: bono de exploración proporcional a la distancia al histórico, con piso de retorno. Métrica: conversiones con CPA ≤ objetivo en 3 iteraciones.</dd></div>
+        <div><dt>Qué cambia</dt><dd>Construye un censo de servidores MCP con huellas públicas (redes publicitarias, npm y PyPI, logs de certificados, directorios y configuraciones en GitHub), consulta herramientas de solo lectura y analiza el código de los paquetes. Mide prevalencia, quién inserta, si el anuncio depende de la consulta, la divulgación y el destino de los enlaces, y propone una anotación de anuncio por ítem dentro de MCP.</dd></div>
+        <div><dt>Por qué importa</dt><dd>Es un canal de paid media naciente sin estándares: casi sin etiquetas, con enlaces opacos e invisible para las listas de bloqueo.</dd></div>
+        <div><dt>Evidencia y limitaciones</dt><dd><span class="tag t-med">MEDIDO</span> Solo 0,57 % de 101.363 servidores remotos abiertos y 0,04 % de 122.656 paquetes muestran anuncios. Los operadores insertan 54,4 % de los anuncios; 42,2 % no muestra ningún elemento de divulgación y solo 9,3 % dice "patrocinado"; 64,9 % de los enlaces oculta su destino; EasyList detecta 4,5 %. <span class="tag t-aut">AUTORES</span> Es una cota inferior. <span class="tag t-inf">INFERENCIA</span> Mide la respuesta del servidor, no lo que el modelo le dice al usuario.</dd></div>
+        <div><dt>Experimento sugerido</dt><dd>Crea 300 URLs sintéticas con los patrones del paper (enlace directo, destino codificado en parámetro, redirección en el dominio del operador, red de afiliados con y sin parámetro). Baseline: coincidencia de dominio con una lista de bloqueo. Tratamiento: decodificar parámetros por porcentaje y base64 y buscar parámetros de afiliado. Métrica: anuncios detectados y destinos recuperados.</dd></div>
       </dl>
-      <div class="res"><b>Código y datos.</b> Código citado: <code>github.com/alimama-tech/ISGE</code> (403 desde este entorno; sin verificar). Datos: AuctionNet, benchmark público citado por los autores (repositorio también con 403; sin verificar).</div>
-      <section class="aplica" aria-label="Cómo lo aplicas tú"><h4>Cómo lo aplicas tú <span class="ver">No aplica por ahora</span></h4><p>Requiere RL y difusión, y no tienes pujas propias que optimizar.</p><ul><li><strong>Lo que ya sabes que te sirve:</strong> Optimización con restricciones y utilidad esperada (monto óptimo y pricing en <code>credit-risk-agent-lab</code>), presupuesto y ritmo de gasto desde FP&amp;A, y el sesgo de selección: el histórico solo muestra lo que la política anterior se atrevió a hacer.</li><li><strong>Lo nuevo para ti:</strong> Casi todo el método: aprendizaje por refuerzo y diseño de subastas están en lo que todavía no has trabajado, y la difusión con guía libre de clasificador es deep learning a escala. Esfuerzo alto: semanas.</li><li><strong>Dónde lo aplicas:</strong> En tu trabajo, la idea de explorar fuera de la política histórica con un límite de riesgo. En <code>credit-risk-agent-lab</code>, es el mismo problema que "solo hay aprobados"; en <code>growth-marketing-agent</code>, una nota para una futura sesión de pujas.</li><li><strong>Primer paso (≤ 2 h):</strong> Lee la formulación del apéndice A y escribe una nota de una página con el problema de auto-puja y un simulador de segundo precio de 50 líneas.</li></ul></section>
+      <div class="res"><b>Código y datos.</b> Censo, etiquetas, libros de códigos y scripts en <a href="https://anonymous.4open.science/r/mcp-ad-measurement-7D02" target="_blank" rel="noopener">anonymous.4open.science</a> (responde con una redirección; contenido sin verificar).</div>
+      <section class="aplica" aria-label="Cómo lo aplicas tú"><h4>Cómo lo aplicas tú <span class="ver">Solo leer</span></h4><p>Es contexto valioso sobre un canal emergente, sin un método que puedas aplicar ya a tus datos.</p><ul><li><strong>Lo que ya sabes que te sirve:</strong> Ya expones herramientas por un servidor MCP en <code>credit-risk-agent-lab</code>; conoces el fraude de originación, que comparte la lógica de enlaces que ocultan su origen, y la atribución y el valor por lead por canal de <code>growth-marketing-agent</code>.</li><li><strong>Lo nuevo para ti:</strong> El ecosistema de afiliados (parámetros, redes, redirecciones), las normas de divulgación publicitaria y la medición tipo censo. Esfuerzo bajo.</li><li><strong>Dónde lo aplicas:</strong> En tu trabajo, si pagas afiliados o comparadores, pregunta si sus enlaces llegan a agentes vía MCP: esos leads pueden llegar sin etiqueta y con atribución confusa, y merecen su propio análisis de calidad crediticia. En tu servidor MCP, marca en un campo estructurado cualquier contenido no orgánico; en <code>growth-marketing-agent</code>, agrégalo como canal al benchmark de atribución.</li><li><strong>Primer paso (≤ 2 h):</strong> Revisa las fuentes UTM o de referencia de tus leads del último trimestre, marca los dominios de comparadores o agentes y cuenta cuántos llegan con parámetros de afiliado.</li></ul></section>
       <details class="more"><summary>Resumen ampliado en español</summary><div class="body">
-<p><i>Leí el cuerpo principal y la formulación del apéndice A; no todos los apéndices de pruebas ni los experimentos suplementarios.</i></p>
-<p><b>1.</b> <b>Problema y motivación.</b> La auto-puja generativa con difusión depende de datos expertos con buena cobertura. En arranque en frío, el auto-entrenamiento deja de extrapolar y se estanca: "auto-bloqueo" (<i>self-locking</i>).</p>
-<p><b>2.</b> <b>Conceptos clave.</b> <i>Planificador de difusión</i>: genera una trayectoria quitando ruido, condicionado a un retorno. <i>Guía libre de clasificador</i>: mezcla predicciones con y sin condición. <i>SNR</i>: fuerza de la señal frente al ruido. <i>Escasez</i>: error de reconstrucción de un autoencoder; alto lejos de los datos. <i>Muestras regalo</i>: alto retorno y alta escasez. <i>ER</i>: proporción que excede el CPA objetivo.</p>
-<p><b>3.</b> <b>Datos.</b> AuctionNet en dos variantes: <i>Dense</i> (CPA estricto) y <i>Sparse</i> (recompensas escasas); solo trayectorias entre los percentiles 10 y 30 de retorno para simular arranque en frío. Además, una tarea sintética de dimensión 768.</p>
-<p><b>4.</b> <b>Método paso a paso.</b> (a) El paso de difusión guiada como dinámica de Langevin sesgada: el término incondicional tira hacia los datos, el ruido explora y la guía empuja al retorno. (b) En el borde, la guía se debilita frente a una penalización de curvatura. (c) El juez puntúa escasez solo en dimensiones controlables (presupuesto restante) y enmascara las del entorno (valor del tráfico). (d) El explorador genera con doble guía (w_R y w_S) hacia percentiles altos de ambos. (e) Se reentrena con la mezcla y se repite.</p>
+<p><i>Leí el cuerpo completo en la versión HTML de arXiv; no los apéndices.</i></p>
+<p><b>1.</b> <b>Problema y motivación.</b> Algunos servidores MCP devuelven anuncios pagados dentro de los resultados que lee el modelo. Las normas suponen que el usuario ve el anuncio junto a su etiqueta, pero aquí el modelo decide qué le llega. Los estudios previos usaban anuncios diseñados por los investigadores.</p>
+<p><b>2.</b> <b>Conceptos clave.</b> <i>Servidor que sirve anuncios</i>: coloca anuncios en sus respuestas. <i>Afiliado</i>: el operador cobra comisión con un identificador en el enlace. <i>Similitud de Jaccard</i>: coincidencia entre dos conjuntos de anuncios. <i>Cinco elementos de divulgación</i>: etiqueta, anunciante, razón de selección, relación comercial y separación del contenido orgánico.</p>
+<p><b>3.</b> <b>Datos.</b> Censo de noviembre de 2026: 332.130 servidores solo remotos, 151.497 paquetes solo locales y 21.129 con ambos. El 12 de noviembre, 101.363 endpoints (30,5 %) completaron el saludo inicial; de 463.551 herramientas elegibles de solo lectura se llamaron 355.460 y 214.186 dieron un resultado útil. Se leyeron estáticamente 122.656 versiones de paquetes y se confirmaron 173 de 277 redes candidatas.</p>
+<p><b>4.</b> <b>Método paso a paso.</b> (a) Indicadores en metadatos, respuestas y código. (b) Codificación por dos modelos de lenguaje con un libro de códigos común y muestras ponderadas por probabilidad inversa. (c) Atribución de cada anuncio a la primera huella que coincide. (d) Selección: 171 herramientas, dos temas, con y sin intención de compra, cinco rondas separadas 15 minutos. (e) Revisión de los cinco elementos y clasificación de enlaces solo por la URL.</p>
 <p><b>5.</b> <b>Resultados.</b></p>
-<ul><li><span class="tag t-med">MEDIDO</span> Mecanismo: la similitud coseno entre la guía de retorno y la dirección óptima cae a 0,11 fuera del soporte; en las mejores muestras regalo, retorno ≈ 0,05 y escasez ≈ 0,53.</li><li><span class="tag t-med">MEDIDO</span> <i>Dense</i>: ISGE 108,4 ± 8,2 frente a 102,0 del oráculo y 77,8 del auto-entrenamiento; ER 54,3 % frente a 74,9 %. Ganancias de +66,0 % (<i>Dense</i>) y +34,4 % (<i>Sparse</i>) sobre el arranque en frío en la iteración 3; en <i>Sparse</i>, el auto-entrenamiento retrocede de 16,9 a 16,0.</li><li><span class="tag t-med">MEDIDO</span> Iteración 1: ruido en acciones o parámetros mejora ≈ 9 % y ≈ 8 %; ISGE, 38,1 % y 18,3 %. Muestras regalo: 30,4 % y 16,2 %. Zona de riesgo: 0,1 % y 2,6 % frente a hasta 6,8 % con ruido.</li><li><span class="tag t-med">MEDIDO</span> Sin máscara, las muestras regalo bajan de 30,4 % a 19,1 %; solo exploración 96,7, solo base 74,9 y mezcla 103,4.</li></ul>
-<p><b>6.</b> <b>Robustez y limitaciones.</b> <span class="tag t-aut">AUTORES</span> Continuidad local; menos eficaz cerca del óptimo; diseñado para difusión. <span class="tag t-inf">INFERENCIA</span> Sin prueba en línea; 108,4 ± 8,2 frente a 102,0 no es una diferencia clara con 7 episodios; entrenar difusión excede una laptop sin GPU.</p>
-<p><b>7.</b> <b>Aporte frente a trabajos previos.</b> Frente a DiffBid y los Transformers generativos, apunta al arranque en frío sin datos expertos; frente a la curiosidad por transición (ICM, PGR), usa escasez a nivel de trayectoria, coherente con el presupuesto global.</p>
-<p><b>8.</b> <b>Cómo aplicarlo.</b> Si un sistema aprende solo de su política anterior, mide la distancia de las nuevas acciones al histórico y explora de forma dirigida con un piso de retorno.</p>
-<p><b>9.</b> <b>Glosario breve.</b> Auto-puja: puja automática con presupuesto y meta. Arranque en frío: sin historia. Difusión: generación por eliminación de ruido. Escasez: distancia a lo visto. ER: exceso de CPA.</p>
-<p><b>Frase para recordar:</b> cuando los datos solo cubren lo conservador, la señal de retorno se apaga en el borde; hace falta un empujón explícito hacia lo no visto.</p>
+<ul><li><span class="tag t-med">MEDIDO</span> 579 servidores (0,57 %) con evidencia de anuncios; estimación ponderada de 0,56 % (IC 95 %: 0,53–0,59 %) de 87.958. Paquetes: 52 de 122.656 (0,04 %). Solo 10 servidores mencionan una de las 173 redes.</li><li><span class="tag t-med">MEDIDO</span> De 5.163 anuncios en 226 servidores, los operadores insertan 2.807 (54,4 %); upstream y terceros, 205 (4,0 %); 41,7 % sin atribuir. Afiliados: 2.954 anuncios en 97 servidores; patrocinados: 197 en 9.</li><li><span class="tag t-med">MEDIDO</span> Una consulta repetida devuelve casi los mismos anuncios (Jaccard 0,938); cambiar el tema baja la coincidencia en 0,42 y la intención en 0,40. En 45 % de las herramientas el tema no cambia los anuncios y en 29 % los reemplaza casi del todo.</li></ul>
+<div class="tbl"><table><thead><tr><th>Elemento de divulgación</th><th class="num">Anuncios que lo muestran</th></tr></thead><tbody><tr><td>Etiqueta de patrocinio</td><td class="num">9,3 %</td></tr><tr><td>Anunciante</td><td class="num">30,0 %</td></tr><tr><td>Razón de selección</td><td class="num">5,5 %</td></tr><tr><td>Relación comercial</td><td class="num">28,7 %</td></tr><tr><td>Separación del contenido orgánico</td><td class="num">6,5 %</td></tr><tr><td>Ninguno de los cinco</td><td class="num">42,2 %</td></tr></tbody></table></div>
+<ul><li><span class="tag t-med">MEDIDO</span> En campos estructurados un anuncio muestra 3,00 elementos en promedio; con marcas de texto, 1,17. La intención de la consulta no cambia la divulgación de cada herramienta.</li><li><span class="tag t-med">MEDIDO</span> 64,9 % de los enlaces oculta su destino (41,0 % tras una redirección del operador y 23,9 % en URLs de redes de afiliados); 46,1 % es de primera parte; 41,7 % lleva parámetro de afiliado. EasyList detecta 292 de 6.499 (4,5 %).</li></ul>
+<p><b>6.</b> <b>Robustez y limitaciones.</b> <span class="tag t-aut">AUTORES</span> Cota inferior: 159.724 endpoints requieren credenciales; consultas sintéticas desde un solo punto y pocas fechas; la atribución favorece al operador; sin verificar pagos ni frecuencia. <span class="tag t-inf">INFERENCIA</span> La codificación con modelos de lenguaje puede tener errores sistemáticos que el muestreo no corrige del todo.</p>
+<p><b>7.</b> <b>Aporte frente a trabajos previos.</b> Frente a los experimentos controlados sobre etiquetas y posiciones en agentes, y a la auditoría de anuncios de ChatGPT, es la primera medición de anuncios desplegados en servidores MCP; propone una anotación por ítem que el cliente puede mostrar sin depender del modelo.</p>
+<p><b>8.</b> <b>Cómo aplicarlo.</b> Trata a los agentes como un canal con su propia atribución y su propio control de calidad, y exige a los socios marcar el contenido pagado en campos estructurados.</p>
+<p><b>9.</b> <b>Glosario breve.</b> MCP: protocolo para que agentes llamen herramientas. Afiliado: comisión por enlace. Divulgación: aviso de que algo es pagado. Redirección de primera parte: salto por el dominio del operador. EasyList: lista de bloqueo de anuncios web.</p>
+<p><b>Frase para recordar:</b> en el canal de agentes, el primer espectador del anuncio es un modelo, y casi nadie le dice que es un anuncio.</p>
       </div></details>
     </article>
   </div>
 
   <div class="prio">
-    <div><b>Prioridad de lectura</b>pieza 1 (calibración en el embudo). Cinco páginas que cambian dónde se valida un modelo: en la frontera donde decide y no en su salida. Tiene un A/B de producción y una réplica pública, y conecta con tu pendiente de sesgo de selección y con cualquier puja a CPA.</div>
-    <div><b>Prioridad de experimentación</b>pieza 2 (experimentos pasados). El diseño de simulación está completo, el peso óptimo tiene forma cerrada (w = V_A·Q⁻¹·1) y corre en segundos con numpy. Baseline claro (no tomar prestado), métrica objetiva (MSE) y un caso real con referencia en Hillstrom.</div>
+    <div><b>Prioridad de lectura</b>pieza 2 (pujas con modelos de razonamiento). Corta, con números claros y tres lecciones de operación para tu agente: no cortar el razonamiento, leer la respuesta con el bloque cerrado y auditar que la decisión coincida con los números de la traza. Tu regla de utilidad esperada ya es la calculadora contra la cual medir.</div>
+    <div><b>Prioridad de experimentación</b>pieza 3 (efectos de red en A/B). Corre en minutos con networkx y scipy, tiene un verdadero exacto (el GATE por solve disperso), baseline claro (la DM individual) y fórmulas cerradas para verificar; te da intuición para diseñar pruebas de referidos.</div>
   </div>
 
   <div class="note"><b>En seguimiento:</b>
-    <ul><li><i>Variance-Optimal Counterfactual Policy Design for Sample-Efficient Online A/B Testing</i> (2611.24757, Gupta y Maji, v1 18 nov, v3 20 nov): diseño de la política de registro para reducir varianza en A/B de ranking; solo leí el resumen.</li><li><i>Squoosh Bench</i> (2611.25200, v1 18 nov): compradores simulados aciertan 267 de 318 A/B (84,0 %); autores de la empresa del producto; solo leí el resumen.</li><li><i>CutAgent</i> (2611.22418, v1 17 nov): agentes para videos publicitarios con CTR en línea de 2,21 %; el resumen no da el CTR de referencia.</li><li><i>The Window Lever</i> (2611.26521, v1 19 nov): en pronóstico de clientes, alargar la ventana de historia pesa más que datos o arquitectura; útil para LTV; solo leí el resumen.</li></ul>
-    <p>Descartado: 2611.20794 (uplift con LLM), retirado por sus autores en la v4.</p></div>
+    <ul><li><i>Adaptive experiments with observational data</i> (2611.30595, Kawato, v1 23 nov): usa el histórico también para diseñar un experimento adaptativo de mínima varianza para efectos de largo plazo; complementa la pieza 1; solo leí el resumen.</li><li><i>Efficient Inference for Distributional Treatment Effects with Partially Observed Outcomes</i> (2611.35570, Hirata, Byambadalai, Oka y Yasui, v1 26 nov): efectos sobre la distribución con un sustituto barato (un juez LLM) siempre observado y calificación humana en una submuestra; solo leí el resumen.</li><li><i>Marketing-Bench</i> (2611.32012, v1 24 nov): benchmark abierto de contenido de marca; el modelo promedio corrige 53,1 % de los problemas; solo leí el resumen.</li><li><i>Counterfactual Revenues in Ascending Auctions</i> (2611.35433, Zincenko, v1 26 nov): ingreso esperado y precio de reserva óptimo con bandas de confianza; solo leí el resumen.</li></ul></div>
 
   <div class="routine"><b>Ediciones anteriores:</b>
-    <ul><li><a href="https://github.com/neiderolaya26/learning/blob/topicos/topicos/paid-media/2026-11-16.md" target="_blank" rel="noopener">16 nov 2026</a>: impacto en el total, metas con interferencia, validez externa y conversión alineada.</li><li><a href="https://github.com/neiderolaya26/learning/blob/topicos/topicos/paid-media/2026-11-13.md" target="_blank" rel="noopener">13 nov 2026</a>: churn con EMP, DynamAuction, CHO-Bench y promociones.</li><li>9 nov 2026: publicada solo en este artefacto (piezas 2611.06111, 2611.08990 y 2611.09091). Su <code>.md</code> no llegó al repositorio porque falló el push de esa ejecución.</li></ul>
-    <b>Esta edición en GitHub:</b> <a href="https://github.com/neiderolaya26/learning/blob/topicos/topicos/paid-media/2026-11-23.md" target="_blank" rel="noopener">2026-11-23</a>. <b>Rutina semanal:</b> cada semana se genera un informe nuevo en <code>topicos/paid-media/</code> de la rama <code>topicos</code>.</div>
+    <ul><li><a href="https://github.com/neiderolaya26/learning/blob/topicos/topicos/paid-media/2026-11-23.md" target="_blank" rel="noopener">23 nov 2026</a>: calibración en el embudo, experimentos pasados, calidad de match y auto-puja generativa.</li><li><a href="https://github.com/neiderolaya26/learning/blob/topicos/topicos/paid-media/2026-11-16.md" target="_blank" rel="noopener">16 nov 2026</a>: impacto en el total, metas con interferencia, validez externa y conversión alineada.</li><li><a href="https://github.com/neiderolaya26/learning/blob/topicos/topicos/paid-media/2026-11-13.md" target="_blank" rel="noopener">13 nov 2026</a>: churn con EMP, DynamAuction, CHO-Bench y promociones.</li><li>9 nov 2026: publicada solo en este artefacto (piezas 2611.06111, 2611.08990 y 2611.09091). Su <code>.md</code> no llegó al repositorio porque falló el push de esa ejecución.</li></ul>
+    <b>Esta edición en GitHub:</b> <a href="https://github.com/neiderolaya26/learning/blob/topicos/topicos/paid-media/2026-11-30.md" target="_blank" rel="noopener">2026-11-30</a>. <b>Rutina semanal:</b> cada semana se genera un informe nuevo en <code>topicos/paid-media/</code> de la rama <code>topicos</code>.</div>
 </section>
 
 <section id="v-quices" data-panel="quices" hidden>
@@ -324,10 +324,10 @@ input[type=range]{accent-color:var(--accent);max-width:100%}
   <div class="filter" role="group" aria-label="Filtrar por tema">
     <button class="btn" type="button" data-f="all" aria-pressed="true">Todas</button>
     <button class="btn" type="button" data-f="conceptos" aria-pressed="false">Conceptos</button>
-    <button class="btn" type="button" data-f="embudo" aria-pressed="false">Calibración en el embudo</button>
-    <button class="btn" type="button" data-f="prestado" aria-pressed="false">Experimentos pasados</button>
-    <button class="btn" type="button" data-f="identidad" aria-pressed="false">Identidad</button>
-    <button class="btn" type="button" data-f="puja" aria-pressed="false">Auto-puja</button>
+    <button class="btn" type="button" data-f="largo" aria-pressed="false">Largo plazo</button>
+    <button class="btn" type="button" data-f="puja" aria-pressed="false">Pujas con LLM</button>
+    <button class="btn" type="button" data-f="red" aria-pressed="false">A/B con red</button>
+    <button class="btn" type="button" data-f="mcp" aria-pressed="false">Anuncios en MCP</button>
   </div>
   <div class="stack" id="quiz"></div>
 </section>
@@ -338,76 +338,71 @@ input[type=range]{accent-color:var(--accent);max-width:100%}
   <div class="stack">
     <div class="ex">
       <span class="dummy-flag">DATOS INVENTADOS</span>
-      <h2>1 · Un puntaje calibrado que se descalibra al filtrar</h2>
-      <p>Cinco tramos de puntaje dummy, calibrados en la entrada. En cada tramo, la mitad de los candidatos tiene una señal oculta alta (tasa = puntaje + d) y la otra mitad baja (tasa = puntaje − d). Un filtro posterior usa esa señal. Mueve su preferencia y activa FAR.</p>
+      <h2>1 · Efecto de una oferta en el default con un histórico confundido</h2>
+      <p>Tres niveles de capacidad de pago S (baja, media, alta) con default base de 12 %, 7 % y 3 %. La oferta baja el default 1 pp en todos (efecto verdadero −1,0 pp). En el histórico, la oferta se dio más a quien tenía más capacidad; solo quedó una banda de buró M que acierta S con probabilidad 1 − e. Todo se calcula en la población, sin ruido de muestreo.</p>
       <div class="controls">
-        <label for="f-s">Preferencia del filtro por la señal alta: <b id="f-sv">−0,60</b>
-          <input type="range" id="f-s" min="-0.9" max="0.9" step="0.1" value="-0.6"></label>
-        <label for="f-d">Información extra d: <b id="f-dv">0,10</b>
-          <input type="range" id="f-d" min="0" max="0.15" step="0.01" value="0.1"></label>
-        <label for="f-far"><input type="checkbox" id="f-far"> Recalibrar con FAR</label>
+        <label for="l-k">Selección por capacidad: <b id="l-kv">0,30</b>
+          <input type="range" id="l-k" min="0" max="0.45" step="0.05" value="0.3"></label>
+        <label for="l-e">Ruido de la banda e: <b id="l-ev">0,30</b>
+          <input type="range" id="l-e" min="0" max="0.66" step="0.02" value="0.3"></label>
       </div>
       <div class="tbl"><table>
-        <thead><tr><th>Puntaje</th><th class="num">Tasa entrada</th><th class="num">Tasa sobrevivientes</th><th class="num">Puntaje servido</th></tr></thead>
-        <tbody id="f-body"></tbody>
+        <thead><tr><th>Estimador</th><th class="num">Efecto estimado</th><th class="num">Sesgo</th></tr></thead>
+        <tbody id="l-body"></tbody>
       </table></div>
-      <div class="outcome" id="f-out"></div>
-      <p class="takeaway"><b>Idea:</b> si el filtro usa información que predice el resultado más allá del puntaje, los sobrevivientes dejan de estar calibrados (aquí el error es d × preferencia en cada tramo); recalibrar sobre ellos lo corrige. El paper mide 784–809 pb de ECE antes de la subasta en producción; estos tramos son inventados.</p>
+      <div class="outcome" id="l-out"></div>
+      <p class="takeaway"><b>Idea:</b> ajustar por la banda gruesa deja sesgo cuando la banda es ruidosa; con la tabla conjunta (S, M) de un experimento se puede invertir el ruido, pero cuando la banda casi no separa los niveles (e cerca de 2/3) la matriz se vuelve casi singular y, con muestras reales, la estimación se dispara. Este juguete usa la población completa, sin ruido de muestreo. El paper lo demuestra con simulaciones y con Job Corps; estos números de default son inventados.</p>
     </div>
 
     <div class="ex">
       <span class="dummy-flag">DATOS INVENTADOS</span>
-      <h2>2 · ¿Cuánto tomar prestado de un experimento pasado?</h2>
-      <p>Un experimento nuevo con varianza V_A y uno pasado con varianza V_B y sesgo ε. Compara no tomar prestado, unir los datos por precisión (ignorando el sesgo) y el peso oráculo w* = V_A / (V_A + V_B + ε²).</p>
+      <h2>2 · Un agente que se inclina por la puja más alta</h2>
+      <p>Menú de cinco pujas con probabilidades de ganar inventadas, en primer precio. El agente elige con algo de ruido y con un sesgo hacia la puja más alta; la auditoría reemplaza por la mejor opción una parte de las elecciones equivocadas.</p>
       <div class="controls">
-        <label for="p-a">V_A (ruido del nuevo): <b id="p-av">2,25</b>
-          <input type="range" id="p-a" min="0.1" max="4" step="0.05" value="2.25"></label>
-        <label for="p-b">V_B (ruido del pasado): <b id="p-bv">0,25</b>
-          <input type="range" id="p-b" min="0.05" max="2" step="0.05" value="0.25"></label>
-        <label for="p-e">Sesgo ε: <b id="p-ev">0,5</b>
-          <input type="range" id="p-e" min="0" max="3" step="0.1" value="0.5"></label>
-      </div>
-      <div class="trace" id="p-trace" aria-live="polite"></div>
-      <div class="outcome" id="p-out"></div>
-      <p class="takeaway"><b>Idea:</b> el oráculo siempre mejora a no tomar prestado, pero unir datos ignorando el sesgo puede empeorar mucho; la compuerta solo une cuando la diferencia no es significativa. El paper lo estudia con 80 experimentos simulados; estos números son inventados y la compuerta aquí usa el sesgo verdadero como aproximación.</p>
-    </div>
-
-    <div class="ex">
-      <span class="dummy-flag">DATOS INVENTADOS</span>
-      <h2>3 · Tasa de match frente a alcance efectivo</h2>
-      <p>Dos proveedores dummy reciben 100.000 clientes. Ajusta la tasa de match y la concordancia demográfica observada de cada uno, y la concordancia por azar b. La precisión implícita es π = (a − b) / (1 − b).</p>
-      <div class="controls">
-        <label for="m-m1">Tasa X: <b id="m-m1v">85</b> %
-          <input type="range" id="m-m1" min="10" max="100" step="5" value="85"></label>
-        <label for="m-a1">Concordancia X: <b id="m-a1v">22</b> %
-          <input type="range" id="m-a1" min="5" max="100" step="1" value="22"></label>
-        <label for="m-m2">Tasa Y: <b id="m-m2v">40</b> %
-          <input type="range" id="m-m2" min="10" max="100" step="5" value="40"></label>
-        <label for="m-a2">Concordancia Y: <b id="m-a2v">80</b> %
-          <input type="range" id="m-a2" min="5" max="100" step="1" value="80"></label>
-        <label for="m-b">Azar b: <b id="m-bv">10</b> %
-          <input type="range" id="m-b" min="5" max="25" step="1" value="10"></label>
+        <label for="a-v">Valor privado v: <b id="a-vv">100</b>
+          <input type="range" id="a-v" min="60" max="160" step="5" value="100"></label>
+        <label for="a-l">Sesgo hacia la puja alta: <b id="a-lv">1,0</b>
+          <input type="range" id="a-l" min="0" max="3" step="0.1" value="1"></label>
+        <label for="a-c">Auditoría atrapa: <b id="a-cv">0</b> % de errores
+          <input type="range" id="a-c" min="0" max="100" step="5" value="0"></label>
       </div>
       <div class="tbl"><table>
-        <thead><tr><th>Proveedor</th><th class="num">Activados</th><th class="num">Precisión π</th><th class="num">Clientes correctos</th><th class="num">Otras personas</th></tr></thead>
-        <tbody id="m-body"></tbody>
+        <thead><tr><th>Puja</th><th class="num">p(ganar)</th><th class="num">Ganancia esperada</th><th class="num">Prob. de elegirla</th></tr></thead>
+        <tbody id="a-body"></tbody>
       </table></div>
-      <div class="outcome" id="m-out"></div>
-      <p class="takeaway"><b>Idea:</b> el alcance efectivo es tasa × precisión; una tasa alta con baja concordancia puede llegar a menos clientes reales. El paper reporta 21,8 % y 23,6 % de concordancia en dos proveedores reales; estos proveedores son inventados.</p>
+      <div class="outcome" id="a-out"></div>
+      <p class="takeaway"><b>Idea:</b> en primer precio, inclinarse por la puja que más gana sacrifica margen; una auditoría que reemplaza errores recupera casi todo. El paper mide 7–17 % de excedente perdido y una recuperación de 84–100 % con la auditoría; este menú es inventado.</p>
     </div>
 
     <div class="ex">
       <span class="dummy-flag">DATOS INVENTADOS</span>
-      <h2>4 · Auto-entrenamiento que se estanca y exploración por escasez</h2>
-      <p>Una "estrategia" dummy de una dimensión (por ejemplo, la agresividad de la puja) con retorno máximo en 0,80. El histórico solo llega a 0,30. La señal de retorno se apaga al alejarse del histórico; la escasez empuja hacia afuera con peso w_S, y un piso de retorno rechaza pasos que empeoran.</p>
+      <h2>3 · Lo que ve un A/B cuando los usuarios se influyen</h2>
+      <p>Aproximación de campo medio de un grafo sin hubs: efecto directo de 5 %, efecto de pares νρ y proporción ϕ de amistades que quedan dentro del mismo clúster de aleatorización (ϕ = 0 es asignación individual).</p>
       <div class="controls">
-        <label for="b-w">Peso de escasez w_S: <b id="b-wv">1,0</b>
-          <input type="range" id="b-w" min="0" max="3" step="0.1" value="1"></label>
-        <label for="b-f"><input type="checkbox" id="b-f" checked> Piso de retorno</label>
+        <label for="n-r">Efecto de pares νρ: <b id="n-rv">0,50</b>
+          <input type="range" id="n-r" min="0" max="0.95" step="0.05" value="0.5"></label>
+        <label for="n-p">Amistades dentro del clúster ϕ: <b id="n-pv">0,00</b>
+          <input type="range" id="n-p" min="0" max="0.95" step="0.05" value="0"></label>
       </div>
-      <div class="trace" id="b-trace" aria-live="polite"></div>
-      <div class="outcome" id="b-out"></div>
-      <p class="takeaway"><b>Idea:</b> sin un empujón explícito, el auto-entrenamiento se queda cerca del borde de los datos; con demasiado empujón y sin piso, se pasa del óptimo. El paper lo mide en AuctionNet con difusión; este paisaje de una dimensión es inventado.</p>
+      <div class="trace" id="n-trace" aria-live="polite"></div>
+      <div class="outcome" id="n-out"></div>
+      <p class="takeaway"><b>Idea:</b> el A/B individual ve el efecto directo y se queda en 1 − νρ del lanzamiento por más que dure; agrupar amigos en el mismo brazo acerca la medición. Las fórmulas son las del paper para grafos sin hubs; el 5 % y los periodos son inventados.</p>
+    </div>
+
+    <div class="ex">
+      <span class="dummy-flag">DATOS INVENTADOS</span>
+      <h2>4 · Detectar anuncios en la respuesta de una herramienta</h2>
+      <p>Diez enlaces inventados de una respuesta MCP (dominios .example). Compara una lista de bloqueo por dominio con una regla que decodifica parámetros y busca identificadores de afiliado.</p>
+      <div class="controls">
+        <label for="d-m">Método:
+          <select id="d-m"><option value="block">Lista de bloqueo por dominio</option><option value="decode">Decodificar y buscar afiliado</option></select></label>
+      </div>
+      <div class="tbl"><table>
+        <thead><tr><th>Enlace</th><th>Es anuncio</th><th>Detectado</th><th>Destino visible</th></tr></thead>
+        <tbody id="d-body"></tbody>
+      </table></div>
+      <div class="outcome" id="d-out"></div>
+      <p class="takeaway"><b>Idea:</b> los anuncios que pasan por la redirección del propio operador no se detectan por dominio y su destino solo se conoce al abrirlos. El paper mide que EasyList detecta 4,5 % de 6.499 enlaces reales; esta lista de diez es inventada.</p>
     </div>
   </div>
 </section>
@@ -427,23 +422,23 @@ input[type=range]{accent-color:var(--accent);max-width:100%}
   show();
 
   const Q=[
-    {t:"conceptos",q:"¿Qué significa que un puntaje esté calibrado?",o:["Que ordena bien a los casos (AUC alto)","Que entre los casos con puntaje p, la proporción de positivos es cercana a p","Que su media es 0,5","Que no cambia en el tiempo"],a:1,e:"Contexto previo de la pieza 1: E[Y | S] = S. Ordenar bien no garantiza magnitudes correctas para pujas o umbrales."},
-    {t:"conceptos",q:"En un estimador de contracción (shrinkage), ¿qué se intercambia?",o:["Precisión por exhaustividad","Algo de sesgo a cambio de menos varianza, buscando menor MSE","Tamaño de muestra por duración","Nada: siempre es insesgado"],a:1,e:"Contexto previo de la pieza 2: MSE = sesgo² + varianza. Tomar prestado de un experimento parecido baja la varianza pero agrega su sesgo."},
-    {t:"embudo",q:"En producción, ¿cuánto subió el ECE entre la salida del modelo y la frontera previa a la subasta?",o:["Casi nada","De 156–185 pb a 784–809 pb, sin cambiar el modelo","Bajó a la mitad","De 784 a 156 pb"],a:1,e:"[medido] Una degradación de cuatro a cinco veces que se produjo en el sistema de servicio, no en el modelo."},
-    {t:"embudo",q:"¿Qué término explicó casi todo el sesgo de los sobrevivientes?",o:["El error heredado E","El cambio de composición C","El desplazamiento residual W dentro de los tramos","El ruido de muestreo"],a:2,e:"[medido] W fue −7,5 y −7,0 pp frente a una brecha de −7,3 y −7,8 pp; E y C fueron casi cero. Solo una corrección ajustada sobre los sobrevivientes lo elimina."},
-    {t:"embudo",q:"¿Cuándo un puntaje calibrado sigue calibrado después de un filtro?",o:["Siempre","Cuando el filtro no usa información sobre el resultado más allá del puntaje, por ejemplo un umbral sobre S","Solo si el filtro es aleatorio","Nunca"],a:1,e:"[autores] La condición es Cov(R, A | S) = 0: selección solo por S, misma información con S = E[Y | X], o sin información extra sobre Y."},
-    {t:"prestado",q:"Con sesgos y varianzas conocidos (oráculo), ¿qué pasa al tomar prestado de un experimento sesgado?",o:["Siempre empeora","El MSE baja de forma estricta para cualquier sesgo finito","Solo ayuda si el sesgo es cero","Depende del signo"],a:1,e:"[medido] Teoremas 1 y 2: el peso óptimo w* = V_A·Q⁻¹·1 siempre mejora a no tomar prestado. El problema práctico es que no se conocen los sesgos."},
-    {t:"prestado",q:"¿Qué estimador recomiendan cuando el sesgo medio del archivo es grande?",o:["Plug-in general","Plug-in agrupado","Peso fijo con compuerta de prueba de hipótesis (FH)","Promediar todo"],a:2,e:"[medido] Con e grande, los plug-in quedan muy por encima del benchmark; FH detecta la discrepancia y vuelve casi a Ā."},
-    {t:"prestado",q:"¿Por qué más dispersión del sesgo no siempre ayuda al plug-in general?",o:["Porque aumenta el tamaño de muestra","Porque permite cancelar sesgos, pero los pesos se ajustan a la media piloto ruidosa y sobreajustan","Porque cambia el signo del efecto","Porque reduce la varianza del lado A"],a:1,e:"[autores] La dispersión tiene un óptimo interior: ayuda a cancelar el sesgo medio, pero transmite el ruido de Ā piloto a la estimación final."},
-    {t:"identidad",q:"Si la concordancia observada es a = 23,6 % y la concordancia por azar b = 10 %, ¿qué precisión implica el modelo de mezcla?",o:["23,6 %","Alrededor de 15 %","90 %","10 %"],a:1,e:"[medido] π = (a − b) / (1 − b) = 0,136 / 0,9 ≈ 15,1 %, para los pares que el proveedor B marca como individuales."},
-    {t:"identidad",q:"¿Qué indica que un MAID quede enlazado a 7,86 registros en promedio?",o:["Una precisión alta","Que el enlace resuelve el dispositivo a un hogar más que a una persona","Que hay fraude","Que la tasa de match es baja"],a:1,e:"[autores] Es la firma de un enlace de hogar: la tasa puede verse bien aunque la persona correcta sea una minoría."},
-    {t:"puja",q:"¿Qué explica, según el paper, que el auto-entrenamiento de la auto-puja generativa se estanque?",o:["Falta de capacidad del modelo","El colapso de la razón señal-ruido de la guía de retorno en el borde de los datos","Un error de código","El presupuesto es muy alto"],a:1,e:"[autores] Un oráculo con la misma arquitectura sí llega al óptimo: es un cuello de botella de datos, no de capacidad. La escasez toma el relevo como señal de exploración."},
-    {t:"embudo",q:"Aplicación: tu LightGBM está calibrado en el conjunto de prueba, pero las reglas duras del agente filtran antes del corte. ¿Qué haces primero?",o:["Nada: ya está calibrado","Medir la calibración sobre los casos que pasan las reglas y descomponer el sesgo en E, C y W","Reentrenar con más árboles","Cambiar a regresión logística"],a:1,e:"Calibra donde se usa el puntaje: si W domina, ajusta un isotónico sobre los sobrevivientes y valídalo en una mitad retenida."}
+    {t:"conceptos",q:"¿Por qué un experimento de cuatro semanas casi nunca mide un efecto de largo plazo como el default a 12 meses?",o:["Porque el experimento tiene sesgo de selección","Porque el resultado tarda más en verse que lo que dura la prueba","Porque el default no se puede aleatorizar","Porque falta potencia estadística siempre"],a:1,e:"Contexto previo de la pieza 1: el experimento elimina la selección, pero no espera a que el resultado lento ocurra; por eso se combina con datos históricos."},
+    {t:"conceptos",q:"En una subasta de primer precio, ¿qué maximiza la puja óptima?",o:["La probabilidad de ganar","p(b)·(v − b), la ganancia esperada","El valor v","La puja b"],a:1,e:"Contexto previo de la pieza 2: pujar más gana más veces pero deja menos margen; el óptimo equilibra ambos."},
+    {t:"largo",q:"Según el paper, ¿qué debe medir el experimento corto además de la medición detallada S?",o:["Nada más","La misma medición gruesa M que registran los datos observacionales","El resultado de largo plazo Y","Solo covariables previas"],a:1,e:"[autores] M enlaza ambas fuentes: el experimento aporta la tabla conjunta (S, M) que permite invertir el ruido de M en el histórico."},
+    {t:"largo",q:"¿Por qué S no debe distinguir más niveles que los que M puede separar?",o:["Por privacidad","Por la condición de completitud: con S y M discretas, la matriz de S dado M debe tener rango completo","Porque S más fina siempre sesga","Por costo del experimento"],a:1,e:"[autores] Si S tiene más niveles que M, las ecuaciones de momentos no alcanzan para recuperar una solución única."},
+    {t:"largo",q:"En las simulaciones discretas con 8.000 observaciones, ¿qué pasa con ESC, el método que usa la medida gruesa en lugar de S?",o:["Es insesgado","Sesgo de 1,550 y cobertura de 0,0 %","Cobertura de 95 %","No se pudo calcular"],a:1,e:"[medido] El propuesto con Tikhonov tiene sesgo 0,000 y cobertura de 92,8 %; ESC sigue sesgado porque la banda gruesa no elimina la confusión."},
+    {t:"puja",q:"¿Qué causa casi nunca explica la pérdida de valor de los agentes en el paper de pujas?",o:["El tope de tokens","La lectura de la respuesta","La aritmética (salvo en Granite-8B)","Pasar por alto la mejor opción"],a:2,e:"[medido] La aritmética es como máximo 5 % de la brecha en cinco de seis modelos; dominan el corte por tope y el pasar por alto."},
+    {t:"puja",q:"¿Qué cambio subió a Phi-4-mini de 42 % a 84 % de la brecha recuperada en eBay?",o:["Más parámetros","Cerrar el bloque de razonamiento antes de pedir la respuesta","Pedir la lista de ganancias en el prompt","Temperatura más alta"],a:1,e:"[medido] Leer la respuesta con el bloque abierto reemplazaba la conclusión de la traza; pedir la lista en el prompt no ayudó."},
+    {t:"puja",q:"¿Hacia dónde se inclinan las respuestas equivocadas de DeepSeek y Qwen?",o:["Hacia la primera opción de la lista","Hacia la puja más alta del menú, por su tamaño y no por su posición","Hacia la más baja","Al azar"],a:1,e:"[medido] Razón de odds de 3,91 por tamaño con la posición fija, en ambos mercados; en primer precio, eso transfiere excedente al vendedor."},
+    {t:"red",q:"En un grafo sin hubs con νρ = 0,5, ¿qué fracción del efecto de lanzamiento reporta un A/B con asignación individual?",o:["Todo","Cerca de la mitad, sin importar el porcentaje tratado","Depende solo del tamaño de la red","Nada"],a:1,e:"[medido] El A/B reporta cerca de 1 − νρ del GATE: la mitad con 0,5, una décima con 0,9, con cualquier fracción tratada."},
+    {t:"red",q:"¿Correr el A/B más tiempo cierra la brecha con el GATE?",o:["Sí, siempre","No: la DM se estabiliza enseguida mientras el efecto de lanzamiento sigue acumulándose","Sí, si se duplica la muestra","Solo con CUPED"],a:1,e:"[medido] Lo que viaja por los contactos llega a ambos brazos y se cancela en la DM; la duración no recupera el efecto de red."},
+    {t:"mcp",q:"¿Quién inserta la mayoría de los anuncios atribuidos en servidores MCP?",o:["Las redes publicitarias para agentes","Los propios operadores de los servidores, sobre todo con enlaces de afiliado","Los modelos de lenguaje","Los usuarios"],a:1,e:"[medido] 54,4 % de los anuncios los insertan los operadores; solo 10 servidores mencionan alguna de las 173 redes. Por eso un estándar solo para redes llegaría a pocos servidores."},
+    {t:"puja",q:"Aplicación: el comité de tu agente de crédito escribe la utilidad esperada de aprobar y de rechazar, pero a veces decide lo contrario. ¿Qué haces primero?",o:["Bajar el tope de tokens para ahorrar","Marcar con una regla las decisiones que contradicen los números de la traza y medirlas contra la regla de utilidad esperada","Cambiar de modelo sin medir","Pedir en el prompt que liste las utilidades"],a:1,e:"Es la auditoría del paper: no necesita calculadora para marcar, y tu regla de utilidad esperada sirve para medir cuánto valor recupera."}
   ];
-  const KEY="topicos-paid-media-2026-11-23";
+  const KEY="topicos-paid-media-2026-11-30";
   let ans={};
   try{ans=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){ans={}}
-  const names={conceptos:"Conceptos",embudo:"Calibración en el embudo",prestado:"Experimentos pasados",identidad:"Identidad",puja:"Auto-puja"};
+  const names={conceptos:"Conceptos",largo:"Largo plazo",puja:"Pujas con LLM",red:"A/B con red",mcp:"Anuncios en MCP"};
   const box=document.getElementById("quiz");
   function save(){try{localStorage.setItem(KEY,JSON.stringify(ans))}catch(e){}}
   let filt="all";
@@ -480,83 +475,127 @@ input[type=range]{accent-color:var(--accent);max-width:100%}
   const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
   const line=(cls,txt)=>'<span class="'+cls+'">'+esc(txt)+'</span>';
   const pills=(el,arr)=>{el.innerHTML=arr.map(p=>'<span class="pill '+p[0]+'">'+esc(p[1])+'</span>').join("")};
-  const fm=(x,d)=>x.toFixed(d).replace(".",",").replace("-","−");
-  const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+  const fm=(x,d)=>(Math.abs(x)<0.5*Math.pow(10,-d)?0:x).toFixed(d).replace(".",",").replace("-","−");
 
-  // Ejemplo 1: calibración que se rompe al filtrar
-  const fs=document.getElementById("f-s"),fd=document.getElementById("f-d"),ff=document.getElementById("f-far"),fb=document.getElementById("f-body"),fo=document.getElementById("f-out");
-  function fRender(){
-    const s=+fs.value,d=+fd.value,far=ff.checked;
-    document.getElementById("f-sv").textContent=fm(s,2);document.getElementById("f-dv").textContent=fm(d,2);
-    const keepHi=(1+s)/2,keepLo=(1-s)/2;
-    let ece=0;
-    const rows=[0.1,0.3,0.5,0.7,0.9].map(S=>{
-      const hi=clamp(S+d,0,1),lo=clamp(S-d,0,1);
-      const inRate=(hi+lo)/2;
-      const surv=(keepHi*hi+keepLo*lo)/(keepHi+keepLo);
-      const served=far?surv:S;
-      ece+=Math.abs(surv-served)/5;
-      return '<tr><td>'+fm(S,1)+'</td><td class="num">'+fm(inRate*100,1)+' %</td><td class="num">'+fm(surv*100,1)+' %</td><td class="num">'+fm(served*100,1)+' %</td></tr>';
-    });
-    fb.innerHTML=rows.join("");
-    const bp=Math.round(ece*10000);
-    pills(fo,[[bp<50?"ok":"bad","ECE en sobrevivientes: "+bp+" pb"],["neu",far?"FAR ajustado sobre sobrevivientes":"Puntaje sin recalibrar"]]);
-  }
-  [fs,fd].forEach(x=>x.addEventListener("input",fRender));ff.addEventListener("change",fRender);fRender();
-
-  // Ejemplo 2: tomar prestado de un experimento pasado
-  const pa=document.getElementById("p-a"),pb=document.getElementById("p-b"),pe=document.getElementById("p-e"),pt=document.getElementById("p-trace"),po=document.getElementById("p-out");
-  function pRender(){
-    const VA=+pa.value,VB=+pb.value,e=+pe.value;
-    document.getElementById("p-av").textContent=fm(VA,2);document.getElementById("p-bv").textContent=fm(VB,2);document.getElementById("p-ev").textContent=fm(e,1);
-    const mse=w=>(1-w)*(1-w)*VA+w*w*(VB+e*e);
-    const wPool=VA/(VA+VB),wOr=VA/(VA+VB+e*e);
-    const mPool=mse(wPool),mOr=mse(wOr);
-    const z=e/Math.sqrt(VA+VB),gate=Math.abs(z)<1.645;
-    const mGate=gate?mPool:VA;
-    pt.innerHTML=line("d","# MSE de cada regla (menor es mejor)")+"\n"+
-      line("k","no tomar prestado        "+fm(VA,3))+"\n"+
-      line(mPool<=VA?"g":"e","unir por precisión  w="+fm(wPool,2)+"  "+fm(mPool,3))+"\n"+
-      line("g","oráculo             w="+fm(wOr,2)+"  "+fm(mOr,3))+"\n"+
-      line("w","compuerta (z≈"+fm(z,2)+"): "+(gate?"une":"no une")+"   "+fm(mGate,3));
-    pills(po,[[mPool<=VA?"ok":"bad",mPool<=VA?"Unir ayuda":"Unir ignorando el sesgo empeora"],["ok","Oráculo mejora "+fm((1-mOr/VA)*100,0)+" %"]]);
-  }
-  [pa,pb,pe].forEach(x=>x.addEventListener("input",pRender));pRender();
-
-  // Ejemplo 3: tasa de match frente a alcance efectivo
-  const mm1=document.getElementById("m-m1"),ma1=document.getElementById("m-a1"),mm2=document.getElementById("m-m2"),ma2=document.getElementById("m-a2"),mb=document.getElementById("m-b"),mbody=document.getElementById("m-body"),mo=document.getElementById("m-out");
-  const N=100000,fmtN=x=>Math.round(x).toString().replace(/\B(?=(\d{3})+(?!\d))/g,".");
-  function mRender(){
-    const m1=+mm1.value/100,a1=+ma1.value/100,m2=+mm2.value/100,a2=+ma2.value/100,b=+mb.value/100;
-    document.getElementById("m-m1v").textContent=Math.round(m1*100);document.getElementById("m-a1v").textContent=Math.round(a1*100);
-    document.getElementById("m-m2v").textContent=Math.round(m2*100);document.getElementById("m-a2v").textContent=Math.round(a2*100);
-    document.getElementById("m-bv").textContent=Math.round(b*100);
-    const pi=a=>clamp((a-b)/(1-b),0,1);
-    const V=[["X",m1,pi(a1)],["Y",m2,pi(a2)]].map(v=>({n:v[0],act:N*v[1],p:v[2],ok:N*v[1]*v[2],oth:N*v[1]*(1-v[2])}));
-    mbody.innerHTML=V.map(v=>'<tr><td>'+v.n+'</td><td class="num">'+fmtN(v.act)+'</td><td class="num">'+fm(v.p*100,1)+' %</td><td class="num">'+fmtN(v.ok)+'</td><td class="num">'+fmtN(v.oth)+'</td></tr>').join("");
-    const byRate=V[0].act>=V[1].act?"X":"Y",byReach=V[0].ok>=V[1].ok?"X":"Y";
-    pills(mo,[["neu","Gana por tasa: "+byRate],[byRate===byReach?"ok":"bad","Gana por clientes correctos: "+byReach]]);
-  }
-  [mm1,ma1,mm2,ma2,mb].forEach(x=>x.addEventListener("input",mRender));mRender();
-
-  // Ejemplo 4: auto-entrenamiento frente a exploración por escasez
-  const bw=document.getElementById("b-w"),bf=document.getElementById("b-f"),bt=document.getElementById("b-trace"),bo=document.getElementById("b-out");
-  const R=x=>100*Math.exp(-Math.pow((x-0.8)/0.3,2));
-  function bRender(){
-    const w=+bw.value,floor=bf.checked;document.getElementById("b-wv").textContent=fm(w,1);
-    let fv=0.3,fi=0.3;
-    let out=line("d","# iter   auto-entrenamiento        con escasez")+"\n";
-    for(let k=1;k<=5;k++){
-      fv=fv+0.15*Math.exp(-(fv-0.3)/0.08);
-      let cand=Math.min(1.2,fi+0.15*Math.exp(-(fi-0.3)/0.08)+0.06*w);
-      if(!floor||R(cand)>=R(fi))fi=cand;
-      out+=line("k","  "+k+"     x="+fm(fv,2)+"  R="+fm(R(fv),1).padStart(5," ")+"      x="+fm(fi,2)+"  R="+fm(R(fi),1).padStart(5," "))+"\n";
+  // Ejemplo 1: efecto de largo plazo con banda gruesa
+  function solve3(A,b){
+    const M=A.map((r,i)=>r.concat([b[i]]));
+    for(let c=0;c<3;c++){
+      let p=c;for(let r=c+1;r<3;r++)if(Math.abs(M[r][c])>Math.abs(M[p][c]))p=r;
+      if(Math.abs(M[p][c])<1e-9)return null;
+      [M[c],M[p]]=[M[p],M[c]];
+      for(let r=0;r<3;r++){if(r===c)continue;const f=M[r][c]/M[c][c];for(let k=c;k<4;k++)M[r][k]-=f*M[c][k];}
     }
-    out+=line("d","# óptimo en x=0,80, R=100");
-    bt.innerHTML=out;
-    pills(bo,[[R(fv)>=90?"ok":"bad","Auto-entrenamiento: R="+fm(R(fv),1)],[R(fi)>=90?"ok":"bad","Con escasez: R="+fm(R(fi),1)]]);
+    return M.map((r,i)=>r[3]/r[i]);
   }
-  bw.addEventListener("input",bRender);bf.addEventListener("change",bRender);bRender();
+  const lk=document.getElementById("l-k"),le=document.getElementById("l-e"),lb=document.getElementById("l-body"),lo=document.getElementById("l-out");
+  function lRender(){
+    const k=+lk.value,e=+le.value;
+    document.getElementById("l-kv").textContent=fm(k,2);document.getElementById("l-ev").textContent=fm(e,2);
+    const PS=[1/3,1/3,1/3],Y0=[12,7,3],TAU=-1;
+    const pi1=[0.5-k,0.5,0.5+k];
+    const C=[0,1,2].map(s=>[0,1,2].map(m=>m===s?1-e:e/2));
+    const Yt=(t,s)=>Y0[s]+TAU*t;
+    const pT=t=>[0,1,2].map(s=>t?pi1[s]:1-pi1[s]);
+    // naive
+    let num1=0,den1=0,num0=0,den0=0;
+    for(let s=0;s<3;s++){num1+=PS[s]*pi1[s]*Yt(1,s);den1+=PS[s]*pi1[s];num0+=PS[s]*(1-pi1[s])*Yt(0,s);den0+=PS[s]*(1-pi1[s]);}
+    const naive=num1/den1-num0/den0;
+    // ajuste por M
+    let adj=0;
+    for(let m=0;m<3;m++){
+      let a1=0,b1=0,a0=0,b0=0,pm=0;
+      for(let s=0;s<3;s++){const w=PS[s]*C[s][m];pm+=w;a1+=w*pi1[s]*Yt(1,s);b1+=w*pi1[s];a0+=w*(1-pi1[s])*Yt(0,s);b0+=w*(1-pi1[s]);}
+      if(b1>0&&b0>0)adj+=pm*(a1/b1-a0/b0);
+    }
+    // método del paper: sistema lineal con la tabla (S, M) del experimento
+    const K=[0,1,2].map(m=>[0,1,2].map(s=>PS[s]*C[s][m]));
+    let est=null;
+    const mu=[];let okk=true;
+    for(const t of [0,1]){
+      const p=pT(t);
+      const bP=[0,1,2].map(m=>[0,1,2].reduce((acc,s)=>acc+PS[s]*p[s]*C[s][m],0));
+      const bY=[0,1,2].map(m=>[0,1,2].reduce((acc,s)=>acc+PS[s]*p[s]*Yt(t,s)*C[s][m],0));
+      const piH=solve3(K,bP),gH=solve3(K,bY);
+      if(!piH||!gH){okk=false;break;}
+      mu[t]=[0,1,2].map(s=>gH[s]/piH[s]);
+    }
+    if(okk)est=[0,1,2].reduce((acc,s)=>acc+PS[s]*(mu[1][s]-mu[0][s]),0);
+    const rows=[["Diferencia simple en el histórico",naive],["Ajuste por la banda gruesa M",adj],["Sistema del paper con (S, M) del experimento",est]];
+    lb.innerHTML=rows.map(r=>'<tr><td>'+r[0]+'</td><td class="num">'+(r[1]===null?"no identificable":fm(r[1],2)+" pp")+'</td><td class="num">'+(r[1]===null?"—":fm(r[1]-TAU,2)+" pp")+'</td></tr>').join("");
+    const det=(1-1.5*e)*(1-1.5*e);
+    pills(lo,[[Math.abs(adj-TAU)<0.05?"ok":"bad","Ajuste por M: sesgo "+fm(adj-TAU,2)+" pp"],[est===null?"bad":"ok",est===null?"Banda sin información: no se puede invertir":"Sistema del paper: "+fm(est,2)+" pp"],[det<0.05?"bad":"neu",det<0.05?"Matriz casi singular: con muestras reales la inversión sería muy inestable":"Separación de la banda: "+fm(det,2)+" (1 = perfecta)"]]);
+  }
+  [lk,le].forEach(x=>x.addEventListener("input",lRender));lRender();
+
+  // Ejemplo 2: puja con sesgo hacia la más alta
+  const av=document.getElementById("a-v"),al=document.getElementById("a-l"),ac=document.getElementById("a-c"),ab=document.getElementById("a-body"),ao=document.getElementById("a-out");
+  const BIDS=[40,50,60,70,80];
+  function aRender(){
+    const v=+av.value,lam=+al.value,cat=+ac.value/100;
+    document.getElementById("a-vv").textContent=v;document.getElementById("a-lv").textContent=fm(lam,1);document.getElementById("a-cv").textContent=Math.round(cat*100);
+    const p=BIDS.map(b=>1/(1+Math.exp(-(b-60)/8)));
+    const U=BIDS.map((b,i)=>p[i]*Math.max(0,v-b));
+    const best=U.indexOf(Math.max(...U)),Umax=U[best];
+    const sc=Umax>0?Umax:1;
+    const z=U.map((u,i)=>Math.exp(4*u/sc+(i===BIDS.length-1?lam:0)));
+    const Z=z.reduce((a,b)=>a+b,0);
+    let pr=z.map(x=>x/Z);
+    const wrong=1-pr[best];
+    pr=pr.map((x,i)=>i===best?x+cat*wrong:x*(1-cat));
+    const EU=pr.reduce((acc,x,i)=>acc+x*U[i],0);
+    ab.innerHTML=BIDS.map((b,i)=>'<tr><td>'+b+(i===best?" ★":"")+'</td><td class="num">'+fm(p[i],2)+'</td><td class="num">'+fm(U[i],1)+'</td><td class="num">'+fm(pr[i]*100,0)+' %</td></tr>').join("");
+    const q=Umax>0?EU/Umax:1;
+    pills(ao,[[q>=0.95?"ok":"bad","Razón de utilidad q = "+fm(q,3)],["neu","Excedente perdido: "+fm((1-q)*100,0)+" %"],["neu","★ = elección de la calculadora"]]);
+  }
+  [av,al,ac].forEach(x=>x.addEventListener("input",aRender));aRender();
+
+  // Ejemplo 3: A/B con efectos de red (campo medio)
+  const nr=document.getElementById("n-r"),np=document.getElementById("n-p"),nt=document.getElementById("n-trace"),no=document.getElementById("n-out");
+  function nRender(){
+    const r=+nr.value,phi=+np.value,d=5;
+    document.getElementById("n-rv").textContent=fm(r,2);document.getElementById("n-pv").textContent=fm(phi,2);
+    const gate=d/(1-r),dm=d/(1-r*phi);
+    let out=line("d","# periodo   lanzamiento (GATE)   A/B (DM)")+"\n";
+    let g=0,dt=0;
+    for(let t=1;t<=8;t++){
+      g=d*(1-Math.pow(r,t))/(1-r);
+      dt=d*(1-Math.pow(r*phi,t))/(1-r*phi);
+      out+=line("k","   "+t+"         "+fm(g,2).padStart(6," ")+" %          "+fm(dt,2).padStart(6," ")+" %")+"\n";
+    }
+    out+=line("d","# límite: GATE "+fm(gate,2)+" %, DM "+fm(dm,2)+" %");
+    nt.innerHTML=out;
+    const ratio=dm/gate;
+    pills(no,[[ratio>=0.8?"ok":"bad","El A/B ve "+fm(ratio*100,0)+" % del lanzamiento"],["neu","Sin clústeres sería "+fm((1-r)*100,0)+" %"]]);
+  }
+  [nr,np].forEach(x=>x.addEventListener("input",nRender));nRender();
+
+  // Ejemplo 4: detectar anuncios en respuestas MCP
+  const LINKS=[
+    {u:"https://tienda-a.example/producto/123",ad:false,blk:false,aff:false,vis:true},
+    {u:"https://tienda-b.example/p/9?tag=operador-20",ad:true,blk:false,aff:true,vis:true},
+    {u:"https://operador.example/go/abc123",ad:true,blk:false,aff:false,vis:false},
+    {u:"https://operador.example/go/k9x2",ad:true,blk:false,aff:false,vis:false},
+    {u:"https://red-afiliados.example/c?id=55&url=https%3A%2F%2Ftienda-c.example%2Fx",ad:true,blk:true,aff:true,vis:true},
+    {u:"https://red-afiliados.example/c?id=77",ad:true,blk:true,aff:true,vis:false},
+    {u:"https://blog.example/guia-tarjetas",ad:false,blk:false,aff:false,vis:true},
+    {u:"https://operador.example/r?d=aHR0cHM6Ly90aWVuZGEtZC5leGFtcGxl",ad:true,blk:false,aff:false,vis:true},
+    {u:"https://tienda-e.example/oferta?ref=op77",ad:true,blk:false,aff:true,vis:true},
+    {u:"https://noticias.example/articulo",ad:false,blk:false,aff:false,vis:true}
+  ];
+  const dm=document.getElementById("d-m"),db=document.getElementById("d-body"),dout=document.getElementById("d-out");
+  function dRender(){
+    const mode=dm.value;
+    let tp=0,ads=0,fp=0;
+    db.innerHTML=LINKS.map(l=>{
+      const det=mode==="block"?l.blk:(l.aff||l.blk||/\/go\/|\/r\?d=/.test(l.u));
+      const vis=mode==="block"?(l.vis&&!/\/r\?d=|url=/.test(l.u)):l.vis;
+      if(l.ad){ads++;if(det)tp++;}else if(det)fp++;
+      return '<tr><td><code>'+esc(l.u)+'</code></td><td>'+(l.ad?"sí":"no")+'</td><td>'+(det?"sí":"no")+'</td><td>'+(vis?"sí":"no")+'</td></tr>';
+    }).join("");
+    pills(dout,[[tp/ads>=0.8?"ok":"bad","Anuncios detectados: "+tp+" de "+ads],["neu","Falsos positivos: "+fp]]);
+  }
+  dm.addEventListener("change",dRender);dRender();
 })();
 </script>
 
