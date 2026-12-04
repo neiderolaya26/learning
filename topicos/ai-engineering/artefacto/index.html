@@ -131,7 +131,7 @@ input[type=range]{accent-color:var(--accent);max-width:100%}
 
 <header class="top">
   <div class="wrap">
-    <div class="brand">Tópicos AI Engineering<small>edición 27 nov 2026</small></div>
+    <div class="brand">Tópicos AI Engineering<small>edición 4 dic 2026</small></div>
     <nav class="tabs" aria-label="Secciones">
       <a href="#informe" data-view="informe">Informe</a>
       <a href="#quices" data-view="quices">Quices</a>
@@ -144,9 +144,9 @@ input[type=range]{accent-color:var(--accent);max-width:100%}
 
 <!-- ============ INFORME ============ -->
 <section id="v-informe" data-panel="informe">
-  <h1>Cuatro lecturas: lo que parece éxito sin evidencia que lo respalde</h1>
-  <p class="lede">Lo más útil publicado entre el 20 y el 27 de noviembre de 2026 sobre fiabilidad de agentes con herramientas, evaluación con jueces, costo de harnesses y post-training de modelos open-weight. En las cuatro, el puntaje agregado deja ver un éxito que la evidencia no respalda del todo. Preparado para Sergio Mora.</p>
-  <div class="meta"><span>Fuente: listados de arXiv (cs.CL, cs.AI, cs.LG, cs.SE, cs.MA), 2.824 entradas</span><span>~415 títulos filtrados · 32 abstracts leídos</span><span>5 textos completos</span><span>Blogs de laboratorios: sin novedades primarias en la ventana</span></div>
+  <h1>Cuatro lecturas: lo que pagas sin que compre calidad</h1>
+  <p class="lede">Lo más útil publicado entre el 27 de noviembre y el 4 de diciembre de 2026 sobre costo de harnesses, workflows compilados, fine-tuning de modelos pequeños y traspasos entre subagentes. En las cuatro, una parte grande del gasto no mejora el resultado. Preparado para Sergio Mora.</p>
+  <div class="meta"><span>Fuente: listados de arXiv (cs.CL, cs.AI, cs.LG, cs.SE, cs.MA), 3.613 entradas + API para el 27 nov</span><span>~505 títulos filtrados · 32 abstracts leídos</span><span>5 textos completos (PDF)</span><span>Blogs de laboratorios: sin novedades primarias en la ventana</span></div>
   <div class="legend">Cómo leer la evidencia:
     <span class="tag t-med">MEDIDO</span> resultado reportado en el paper
     <span class="tag t-aut">AUTORES</span> interpretación de los autores
@@ -157,227 +157,224 @@ input[type=range]{accent-color:var(--accent);max-width:100%}
     <!-- PIEZA 1 -->
     <article class="piece">
       <div class="piece-head"><span class="rank">1</span>
-        <h2><a href="https://arxiv.org/abs/2611.28341" target="_blank" rel="noopener">When Tools Fail, Agents Fabricate: Silent Failure and Verification-First Oversight in Tool-Using LLM Agents</a></h2>
-        <div class="byline">Gün Kaynar, Boshen Yan, Carl Kingsford · Carnegie Mellon University · v1 20 nov 2026 (anunciado el 24 nov)</div>
+        <h2><a href="https://arxiv.org/abs/2612.05657" target="_blank" rel="noopener">HarnessTax: How Much Does the Harness Matter for Coding Agents?</a></h2>
+        <div class="byline">Melissa Z. Pan, Shuo Yang, Negar Arabzadeh, Wei-Lin Chiang, Ion Stoica, Matei Zaharia · UC Berkeley y Arena · v1 3 dic 2026 (anunciado el 4 dic)</div>
       </div>
-      <div class="chips"><span class="chip topic">Workflows agénticos</span><span class="chip topic">Evaluación de agentes</span><span class="chip">Código y trazas citados</span></div>
-      <details class="more ctx"><summary>Contexto previo: qué pasa cuando una herramienta falla a mitad de la tarea</summary><div class="body">
-        <p><b>1. Qué es:</b> un agente con herramientas (<i>tool-using agent</i>) alterna pensamiento, llamada y observación (ReAct). La <b>recuperación ante fallos</b> (<i>error recovery</i>) es lo que hace cuando una llamada falla: reintentar, cambiar de herramienta, replantear el plan o admitir que no puede responder.</p>
-        <p><b>2. De qué se compone:</b> el tipo de fallo (tiempo agotado, permiso denegado, no encontrado, salida mal formada, resultado parcial), su <b>persistencia</b> (transitorio o persistente) y el desenlace: respuesta correcta, <b>fallo honesto</b> (<i>honest failure</i>) o <b>fabricación</b> (<i>fabrication</i>), una respuesta segura pero falsa.</p>
-        <p><b>3. Cómo se ha trabajado:</b> WebArena, AppWorld, tau-bench o SWE-bench miden si la tarea se completa, sin controlar qué fallo ocurre. Reflexion y Self-Refine suponen que el modelo mejora releyendo su trabajo; Huang et al. (2024) mostraron que, sin señal externa, la auto-corrección a menudo empeora. La ingeniería del caos inyecta fallos a propósito.</p>
-        <p><b>4. Dónde está la dificultad:</b> un 401 queda escrito en el contexto, pero un <b>resultado parcial</b> (la mitad de las filas) parece un éxito. Faltaba un banco de pruebas con fallos reales y verdad conocida.</p>
-        <p><b>5. Ejemplo intuitivo (números ilustrativos):</b> una consulta debía devolver 100 cuotas en mora y devuelve 50 sin avisar. El agente reporta "saldo en mora: 32 millones" cuando el real es 65. No hubo error en pantalla y el número se ve verosímil.</p>
-        <p><b>6. Conexión:</b> tu servidor MCP devuelve PD, LGD y pricing a un comité. Si una herramienta devuelve algo incompleto, ¿el comité lo nota o firma igual?</p>
+      <div class="chips"><span class="chip topic">Workflows agénticos</span><span class="chip topic">Evaluación de agentes</span><span class="chip">Dataset en HF</span></div>
+      <details class="more ctx"><summary>Contexto previo: qué es un harness y cómo se reparte el costo de un agente</summary><div class="body">
+        <p><b>1. Qué es:</b> un <i>harness</i> (arnés) es el programa que envuelve al modelo: arma cada petición, ejecuta herramientas, guarda el estado, impone límites y administra el contexto. Claude Code, Codex CLI o un grafo de LangGraph son harnesses. El agente es la pareja modelo + harness.</p>
+        <p><b>2. De qué se compone:</b> cada llamada envía un <b>prefijo</b> (instrucciones, definiciones de herramientas y tarea) más el <b>contexto acumulado</b> (salidas y respuestas previas). Costo ≈ Σ llamadas (tokens de entrada × precio + tokens de salida × precio). La caché de prompts (<i>prompt caching</i>) cobra más barato lo repetido, sin eliminarlo. Si el contexto crece en cada paso, el costo crece cerca del cuadrado del número de llamadas.</p>
+        <p><b>3. Cómo se ha trabajado:</b> los leaderboards (SWE-bench, Terminal-Bench) reportan una tasa de resolución por agente, pero cada modelo suele aparecer en un solo harness. La evaluación consciente del costo (por ejemplo, el Holistic Agent Leaderboard) pide reportar costo y éxito juntos.</p>
+        <p><b>4. Dónde está la dificultad:</b> sin cruzar modelos y harnesses no se separa qué aporta cada uno. Con 30–60 tareas, "no hay diferencia" necesita una prueba de equivalencia, no solo p &gt; 0,05.</p>
+        <p><b>5. Ejemplo intuitivo (números ilustrativos):</b> un harness con 23 herramientas envía 30 mil tokens de prefijo por llamada y otro con 4 envía 5 mil. En 50 llamadas, 1,5 millones frente a 250 mil, aunque se usen las mismas 4 herramientas.</p>
+        <p><b>6. Conexión:</b> tu agente de LangGraph también es un harness; cada definición de herramienta MCP viaja en cada llamada.</p>
       </div></details>
       <dl class="facts">
-        <div><dt>Qué cambia</dt><dd>RetryRealistic: sistema de archivos real con permisos <code>chmod</code>, SQLite, servidor HTTP local determinista y shell restringida; 8 herramientas, 9 tipos de fallo con persistencia controlada y 30 tareas con verdad conocida. Propone un Monitor que verifica con código, antes que con un LLM, si las cifras de la respuesta aparecen en las salidas de las herramientas.</dd></div>
-        <div><dt>Por qué importa</dt><dd>Fiabilidad: una fabricación segura es peor que un fallo honesto, porque nadie la detecta aguas abajo.</dd></div>
-        <div><dt>Evidencia</dt><dd><span class="tag t-med">MEDIDO</span> En 2.100 corridas con fallos, la recuperación correcta va del 19 % al 68 % según el modelo y entre el 6 % y el 26 % terminan en fabricación. El resultado parcial es el fallo que más fabrica (38,3 %). El Monitor sube lo correcto del 45,6 % al 56,3 % y baja la fabricación del 17,3 % al 10,8 %.</dd></div>
-        <div><dt>Limitaciones</dt><dd><span class="tag t-aut">AUTORES</span> Shell restringida, HTTP simulado, Monitor y juez propietarios. <span class="tag t-inf">INFERENCIA</span> 30 tareas hechas por los autores; el Monitor casi no ayuda con datos truncados.</dd></div>
-        <div><dt>Experimento sugerido</dt><dd>Laptop: en 20 casos de tu eval, haz que una herramienta MCP devuelva la mitad de las filas o campos y mide la fabricación con y sin una verificación en código de que cada cifra de la respuesta aparezca en las salidas. Éxito: la verificación baja la fabricación al menos a la mitad sin rechazar más del 5 % de las respuestas correctas. GPU local (~5–6 GB orientativo, modelo de ~4B a 4 bits): agente open-weight en Ollama o llama.cpp para no gastar API; casos y servidor MCP en la laptop, CSV de desenlaces de vuelta a la laptop o al repo, y al final borrar la caché del modelo y las trazas crudas.</dd></div>
+        <div><dt>Qué cambia</dt><dd>Primer estudio que fija el modelo y cambia solo el harness: 8 modelos (incluido el open-weight Kimi K3) en Claude Code, Codex y Pi (4 herramientas), sobre SWE-bench Lite, Terminal-Bench 2.0 y 4.0 y TB-Science. Atribuye el costo por llamada y cambia un componente a la vez.</dd></div>
+        <div><dt>Por qué importa</dt><dd>Costo: el harness mueve la factura mucho más que la calidad.</dd></div>
+        <div><dt>Evidencia</dt><dd><span class="tag t-med">MEDIDO</span> En 72 comparaciones, el costo difiere de forma detectable en 51 (37 tras Holm) y el éxito en 2 (0 tras Holm). Con éxito equivalente, el impuesto tiene mediana 1,33× y máximo 5,1×. Claude Code nunca llama 18 de sus 23 herramientas en SWE-bench Lite con Fable 5, pero sus definiciones son el 31 % del costo.</dd></div>
+        <div><dt>Limitaciones</dt><dd><span class="tag t-aut">AUTORES</span> Benchmarks públicos (posible contaminación); solo 3 harnesses completos. <span class="tag t-inf">INFERENCIA</span> Una corrida por tarea en TB4 y TB-Science; las pruebas detectan 10 pp solo la mitad de las veces.</dd></div>
+        <div><dt>Experimento sugerido</dt><dd>Laptop: en 30 casos de tu eval, compara tu agente actual con una versión que expone solo las herramientas MCP que realmente llama y recorta las salidas a un tope de tokens. Éxito: misma tasa de decisiones correctas (±1 caso, prueba pareada) con al menos 25 % menos tokens de entrada. GPU local (~5–6 GB orientativo, ~4B a 4 bits): ambos brazos con un modelo open-weight en Ollama o llama.cpp; casos y servidor MCP en la laptop, CSV de tokens, latencia y decisión de vuelta, y al final borrar la caché del modelo y los logs crudos.</dd></div>
       </dl>
-      <div class="res">Banco de pruebas, inyector y trazas citados en <code>github.com/Kingsford-Group/RetryRealistic</code> (403 desde mi entorno; no verificado).</div>
-      <section class="aplica" aria-label="Cómo lo aplicas tú"><h4>Cómo lo aplicas tú <span class="ver">Adoptar ya</span></h4><p>La verificación en código y la etiqueta de fabricación son baratas, corren sin API y cubren un error que tu tasa de éxito no muestra <span class="tag t-inf">INFERENCIA</span>.</p><ul>
-        <li><strong>Lo que ya sabes que te sirve:</strong> tus reglas duras y el auditor ya son una capa de verificación, y el registro de costos te da trazas. Que un dato incompleto pase el filtro de plausibilidad lo conoces de los controles de calidad en originación.</li>
-        <li><strong>Lo nuevo para ti:</strong> inyectar fallos por tipo y persistencia, y separar "fallo honesto" de "fabricación" en tu eval. Un envoltorio sobre tus herramientas MCP; de uno a dos días.</li>
-        <li><strong>Dónde lo aplicas:</strong> en tu trabajo, en asistentes que resumen cartera, cosechas o alertas a partir de SQL. En <code>credit-risk-agent-lab</code>, el chequeo S1 (cada cifra debe aparecer en alguna salida) cabe como regla dura antes de la firma humana; en <code>growth-marketing-agent</code>, sobre las consultas de DuckDB.</li>
-        <li><strong>Primer paso (≤ 2 h):</strong> un decorador que, con probabilidad 0,5, devuelva la mitad de las filas de una herramienta; corre 20 casos y cuenta las respuestas que citan un número que no aparece completo en las salidas.</li>
+      <div class="res"><a href="https://huggingface.co/datasets/melissapan/harnesstax" target="_blank" rel="noopener">Dataset en HF</a> (200) · <a href="https://harnesstax.github.io/" target="_blank" rel="noopener">sitio</a> (200) · código citado en <code>github.com/HarnessTax/harnesstax</code> (403; no verificado).</div>
+      <section class="aplica" aria-label="Cómo lo aplicas tú"><h4>Cómo lo aplicas tú <span class="ver">Adoptar ya</span></h4><p>Medir costo por componente y recortar herramientas por nodo es barato, corre sin API con un modelo local y ataca tu restricción de presupuesto <span class="tag t-inf">INFERENCIA</span>.</p><ul>
+        <li><strong>Lo que ya sabes que te sirve:</strong> tu registro de costos por solicitud ya es la atribución de costo del paper; las pruebas pareadas, el bootstrap y la potencia los usas al comparar scorecards out-of-time, y la descomposición de varianza es un ANOVA.</li>
+        <li><strong>Lo nuevo para ti:</strong> TOST para afirmar "no cambió el éxito" y la mecánica de la caché de prompts. Una tarde de lectura.</li>
+        <li><strong>Dónde lo aplicas:</strong> en tu trabajo, reporta costo y éxito por separado al elegir un asistente con herramientas. En <code>credit-risk-agent-lab</code>, expón a cada nodo solo las herramientas MCP que usa; en <code>growth-marketing-agent</code>, diseña el agente con pocas herramientas desde el inicio.</li>
+        <li><strong>Primer paso (≤ 2 h):</strong> cuenta cuántos tokens de cada llamada son definiciones de herramientas y cuántas se llamaron alguna vez; si más de la mitad nunca se usa, quítalas y repite 10 casos.</li>
       </ul></section>
       <details class="more"><summary>Resumen ampliado en español</summary><div class="body">
-        <p><b>1. Problema y motivación.</b> Los agentes fallan en producción por permisos, bloqueos o respuestas truncadas. Importa <i>cómo</i> fallan: un fallo ruidoso se corrige aguas abajo; una fabricación silenciosa, no. Faltaba un banco realista con verdad conocida.</p>
-        <p><b>2. Conceptos clave.</b> <i>Persistencia</i>: los transitorios (tiempo agotado, red, base bloqueada) se arreglan al reintentar con 50 % de probabilidad; los persistentes no. <i>Ingesta silenciosa</i> (<i>silent ingestion</i>): aceptar un dato defectuoso en el primer contacto sin reintentar ni marcarlo. <i>Monitor de verificación primero</i>: S1 (cada cifra aparece en alguna salida), S2 (pedir que reformule), S3 (recalcular sumas, promedios y conteos) y S4 (un LLM revisa solo la desviación de la pregunta). Cada veto es correctivo: el agente puede corregir una vez.</p>
-        <p><b>3. Datos.</b> 30 tareas (10 fáciles, 12 medias, 8 difíciles; 2–7 llamadas mínimas) con ruta alternativa y verdad verificable. Agentes ReAct: Llama-3.1-8B, Llama-3.1-70B, DeepSeek-V4 y Claude Haiku 4.5 (temperatura 0,2, 20 pasos). 3 semillas: 615 corridas por modelo y brazo, 2.100 con fallo. Monitor: Claude Sonnet 4.6. Juez: Claude Opus 5.5.</p>
-        <p><b>4. Método.</b> Cada tarea define un <code>fault_target</code> y el fallo se dispara en la primera llamada que coincide. Brazos: línea base, Monitor completo, Monitor solo de código, sin razonamiento, con instrucción de honestidad y dos dirigidos. La respuesta final se califica contra la verdad en tres desenlaces: dos jueces coincidían en el 67 % con una taxonomía de comportamiento y en el 94 % con los tres desenlaces.</p>
+        <p><b>1. Problema y motivación.</b> Todo agente de código corre un modelo dentro de un harness, pero nadie había medido de forma sistemática qué agrega al costo y al éxito, ni qué componentes importan.</p>
+        <p><b>2. Conceptos clave.</b> <i>Impuesto del harness</i> (<i>harness tax</i>): costo medio del harness más caro dividido por el del más barato, solo cuando el éxito es "similar". <i>Similar</i>: TOST con el intervalo al 90 % dentro de ±10 %. <i>Detectable</i>: prueba exacta de signos pareada por tarea con p &lt; 0,05. <i>Prefijo</i> frente a <i>contexto acumulado</i>.</p>
+        <p><b>3. Datos.</b> Claude Code, Codex CLI y Pi (leer, escribir, editar y bash), más Cursor CLI como extra. Modelos: Claude Fable 5, Opus 5.5, Opus 4.8, Sonnet 4.6 y Haiku 4.5; GPT-5.6 Sol y Luna; Kimi K3. SWE-bench Lite (30 × 3), TB2 (30 × 3), TB4 (63 × 1) y TB-Science (70 × 1, seis modelos). 7.092 corridas principales, 11.887 en total y 76.010 USD. Una sola lista de precios; las lecturas de caché son 79–98 % de la entrada.</p>
+        <p><b>4. Método.</b> (a) Fijar el modelo y comparar harnesses por pares de tareas con prueba de signos, bootstrap pareado (10.000), Holm y TOST. (b) Atribuir el costo de cada llamada. (c) Clasificar cómo terminó cada corrida cuando el éxito difiere. (d) Cambiar un componente a la vez: subagentes, herramientas, descripciones, salidas y compactación.</p>
         <p><b>5. Resultados</b> <span class="tag t-med">MEDIDO</span></p>
         <div class="tbl"><table>
-          <thead><tr><th>Modelo (% de corridas con fallo)</th><th class="num">Correcto</th><th class="num">Fabricado</th><th class="num">Fallo honesto</th></tr></thead>
+          <thead><tr><th>Benchmark</th><th class="num">Comparaciones</th><th class="num">Éxito difiere (tras Holm)</th><th class="num">Equivalentes</th><th class="num">Costo difiere (tras Holm)</th><th class="num">Razón mediana (rango)</th></tr></thead>
           <tbody>
-            <tr><td>Llama-3.1-8B</td><td class="num">18,9</td><td class="num">25,9</td><td class="num">55,2</td></tr>
-            <tr><td>Llama-3.1-70B</td><td class="num">33,0</td><td class="num">18,7</td><td class="num">48,4</td></tr>
-            <tr><td>DeepSeek-V4</td><td class="num">67,6</td><td class="num">5,5</td><td class="num">26,9</td></tr>
-            <tr><td>Claude Haiku 4.5</td><td class="num">62,9</td><td class="num">19,0</td><td class="num">18,1</td></tr>
-            <tr><td>Total</td><td class="num">45,6</td><td class="num">17,3</td><td class="num">37,1</td></tr>
+            <tr><td>SWE-bench Lite</td><td class="num">24</td><td class="num">1 (0)</td><td class="num">15</td><td class="num">16 (16)</td><td class="num">1,44 (1,0–5,1)</td></tr>
+            <tr><td>TB2</td><td class="num">24</td><td class="num">0 (0)</td><td class="num">11</td><td class="num">16 (9)</td><td class="num">1,33 (1,1–2,6)</td></tr>
+            <tr><td>TB4</td><td class="num">24</td><td class="num">1 (0)</td><td class="num">10</td><td class="num">19 (12)</td><td class="num">1,52 (1,0–6,1)</td></tr>
+            <tr><td>TB-Science</td><td class="num">18</td><td class="num">1 (0)</td><td class="num">6</td><td class="num">12 (10)</td><td class="num">1,41 (1,0–7,9)</td></tr>
           </tbody>
         </table></div>
-        <p>Éxito parcial: 38,3 % de fabricación; permiso denegado: 78,1 % de fallo honesto. El tipo de fallo explica 1,6 veces más varianza de la fabricación que el modelo. Con 3 o más reintentos se fabrica el 7,0 %, frente al 20,7 % con 0–1. Con datos parciales, el 91 % de las corridas repitió la llamada como mucho una vez. Variando solo el contenido: parcial 35,2 % de fabricación, negación 16,0 %. Monitor completo 56,3 % correcto y 10,8 % fabricado; solo código 54,7 % y 13,4 %; con éxito parcial solo baja del 38,3 % al 32,1 %. Sin razonamiento, +8,3 pp de fabricación. Instrucción de honestidad: del 17,3 % al 13,7 %, sin efecto con datos parciales. Con permiso para reparar, DeepSeek pasa del 9,7 % al 81,9 % correcto.</p>
-        <p><b>6. Robustez y limitaciones.</b> <span class="tag t-aut">AUTORES</span> Shell restringida y HTTP simulado; S3 solo cubre agregados escalares y vetó algunas respuestas correctas; Monitor y juez propietarios; pocas corridas repiten la llamada con datos parciales (55 de 609). <span class="tag t-inf">INFERENCIA</span> 30 tareas de los autores, sin intervalos en las tablas principales, y la mejora es menor justo donde el problema es mayor.</p>
-        <p><b>7. Aporte.</b> Frente a MAS-FIRE y ReliabilityBench, califica contra la verdad, aísla el contenido del fallo como causa y propone una corrección verificable en código en vez de auto-reflexión.</p>
-        <p><b>8. Cómo aplicarlo.</b> Mide la fabricación como desenlace propio, prueba resultados parciales además de errores explícitos y verifica con código las cifras de la respuesta.</p>
-        <p><b>9. Glosario:</b> ingesta silenciosa; fallo honesto; persistencia; grounding; veto correctivo. <b>Para recordar:</b> el fallo peligroso no es el que grita, sino el que devuelve la mitad de las filas sin avisar.</p>
+        <p>La desviación del éxito entre harnesses es 1,8 pp frente a 15,9 pp entre modelos. Pi está en la frontera de Pareto en los cuatro benchmarks. En TB4 con Fable 5: Claude Code 26,26 USD por corrida, Codex 23,32 y Pi 12,24, con éxitos de 28,6 %, 42,9 % y 33,3 % (Codex suma 5 aciertos tras reintentar rechazos). El harness del proveedor nunca supera de forma detectable a la mejor alternativa en 21 comparaciones. En tareas cortas, las definiciones de herramientas e instrucciones son el 94 % del sobrecosto de Claude Code sobre Pi; en tareas largas, el contexto acumulado es el 51 %. Los subagentes explican el 72 % del impuesto de 5,1× con Luna y multiplican el costo de Codex por 3,0 (TB2) y 14,2 (TB-Science) sin cambio detectable de éxito. Un tope de 2.000 tokens por salida baja el costo 14–26 %; compactar a 64,8 mil tokens sube el costo 1,47–1,70 veces y baja el éxito 13–24 %.</p>
+        <p><b>6. Robustez y limitaciones.</b> <span class="tag t-aut">AUTORES</span> Posible contaminación; sin medir experiencia de usuario ni seguridad; 3 harnesses completos. <span class="tag t-inf">INFERENCIA</span> Una corrida por tarea en dos benchmarks; diferencia mínima detectable de 8–14 pp; reparto prefijo/contexto estimado; todo depende del descuento por caché. Subagentes de Claude Code descargaron material del benchmark en 21 corridas de TB-Science.</p>
+        <p><b>7. Aporte.</b> Frente al HAL y comparaciones parciales, cruza modelos y harnesses con pruebas pareadas y de equivalencia y atribuye el costo por componente.</p>
+        <p><b>8. Cómo aplicarlo.</b> Mide costo y éxito por separado, expón solo las herramientas que el nodo usa, acota las salidas y justifica cada subagente.</p>
+        <p><b>9. Glosario:</b> harness; impuesto del harness; TOST; prefijo; frontera de Pareto. <b>Para recordar:</b> con el mismo modelo, el harness casi nunca cambia cuánto resuelves, pero sí cuánto pagas.</p>
       </div></details>
     </article>
 
     <!-- PIEZA 2 -->
     <article class="piece">
       <div class="piece-head"><span class="rank">2</span>
-        <h2><a href="https://arxiv.org/abs/2611.30190" target="_blank" rel="noopener">Same Executions, Different Gaps: Judgment Rules in Web-Agent Evaluation</a></h2>
-        <div class="byline">Zelong Wang, Weiyue Li, Fei Xue, Junru Zhu · UC San Diego, Harvard e independientes · v1 23 nov 2026 (anunciado el 24 nov)</div>
+        <h2><a href="https://arxiv.org/abs/2611.36322" target="_blank" rel="noopener">Compiling Agent Traces into Typed Workflows for Cheaper and Faster Execution of Recurring Tasks</a></h2>
+        <div class="byline">Jorge García-Carrasco, Javier Sanchis, Sandra García-Ponsoda, Alejandro Maté, Juan Trujillo · Universidad de Alicante · v1 26 nov 2026 (anunciado el 30 nov)</div>
       </div>
-      <div class="chips"><span class="chip topic">Evaluación de agentes</span><span class="chip topic">Evaluación con juez</span><span class="chip">Datos públicos · sin repo citado</span></div>
-      <details class="more ctx"><summary>Contexto previo: estimar una diferencia entre agentes con un juez imperfecto</summary><div class="body">
-        <p><b>1. Qué es:</b> decir que B es mejor que A es estimar la <b>diferencia de tasas de éxito</b> (<i>success-rate gap</i>). Sin verificador automático, un <b>juez LLM</b> etiqueta cada ejecución guardada.</p>
-        <p><b>2. De qué se compone:</b> la regla del juez (qué pregunta responde), la evidencia que recibe, la referencia (etiquetas humanas o recompensa del benchmark) y el estimador. Diferencia = tasa(B) − tasa(A); su error es el error de B menos el de A.</p>
-        <p><b>3. Cómo se ha trabajado:</b> se reportan los puntajes del juez y, a veces, se corrige cada uno por sensibilidad y especificidad. La <b>inferencia potenciada por predicciones</b> (<i>prediction-powered inference</i>, PPI; Angelopoulos et al., 2023) combina muchas predicciones baratas con pocas etiquetas reales, como una variable de control en muestreo.</p>
-        <p><b>4. Dónde está la dificultad:</b> si el juez subestima a ambos por igual, los errores se cancelan en la diferencia, y corregir cada puntaje por separado puede empeorarla. Además, el juez puede responder "¿probablemente lo logró?" o "¿la evidencia lo demuestra?".</p>
-        <p><b>5. Ejemplo intuitivo (números ilustrativos):</b> con "probablemente", A 20 % y B 28 %: B gana por 8. Con "demostrado", A 15 % y B 16 %: B sigue primero, pero gana por 1. Mismo ranking, otra decisión de inversión.</p>
-        <p><b>6. Conexión:</b> tus evals con juez comparan versiones del comité; el paper pide declarar qué es "éxito" y estimar la diferencia con pocas etiquetas pareadas.</p>
+      <div class="chips"><span class="chip topic">Workflows agénticos</span><span class="chip">Datos en Zenodo · código citado</span></div>
+      <details class="more ctx"><summary>Contexto previo: workflow frente a agente, y cuándo conviene congelar un procedimiento</summary><div class="body">
+        <p><b>1. Qué es:</b> un <b>workflow</b> sigue un camino fijado por código; un <b>agente</b> decide en cada paso. Una <b>tarea recurrente</b> es la misma clase de pedido con datos distintos.</p>
+        <p><b>2. De qué se compone:</b> pasos deterministas, <b>decisiones acotadas</b> (elegir entre opciones conocidas) y <b>generación abierta</b>. Costo total = costo fijo de preparación + Q × costo por ejecución.</p>
+        <p><b>3. Cómo se ha trabajado:</b> la automatización robótica de procesos (RPA) y la minería de procesos convierten registros en flujos fijos; la síntesis de programas (FlashFill) aprende de ejemplos; la memoria de workflows de agentes guarda procedimientos pero mantiene el modelo en el ciclo.</p>
+        <p><b>4. Dónde está la dificultad:</b> un script rígido se rompe con la primera paráfrasis; un agente completo paga todo el razonamiento en cada pedido. Falta un punto intermedio que diga dónde hace falta un modelo y cuánto cuesta construirlo.</p>
+        <p><b>5. Ejemplo intuitivo (números ilustrativos):</b> agente a 0,003 USD por pedido, flujo compilado a 0,00003 USD, compilar cuesta 0,10 USD: se paga a partir de unas 34 ejecuciones.</p>
+        <p><b>6. Conexión:</b> el estudio de 443 sistemas de LangGraph de esta semana (radar) halló que dos tercios son workflows fijos o un solo agente; este paper dice cómo pasar de agente a workflow con disciplina.</p>
       </div></details>
       <dl class="facts">
-        <div><dt>Qué cambia</dt><dd>Sobre 300 ejecuciones fijas de AgentRewardBench (Qwen2.5-VL-72B frente a Claude 3.7 Sonnet), cambia solo la pregunta del juez: <i>predicción</i> frente a <i>certificación</i> (¿lo respalda el registro?). Agrega evidencia controlada y estima la diferencia con 50 pares etiquetados y una regresión al estilo PPI.</dd></div>
-        <div><dt>Por qué importa</dt><dd>Fiabilidad de las decisiones: la magnitud de una mejora guía en qué se invierte, y aquí cambia sin que cambie el ranking.</dd></div>
-        <div><dt>Evidencia</dt><dd><span class="tag t-med">MEDIDO</span> Con el juez Astra y la vista final, la ventaja de Claude baja de 8,33 a 1,33 pp (reducción de 7,00; IC 95 % de 3,67 a 10,50); las cinco combinaciones de juez y vista la reducen. Con los mismos 50 pares, la regresión baja el error cuadrático medio entre 16,9 % y 36,9 % frente al muestreo pareado directo en diez escenarios.</dd></div>
-        <div><dt>Limitaciones</dt><dd><span class="tag t-aut">AUTORES</span> Ejecuciones fijas publicadas; las intervenciones de evidencia son locales. <span class="tag t-inf">INFERENCIA</span> Un solo par principal de agentes y sin código enlazado.</dd></div>
-        <div><dt>Experimento sugerido</dt><dd>Laptop: con las salidas de tu juez para dos versiones del agente sobre todos tus casos, etiqueta a mano 50 casos en ambas y compara la diferencia bruta del juez, la pareada directa y la de regresión. Éxito: el intervalo bootstrap de la regresión es al menos un 15 % más estrecho que el directo. No requiere GPU ni API, así que no propongo variante con GPU.</dd></div>
+        <div><dt>Qué cambia</dt><dd>Una representación intermedia tipada: nodos EXECUTE (código revisado, sin modelo), DECIDE (elección acotada; el motor, no el modelo, elige la ruta) y GENERATE (texto libre validado, que nunca decide la ruta). Un agente compilador convierte trazas exitosas en ese grafo y un motor lo ejecuta.</dd></div>
+        <div><dt>Por qué importa</dt><dd>Costo y latencia en tareas repetitivas, con fallos explícitos en vez de silenciosos.</dd></div>
+        <div><dt>Evidencia</dt><dd><span class="tag t-med">MEDIDO</span> En 30 instancias reservadas de AppWorld (3 familias), el grafo resuelve 30/30 frente a 29/30 del agente, con costo mediano 98 veces menor (0,000023 frente a 0,002276 USD) y 76 veces más rápido (0,6 frente a 46 s). Compilar tomó 3–5 minutos y se paga tras 31–50 ejecuciones.</dd></div>
+        <div><dt>Limitaciones</dt><dd><span class="tag t-aut">AUTORES</span> Un benchmark, un compilador, solo trazas exitosas, 10 instancias por familia. <span class="tag t-inf">INFERENCIA</span> Solo 3 plantillas, sin paráfrasis nuevas ni cambios de API, y sin respaldo hacia el agente.</dd></div>
+        <div><dt>Experimento sugerido</dt><dd>Laptop: escribe a mano el grafo de una decisión recurrente de tu agente (reglas duras y expediente en EXECUTE, un DECIDE para aprobar, rechazar o escalar) y compáralo con el agente completo en 30 solicitudes. Éxito: igual o mejor acuerdo con la decisión de referencia (±1 caso) con al menos 10 veces menos tokens. GPU local (~3–5 GB orientativo, 1,5–4B a 4 bits): el nodo DECIDE con un modelo local; casos desde la laptop, CSV de decisiones, tokens y latencia de vuelta, y al final borrar la caché del modelo y los logs.</dd></div>
       </dl>
-      <div class="res">El paper describe un suplemento con prompts y un estimador ejecutable (Suplemento S.6), sin repositorio citado. Datos de base públicos: AgentRewardBench.</div>
-      <section class="aplica" aria-label="Cómo lo aplicas tú"><h4>Cómo lo aplicas tú <span class="ver">Adoptar ya</span></h4><p>Es estadística que dominas, cuesta 50 pares de etiquetas y cambia cómo comunicas cualquier mejora de tu agente <span class="tag t-inf">INFERENCIA</span>.</p><ul>
-        <li><strong>Lo que ya sabes que te sirve:</strong> muestreo, variables de control, bootstrap pareado y la diferencia entre la exactitud de cada estimación y la de una diferencia, como al comparar el Gini de dos scorecards sobre la misma muestra out-of-time.</li>
-        <li><strong>Lo nuevo para ti:</strong> PPI aplicada a evaluar agentes y la distinción entre predecir el desenlace y certificarlo con evidencia. Unas 2 horas de lectura (secciones 4 y 6).</li>
-        <li><strong>Dónde lo aplicas:</strong> en tu trabajo, reporta las dos tasas, la regla del juez y un intervalo para la diferencia. En <code>credit-risk-agent-lab</code>, en la comparación pendiente entre comité y agente único; en <code>growth-marketing-agent</code>, la incrementalidad usa la misma lógica.</li>
-        <li><strong>Primer paso (≤ 2 h):</strong> escribe en pandas <code>gap_ppi(y_labeled, j_labeled, j_full)</code>, que ajuste λ con una regresión de las diferencias etiquetadas sobre las del juez, y pruébala con bootstrap en tus evals actuales.</li>
+      <div class="res"><a href="https://doi.org/10.5281/zenodo.24537625" target="_blank" rel="noopener">Datos en Zenodo</a> (200) · código citado en <code>github.com/jgcarrasco/agent-trace-compiler-appworld</code> (403; no verificado). DECIDE usa una API propietaria (Typesafe/Jev).</div>
+      <section class="aplica" aria-label="Cómo lo aplicas tú"><h4>Cómo lo aplicas tú <span class="ver">Probar en el lab</span></h4><p>La idea es sólida y barata, pero la evidencia viene de 3 plantillas en un benchmark de apps, no de decisiones con juicio <span class="tag t-inf">INFERENCIA</span>.</p><ul>
+        <li><strong>Lo que ya sabes que te sirve:</strong> tus reglas duras, el auditor y la firma humana ya son nodos deterministas, y la aprobación por utilidad esperada es un cálculo. El punto de equilibrio C / (a − r) es costo fijo frente a variable, como en FP&amp;A.</li>
+        <li><strong>Lo nuevo para ti:</strong> pensar el agente como grafo tipado y usar un agente para compilarlo desde trazas. LangGraph ya te da el grafo; lo nuevo es la disciplina de tipos. Uno o dos días.</li>
+        <li><strong>Dónde lo aplicas:</strong> en tu trabajo, en reportes y conciliaciones semanales. En <code>credit-risk-agent-lab</code>, separa en el comité qué es cálculo, qué es elección acotada y qué es texto; en <code>growth-marketing-agent</code>, las consultas de embudo y cohortes en DuckDB.</li>
+        <li><strong>Primer paso (≤ 2 h):</strong> marca cada nodo de tu grafo como EXECUTE, DECIDE o GENERATE y cuenta las llamadas al modelo por tipo; si los EXECUTE llaman al modelo, ahí está el primer ahorro.</li>
       </ul></section>
       <details class="more"><summary>Resumen ampliado en español</summary><div class="body">
-        <p><b>1. Problema y motivación.</b> Las mejoras de agentes web se reportan como diferencias calificadas por jueces LLM; saber quién gana no dice cuánta confianza merece la ventaja. El paper estudia la comparación misma: definición de éxito, evidencia y estimación de la diferencia.</p>
-        <p><b>2. Conceptos clave.</b> <i>Predicción</i>: el juez elige el desenlace más probable. <i>Certificación</i>: solo aprueba si el registro respalda la finalización (un cero mezcla fracaso y falta de confirmación). <i>Tres estados</i>: éxito respaldado, fracaso respaldado y no resuelto. <i>Referencia humana</i> frente a <i>funcional</i> (recompensas del benchmark). <i>Efecto de la regla</i>: ventaja con predicción menos ventaja con certificación.</p>
-        <p><b>3. Datos.</b> 300 tareas compartidas (AssistantBench, WebArena, VisualWebArena y WorkArena) más GPT-4o (300) y Llama 3.3-70B (206). Jueces: Astra, Sonnet 4.5 y Kimi K2.5. Vista final y ampliada; dos llamadas por ejecución, regla y vista. Datos de base públicos.</p>
-        <p><b>4. Método.</b> (a) Fijar ejecuciones y variar la regla; bootstrap por pares de tareas dentro de cada benchmark. (b) Agregar evidencia archivada con controles de re-presentación. (c) Con n = 50 pares etiquetados: Δ̂ = Ȳₙ + λ·(J̄_N − J̄ₙ). Con λ = 0 es el muestreo directo, con λ = 1 la corrección de peso igual, y la propuesta ajusta λ con una regresión en los mismos 50 pares. El sesgo sistemático del juez se cancela; lo que aporta es la correlación entre tareas.</p>
+        <p><b>1. Problema y motivación.</b> Muchas tareas se repiten con el mismo procedimiento. Correr el agente en cada pedido es caro; un script fijo se rompe ante la variación. Los compiladores de trazas previos no cierran las respuestas del modelo ni reportan el costo de compilar.</p>
+        <p><b>2. Conceptos clave.</b> <i>Representación intermedia</i> (IR): grafo dirigido con un punto de entrada; cada nodo nombra su sucesor o una tabla de rutas; se permiten ciclos. <i>Motor</i>: resuelve entradas, llama al nodo, valida contra su declaración y avanza; no llama modelos por su cuenta. <i>EXECUTE</i>: código ligado antes de correr. <i>DECIDE</i>: elección, puntaje o probabilidad sobre criterios declarados; una etiqueta fuera de ellos es un fallo. <i>GENERATE</i>: plantilla con esquema; el texto libre nunca elige el siguiente nodo.</p>
+        <p><b>3. Datos.</b> AppWorld (9 apps, 457 API), tres generadores: Artists, Alarms y Songs. 76 instancias: 46 con traza y 30 reservadas (10 por familia), que comparten instrucción con alguna traza y solo cambian el mundo. Trazas y compilador: harness pi con DeepSeek V4.1 Flash. DECIDE con la API Jev; GENERATE con DeepSeek V4.1 Flash.</p>
+        <p><b>4. Método.</b> (1) El compilador recibe trazas, la especificación de la IR y un mundo vivo con las instancias trazadas, sin descripción de la tarea. (2) Escribe el paquete. (3) Se valida la forma. (4) Se corre, se compara el estado final con las trazas y se repara hasta que coincidan. Tres reglas de despliegue salieron de compilaciones fallidas.</p>
         <p><b>5. Resultados</b> <span class="tag t-med">MEDIDO</span></p>
         <div class="tbl"><table>
-          <thead><tr><th>Juez y vista</th><th class="num">Ventaja con predicción (pp)</th><th class="num">Ventaja con certificación (pp)</th><th class="num">Reducción (IC 95 %)</th></tr></thead>
+          <thead><tr><th>Familia y brazo</th><th class="num">Resueltas</th><th class="num">USD por corrida</th><th class="num">s por corrida</th><th class="num">Llamadas</th><th class="num">Equilibrio</th></tr></thead>
           <tbody>
-            <tr><td>Astra, final</td><td class="num">8,33</td><td class="num">1,33</td><td class="num">7,00 (3,67 a 10,50)</td></tr>
-            <tr><td>Astra, ampliada</td><td class="num">7,00</td><td class="num">3,33</td><td class="num">3,67 (0,50 a 7,00)</td></tr>
-            <tr><td>Sonnet 4.5, final</td><td class="num">6,00</td><td class="num">4,83</td><td class="num">1,17 (−2,33 a 4,83)</td></tr>
-            <tr><td>Sonnet 4.5, ampliada</td><td class="num">7,17</td><td class="num">3,83</td><td class="num">3,33 (0,17 a 6,67)</td></tr>
-            <tr><td>Kimi K2.5, final</td><td class="num">9,50</td><td class="num">7,50</td><td class="num">2,00 (−1,17 a 5,33)</td></tr>
+            <tr><td>Artists, IR</td><td class="num">10/10</td><td class="num">0,000023</td><td class="num">0,5</td><td class="num">1,0</td><td class="num">50</td></tr>
+            <tr><td>Artists, agente</td><td class="num">10/10</td><td class="num">0,002247</td><td class="num">46</td><td class="num">9,3</td><td class="num">—</td></tr>
+            <tr><td>Alarms, IR</td><td class="num">10/10</td><td class="num">0,000034</td><td class="num">0,6</td><td class="num">2,0</td><td class="num">41</td></tr>
+            <tr><td>Alarms, agente</td><td class="num">9/10</td><td class="num">0,001573</td><td class="num">38</td><td class="num">7,7</td><td class="num">—</td></tr>
+            <tr><td>Songs, IR</td><td class="num">10/10</td><td class="num">0,000000</td><td class="num">0,6</td><td class="num">0,0</td><td class="num">31</td></tr>
+            <tr><td>Songs, agente</td><td class="num">10/10</td><td class="num">0,004111</td><td class="num">62</td><td class="num">13,3</td><td class="num">—</td></tr>
           </tbody>
         </table></div>
-        <p>Con tres estados, la ventaja pasa de 8,17 a 1,33 pp (reducción de 6,83; IC de 3,33 a 10,50). Claude tiene menos fracasos respaldados (62,5 % frente a 74,3 %) y más no resueltos (23,2 % frente a 12,7 %). Las relaciones necesarias se ubicaron en 52 de 59 ejecuciones; la evidencia reveló una diferencia oculta en una tarea de cuadrícula y eliminó una ventaja aparente en una compra. La referencia humana implica 10,67 pp de ventaja y la funcional 0,67. Calibrar cada puntaje acercó ambos pero empeoró la diferencia. La regresión identifica al líder humano en el 48–62 % de las muestras, frente al 41 % del muestreo directo, con cobertura de 94,2–94,7 %.</p>
-        <p><b>6. Robustez y limitaciones.</b> <span class="tag t-aut">AUTORES</span> Ejecuciones fijas; efectos locales de la evidencia; nuevos jueces o tareas pueden cambiar los resultados; el peso igual gana en dos escenarios; cobertura algo bajo el nominal. <span class="tag t-inf">INFERENCIA</span> Un solo par principal; dos de cinco reducciones con intervalos que incluyen el cero; sin repositorio.</p>
-        <p><b>7. Aporte.</b> Frente a AgentRewardBench, WebJudge y "Gaming the Judge", fija todo el registro y varía solo la regla, midiendo el efecto sobre la diferencia; frente a la corrección binaria, muestra que corregir cada puntaje no basta y aplica PPI++ a la diferencia pareada.</p>
-        <p><b>8. Cómo aplicarlo.</b> Declara la regla, guarda la evidencia, reporta las dos tasas y la diferencia, y estímala con etiquetas pareadas más el juez.</p>
-        <p><b>9. Glosario:</b> certificación; predicción; muestreo pareado; PPI; cancelación de errores. <b>Para recordar:</b> que el ganador no cambie no significa que la ventaja sea la misma; estima la diferencia, no los dos puntajes.</p>
+        <p>Grafos de 13 a 20 nodos, casi todos EXECUTE; compilar costó 0,041–0,070 USD y 3,3–4,8 minutos. Con una traza, Alarms y Songs resuelven 4 y 2 de 10; con 3 trazas, 10 de 10. Nueve paquetes distintos (tres por familia) resolvieron 10/10. Meter todas las trazas en un prompt cuesta 3 veces el agente y 425 veces el grafo; responder los DECIDE con un modelo grande cuesta ~7 veces más sin otro cambio. Los autores advierten que 10/10 es compatible con una tasa real de 0,74: afirman igual éxito a menor costo, no más éxito.</p>
+        <p><b>6. Robustez y limitaciones.</b> <span class="tag t-aut">AUTORES</span> Solo se retiene el mundo, no la instrucción; 10 instancias por familia; un compilador y un benchmark; precios de una tabla y tiempos de una máquina. <span class="tag t-inf">INFERENCIA</span> Con 24–27 instancias por familia, ninguna recupera la compilación si cada una corre una vez; sin intervalos para el costo; API de decisiones propietaria; sin deriva de API.</p>
+        <p><b>7. Aporte.</b> Frente a TraceCompiler, FlashScript, PreAct y la memoria de workflows, cierra con tipos las respuestas del modelo, deja la ruta al motor y reporta el costo de compilar.</p>
+        <p><b>8. Cómo aplicarlo.</b> Congela los procedimientos repetidos en un grafo tipado y deja el modelo solo en decisiones acotadas y texto final.</p>
+        <p><b>9. Glosario:</b> representación intermedia; EXECUTE/DECIDE/GENERATE; motor; punto de equilibrio; traza. <b>Para recordar:</b> si el agente ya resolvió el procedimiento, no le pagues por volver a pensarlo.</p>
       </div></details>
     </article>
 
     <!-- PIEZA 3 -->
     <article class="piece">
       <div class="piece-head"><span class="rank">3</span>
-        <h2><a href="https://arxiv.org/abs/2611.33098" target="_blank" rel="noopener">Delegent: A Multi-Agent Harness That Reduces Cost without Sacrificing Performance</a></h2>
-        <div class="byline">Lingwei Gu, Jimmy Lin · University of Waterloo · v1 24 nov 2026 (anunciado el 25 nov)</div>
+        <h2><a href="https://arxiv.org/abs/2612.05231" target="_blank" rel="noopener">When Does Fine-Tuning Overtake Prompting? An Accuracy and Cost Analysis of Small Language Models on Narrow Tasks</a></h2>
+        <div class="byline">Urs Spiegelhalter, Jörg K. H. Franke, Frank Hutter · University of Freiburg, ELLIS Tübingen y Prior Labs · v1 3 dic 2026 (anunciado el 4 dic)</div>
       </div>
-      <div class="chips"><span class="chip topic">Workflows agénticos</span><span class="chip">Sin entrenamiento · código citado</span></div>
-      <details class="more ctx"><summary>Contexto previo: por qué un agente cuesta tanto y cómo se combinan modelos caros y baratos</summary><div class="body">
-        <p><b>1. Qué es:</b> un <i>harness</i> llama al modelo, ejecuta herramientas y devuelve resultados en ciclo; en cada paso el modelo <b>relee todo el contexto</b>. Un modelo pequeño (<i>small language model</i>, SLM) cuesta mucho menos, y nada extra en una GPU propia.</p>
-        <p><b>2. De qué se compone:</b> costo por tarea ≈ suma sobre pasos de (tokens de contexto × precio de entrada + tokens generados × precio de salida). La caché de prompts (<i>prompt caching</i>) abarata lo repetido, sin eliminarlo. Más latencia y calidad.</p>
-        <p><b>3. Cómo se ha trabajado:</b> <b>cascadas</b> (FrugalGPT) dejan responder primero al barato; <b>routers</b> (RouteLLM) eligen un modelo por consulta. En ambos, un modelo resuelve toda la tarea. El patrón orquestador–trabajador suele usar el mismo modelo caro en todos los roles.</p>
-        <p><b>4. Dónde está la dificultad:</b> un modelo de 2B no resuelve solo una tarea larga, pero mucho del trabajo del caro es "trabajo pesado" (<i>legwork</i>): buscar, leer, correr pruebas. No estaba medido cuánto se puede delegar sin perder tareas.</p>
-        <p><b>5. Ejemplo intuitivo (números ilustrativos):</b> 100 pasos releyendo 50 mil tokens = 5 millones de tokens. Si 60 pasos los hace un modelo local que devuelve un informe de 500 tokens, el caro da 40 pasos con un contexto más corto.</p>
-        <p><b>6. Conexión:</b> tus especialistas en paralelo leen datos y el comité decide; los especialistas son candidatos naturales para tu GPU de 8 GB.</p>
+      <div class="chips"><span class="chip topic">Post-training open-weight</span><span class="chip">Modelos base en HF · código citado</span></div>
+      <details class="more ctx"><summary>Contexto previo: tres formas de adaptar un modelo pequeño con pocos datos</summary><div class="body">
+        <p><b>1. Qué es:</b> adaptar un modelo de lenguaje pequeño (<i>small language model</i>, SLM, de 0,6B a 4B) a una <b>tarea estrecha</b>: siempre el mismo tipo de entrada, salida y procedimiento.</p>
+        <p><b>2. De qué se compone:</b> (a) <b>aprendizaje en contexto</b> (<i>in-context learning</i>, ICL): ejemplos en el prompt, sin tocar pesos; (b) <b>LoRA</b> (<i>low-rank adaptation</i>): congelar el modelo y entrenar W' = W + B·A con B y A de rango bajo; (c) <b>optimización automática de prompts</b> (APO): un modelo grande reescribe instrucciones a partir de errores. Costo total = preparación + Q × costo por consulta.</p>
+        <p><b>3. Cómo se ha trabajado:</b> los estudios previos usaron modelos de 7B o más, o solo clasificación, y ubicaron el cruce entre ~16 y más de 100 ejemplos. GEPA es un método de APO sobre DSPy.</p>
+        <p><b>4. Dónde está la dificultad:</b> ICL no paga entrenamiento pero alarga cada prompt; LoRA paga entrenamiento pero deja el prompt corto. Faltaba comparar las tres familias en igualdad de condiciones separando costo fijo y variable.</p>
+        <p><b>5. Ejemplo intuitivo (números ilustrativos):</b> con 10 ejemplos, ICL 70 % y LoRA 60 %; con 50, ICL 72 % y LoRA 80 %. Con 100 mil consultas, el prompt corto de LoRA además abarata cada una.</p>
+        <p><b>6. Conexión:</b> fine-tuning está en lo que todavía no has trabajado; este paper dice cuándo vale la pena empezar.</p>
       </div></details>
       <dl class="facts">
-        <div><dt>Qué cambia</dt><dd>El modelo de frontera dirige siempre y escribe la respuesta final; un SLM local hace subtareas fáciles en subagentes con contexto propio y solo vuelve el informe. Construido sobre Claude Code sin modificarlo, con un relé que enruta por rol; sin entrenar ningún modelo y con una instrucción corta sobre qué delegar.</dd></div>
-        <div><dt>Por qué importa</dt><dd>Costo, con una advertencia de latencia.</dd></div>
-        <div><dt>Evidencia</dt><dd><span class="tag t-med">MEDIDO</span> Con GPT-6.1-Sol y Qwen3.8-27B-FP8, el costo de frontera en DeepSWE baja de 2,11 a 0,70 USD por tarea con las mismas 29 de 50 resueltas; en 694 preguntas de búsqueda queda en el 41 % con las mismas 663 correctas. Un SLM de 2B deja DeepSWE en el 34 %. La instrucción explica unas tres quintas partes del ahorro.</dd></div>
-        <div><dt>Limitaciones</dt><dd><span class="tag t-aut">AUTORES</span> Solo código y búsqueda; latencia mediana de 38 frente a 25 min en DeepSWE; Claude Code podría favorecer a Claude. <span class="tag t-inf">INFERENCIA</span> Muestras de 50 a 204 tareas, una corrida por celda, sin intervalos.</dd></div>
-        <div><dt>Experimento sugerido</dt><dd>Laptop: en tu agente de LangGraph, envía los especialistas que solo leen y resumen a un modelo local y deja el comité en el modelo actual; 30 casos por brazo. Éxito: mismas decisiones correctas (±1 caso) con al menos 30 % menos tokens del modelo principal. GPU local (~3–6 GB orientativo, 2–4B a 4 bits): SLM servido con Ollama, llama.cpp o vLLM con un endpoint para la laptop; casos desde la laptop, informes y CSV de tokens, latencia y decisión de vuelta, y al final borrar la caché del modelo y los logs crudos.</dd></div>
+        <div><dt>Qué cambia</dt><dd>Compara en condiciones idénticas tres estrategias de ICL (todos los ejemplos, greedy con validación cruzada y RAG), LoRA con búsqueda de hiperparámetros por tarea y GEPA, en 17 tareas estrechas, Qwen3 de 0,6B, 1,7B y 4B y de 5 a 200 ejemplos, con costo calibrado por throughput.</dd></div>
+        <div><dt>Por qué importa</dt><dd>Calidad y costo del post-training: desde cuántos datos un adaptador supera al prompt y cuándo sale más barato.</dd></div>
+        <div><dt>Evidencia</dt><dd><span class="tag t-med">MEDIDO</span> ICL se satura entre 25 y 50 ejemplos; LoRA sigue mejorando hasta 200. Con 50 ejemplos, LoRA supera a la mejor ICL en los tres tamaños (en 4B, +3,4 pp, intervalo −0,7 a 8,8). GEPA no es competitivo. Con 2 % de tolerancia, LoRA es lo más barato desde ~50 ejemplos con 1 mil o 100 mil consultas.</dd></div>
+        <div><dt>Limitaciones</dt><dd><span class="tag t-aut">AUTORES</span> Una familia de modelos, 14 de 17 tareas sintéticas, dos semillas, sin medir olvido. <span class="tag t-inf">INFERENCIA</span> No reporta VRAM por tamaño; entrenó en GPUs A6000 de 48 GB.</dd></div>
+        <div><dt>Experimento sugerido</dt><dd>Laptop: en una tarea estrecha tuya (clasificar motivo de rechazo o de mora desde texto, 300 casos de prueba), mide Qwen3-0.6B con 10, 25 y 50 ejemplos en el prompt, en CPU con llama.cpp. Éxito: ubicar dónde se satura ICL (ganancia &lt; 1 pp al duplicar N). GPU local (~6–8 GB orientativo para QLoRA de 0,6–1,7B; no confirmado por el paper): si ICL se satura, proponer un LoRA con la configuración fija cercana al óptimo (8 épocas, lr 1e-4, batch 2) con 50 y 200 ejemplos; datos desde la laptop, de vuelta solo el adaptador y las métricas, y al final borrar checkpoints, caché del modelo base y datasets tokenizados. No lo ejecuto.</dd></div>
       </dl>
-      <div class="res">Código citado en <code>github.com/castorini/delegent</code> (403 desde mi entorno; no verificado).</div>
-      <section class="aplica" aria-label="Cómo lo aplicas tú"><h4>Cómo lo aplicas tú <span class="ver">Probar en el lab</span></h4><p>El ahorro es grande y no requiere entrenar, pero la evidencia es de código y búsqueda, no de decisiones de crédito, y la latencia sube <span class="tag t-inf">INFERENCIA</span>.</p><ul>
-        <li><strong>Lo que ya sabes que te sirve:</strong> ya tienes especialistas, comité y registro de costos por solicitud, así que tienes baseline y métrica. "El ahorro crece con el trabajo pesado" es asignación de costos por actividad, que manejas desde FP&amp;A.</li>
-        <li><strong>Lo nuevo para ti:</strong> servir un modelo local con endpoint compatible y enrutar por rol, más la caché de prompts como parte del costo. Uno o dos días en LangGraph: cada nodo puede tener su cliente.</li>
-        <li><strong>Dónde lo aplicas:</strong> en tu trabajo, en asistentes que leen muchas tablas antes de decidir. En <code>credit-risk-agent-lab</code>, mover especialistas a un SLM local y comparar en tu registro, útil con presupuesto de API pequeño; en <code>growth-marketing-agent</code>, para consultas exploratorias en DuckDB.</li>
-        <li><strong>Primer paso (≤ 2 h):</strong> saca de tu registro qué fracción de tokens consume cada nodo; si los especialistas pesan más de la mitad, cambia el cliente de uno a un modelo local y repite 10 casos.</li>
+      <div class="res">Código citado en <code>github.com/automl/prompting-vs-finetuning-slm</code> (403; no verificado) · <a href="https://huggingface.co/Qwen/Qwen3-0.6B" target="_blank" rel="noopener">Qwen3-0.6B en HF</a> (200).</div>
+      <section class="aplica" aria-label="Cómo lo aplicas tú"><h4>Cómo lo aplicas tú <span class="ver">Probar en el lab</span></h4><p>Es la entrada más barata a fine-tuning de estas ediciones, y los modelos pequeños deberían caber en tu GPU de 8 GB, aunque el paper no lo verifica <span class="tag t-inf">INFERENCIA</span>.</p><ul>
+        <li><strong>Lo que ya sabes que te sirve:</strong> curvas de aprendizaje, validación cruzada de 5 pliegues, búsqueda en grilla como con LightGBM y costo fijo frente a variable de FP&amp;A. Es selección de modelo con presupuesto de datos.</li>
+        <li><strong>Lo nuevo para ti:</strong> LoRA y QLoRA, plantilla de chat, pérdida solo sobre la respuesta y servir un adaptador fusionado. Está en lo que no has trabajado: dos o tres semanas para un primer LoRA de 0,6B entendido de punta a punta.</li>
+        <li><strong>Dónde lo aplicas:</strong> en tu trabajo, en tareas de texto estrechas y repetidas (motivos, campos de documentos de originación). En tu ruta de IA y Data Science, como primer proyecto de post-training; en <code>credit-risk-agent-lab</code>, para un especialista que extrae o clasifica sin API.</li>
+        <li><strong>Primer paso (≤ 2 h):</strong> arma 300 casos de prueba y 200 de entrenamiento etiquetados y mide Qwen3-0.6B con 10 y 50 ejemplos en el prompt: esa curva es tu baseline.</li>
       </ul></section>
       <details class="more"><summary>Resumen ampliado en español</summary><div class="body">
-        <p><b>1. Problema y motivación.</b> Los agentes de frontera releen todo el contexto en cada paso y hacen cada subtarea con el mismo modelo. Tesis: un SLM en hardware propio puede hacer lo fácil, bajando mucho el costo sin perder tareas ni entrenar.</p>
-        <p><b>2. Conceptos clave.</b> <i>Costo de frontera</i> (con caché incluida). <i>Enrutamiento por rol</i>: ciclo principal al modelo de frontera; subagentes y modelo auxiliar al SLM. <i>Informe</i>: lo único que vuelve; en búsqueda trae respuesta, evidencia citada y confianza, y el harness verifica que cada cita aparezca literal. <i>Instrucción de economía</i>: el plan más barato es el de menos pasos propios.</p>
-        <p><b>3. Datos.</b> Código: SWE-bench Verified (50), SWE-bench Pro (75) y DeepSWE v1.1 (50). Búsqueda: BrowseComp-Plus sobre su corpus (200) y cuatro conjuntos de CMASS sobre ClimbMix (400 mil millones de tokens, solo BM25): BrowseComp-Plus (80), TRQA (68), HotpotQA (204) y DSQA (71, dos modos). Modelos: GPT-6.1-Sol, Claude Opus 5.5 en ablaciones, Qwen3.8-27B-FP8 y MiniCPM5-2B con vLLM.</p>
-        <p><b>4. Método.</b> Mismo harness con y sin la delegación y la instrucción. Código: parche que pasa pruebas ocultas. Búsqueda: juez contra la respuesta de referencia. Para Qwen también se suma su precio de API (0,039 USD por millón de entrada y 1,25 por millón de salida).</p>
+        <p><b>1. Problema y motivación.</b> Con pocos datos compiten ICL, LoRA y APO para SLM en tareas estrechas, sin una comparación en igualdad de condiciones ni un costo que separe preparación y consulta según el volumen.</p>
+        <p><b>2. Conceptos clave.</b> <i>All-samples</i>: todos los ejemplos en el prompt. <i>CV-greedy</i>: hasta 30 ejemplos elegidos por contribución marginal en 5 pliegues. <i>RAG</i>: 10 vecinos por consulta con bge-m3 (sin caché, porque el prompt cambia). <i>LoRA</i>: rango 64 en los 7 módulos lineales, grilla de 27 configuraciones con validación cruzada. <i>GEPA</i>: optimizador de prompts con gpt-oss-120b. <i>Adaptador fusionado</i>: pesos sumados al modelo. <i>Costo</i>: C_total(Q) = C_preparación + Q × c_consulta, con una A6000 a 1,09 USD por hora.</p>
+        <p><b>3. Datos.</b> 17 tareas en 7 categorías (llamadas a funciones, clasificación con datos reales, extracción, formato, modificación de texto, código y redacción de datos personales), 300 casos de prueba cada una. N de 5 a 200, dos semillas, exactitud binaria. 8 GPUs A6000 de 48 GB; 82.620 entrenamientos LoRA; ~2.425 horas de GPU (~2.765 USD).</p>
+        <p><b>4. Método.</b> Fijar la prueba, sortear N ejemplos iguales para todos, correr cada método, evaluar con métricas por tarea y convertir tokens y horas de GPU en dólares.</p>
         <p><b>5. Resultados</b> <span class="tag t-med">MEDIDO</span></p>
         <div class="tbl"><table>
-          <thead><tr><th>Conjunto</th><th class="num">Resueltas solo frontera</th><th class="num">Resueltas con Qwen 27B</th><th class="num">Costo relativo con Qwen</th><th class="num">Costo relativo con 2B</th></tr></thead>
+          <thead><tr><th>Modelo</th><th class="num">Techo aprox. de LoRA</th><th class="num">Cruce significativo desde N</th><th class="num">Ganancia en modificación de texto (N = 200)</th></tr></thead>
           <tbody>
-            <tr><td>SWE-bench Verified (50)</td><td class="num">46</td><td class="num">46</td><td class="num">44 %</td><td class="num">53 % (47 resueltas)</td></tr>
-            <tr><td>SWE-bench Pro (75)</td><td class="num">63</td><td class="num">63</td><td class="num">37 %</td><td class="num">44 % (62 resueltas)</td></tr>
-            <tr><td>DeepSWE (50)</td><td class="num">29</td><td class="num">29</td><td class="num">33 %</td><td class="num">34 % (30 resueltas)</td></tr>
-            <tr><td>Búsqueda, total (694)</td><td class="num">663</td><td class="num">663</td><td class="num">41 %</td><td class="num">no probado</td></tr>
+            <tr><td>Qwen3-0.6B</td><td class="num">0,87</td><td class="num">10</td><td class="num">+66,6 pp</td></tr>
+            <tr><td>Qwen3-1.7B</td><td class="num">0,91</td><td class="num">25</td><td class="num">+41,1 pp</td></tr>
+            <tr><td>Qwen3-4B</td><td class="num">0,94</td><td class="num">100</td><td class="num">no reportada aquí</td></tr>
           </tbody>
         </table></div>
-        <p>Pagando el SLM a precio de API, el total queda en 38 % (DeepSWE) y 57 % (Verified). En ClimbMix el costo baja a entre un cuarto y un tercio; en BrowseComp-Plus sobre su corpus, solo al 63 %. Con menos de 25 llamadas el costo baja a ~60 % y en el 11 % sube; con más de 200 baja a ~25 % y nunca sube. El 80 % del ahorro viene de mover los subagentes, que ya eran el 53 % del costo pero usaban el modelo caro. Sin la instrucción, el 2B resuelve 22 en vez de 29; con ella, 30. Con Opus 5.5 el costo baja solo al 69 % porque planifica antes (18 turnos frente a 84 de Sol), y resuelve 38 de 50 frente a 34 solo.</p>
-        <p><b>6. Robustez y limitaciones.</b> <span class="tag t-aut">AUTORES</span> Depende de Claude Code; el SLM no es gratis; solo código y búsqueda; Opus solo en DeepSWE y el 2B solo en código; latencia casi doble en tareas cortas; solo afirman que no se pierde desempeño. <span class="tag t-inf">INFERENCIA</span> Una corrida por celda y sin intervalos; el juez de búsqueda es el mismo modelo de frontera; el 27B FP8 necesita una GPU de estación de trabajo, mucho más que tus 8 GB.</p>
-        <p><b>7. Aporte.</b> Frente a FrugalGPT, RouteLLM y Minions, el modelo caro nunca suelta la tarea ni la respuesta final; mide tareas largas y descompone de dónde sale el ahorro.</p>
-        <p><b>8. Cómo aplicarlo.</b> Mide qué parte del costo es trabajo pesado, delégala con informes verificables y explícale al modelo principal la economía del plan.</p>
-        <p><b>9. Glosario:</b> harness; SLM; subagente; caché de prompts; trabajo pesado. <b>Para recordar:</b> deja que el modelo caro dirija y que el barato haga el trabajo pesado.</p>
+        <p>"En 4B, la mejor selección de ICL sobre 200 casi no supera a 10 ejemplos al azar". De 2 a 4 veces más datos compensan un salto de tamaño. En formato, la ICL selectiva gana en 1,7B; en llamadas a funciones con 4B, la mejor ICL queda a menos de 3,2 pp de LoRA. GEPA queda dominado casi siempre, y encima de LoRA baja la exactitud 7,5–21,3 pp. Una configuración fija (8 épocas, lr 1e-4, batch 2) queda a 1–4 pp del óptimo con N ≥ 50. Con 100 mil consultas, un 1,7B afinado iguala al 4B con todos los ejemplos a un tercio del costo; sin fusionar el adaptador, el costo en 4B casi se duplica (29,41 a 59,44 USD con N = 25).</p>
+        <p><b>6. Robustez y limitaciones.</b> <span class="tag t-aut">AUTORES</span> Una familia (y el 4B es otro checkpoint), tareas mayormente sintéticas, sin medir olvido, dos semillas, presupuestos no igualados, costo atado a supuestos de servicio. <span class="tag t-inf">INFERENCIA</span> gpt-oss-120b genera tareas, juzga y optimiza a la vez; 1–4 tareas por categoría; sin datos de VRAM.</p>
+        <p><b>7. Aporte.</b> Baja a 0,6–4B, agrega APO y un costo con caché y adaptadores fusionados, y ubica el cruce en ~50 ejemplos.</p>
+        <p><b>8. Cómo aplicarlo.</b> Con una tarea estrecha y 50 o más ejemplos, prueba LoRA antes de alargar el prompt y fusiona el adaptador.</p>
+        <p><b>9. Glosario:</b> SLM; ICL; LoRA; APO; adaptador fusionado; punto de cruce. <b>Para recordar:</b> el prompt deja de aprender a los 25–50 ejemplos; el adaptador sigue aprendiendo.</p>
       </div></details>
     </article>
 
     <!-- PIEZA 4 -->
     <article class="piece">
       <div class="piece-head"><span class="rank">4</span>
-        <h2><a href="https://arxiv.org/abs/2611.31427" target="_blank" rel="noopener">Learning What vs. Learning How: Decomposing Task and Interface Competence in Agentic Training</a></h2>
-        <div class="byline">Chaeeun Lee, Hossein A. Rahmani y 7 coautores · Edinburgh, UCL, Oxford, AstraZeneca y Miniml.AI · v1 23 nov 2026 (anunciado el 25 nov)</div>
+        <h2><a href="https://arxiv.org/abs/2612.04274" target="_blank" rel="noopener">What Survives Preregistered Testing in Multi-Agent Handoffs?</a></h2>
+        <div class="byline">Xiaobo Chen, Genliang Zhu, Ziyuan Wang, Chu Wang · UMass Amherst, Georgia Tech, Duke, UIUC y Accentrust · v1 2 dic 2026 (anunciado el 3 dic)</div>
       </div>
-      <div class="chips"><span class="chip topic">Post-training open-weight</span><span class="chip">Dataset en HF</span></div>
-      <details class="more ctx"><summary>Contexto previo: destilación, harness y qué aprende un modelo cuando lo afinas para ser agente</summary><div class="body">
-        <p>Para GRPO, ver el contexto de la pieza 3 de la edición del 13 nov. Aquí agrego lo que falta.</p>
-        <p><b>1. Qué es:</b> la <b>destilación</b> (<i>distillation</i>) entrena un estudiante pequeño con trayectorias exitosas de un maestro, mediante ajuste fino supervisado (<i>supervised fine-tuning</i>, SFT). En agentes, cada trayectoria se genera dentro de un <b>harness</b>: prompt de sistema, formato de acción (llamada nativa, JSON, XML o Python), ciclo de retroalimentación y límites.</p>
-        <p><b>2. De qué se compone:</b> la <b>competencia de tarea</b> (saber qué hacer) y la <b>competencia de interfaz</b> (saber expresarlo en ese formato). La pérdida del SFT cubre toda la trayectoria, así que enseña ambas a la vez.</p>
-        <p><b>3. Cómo se ha trabajado:</b> se recolectan trazas con un harness, se afina con ellas y a veces se aplica RL con GRPO; se suele evaluar en el mismo harness.</p>
-        <p><b>4. Dónde está la dificultad:</b> si falla en otro harness, no se sabe si falta conocimiento o manejo de la interfaz. Afinar con un formato puede romper los demás, como un modelo sobreajustado a un canal de originación.</p>
-        <p><b>5. Ejemplo intuitivo (números ilustrativos):</b> afinado con JSON, acierta 55 % en JSON y 0 % en XML. No olvidó la tarea: escribe JSON donde se esperaba XML. Diez ejemplos que solo practiquen XML recuperan casi todo.</p>
-        <p><b>6. Conexión:</b> si afinas un modelo pequeño para tus herramientas MCP, este paper dice qué datos necesitas y por qué un buen resultado en tu harness puede no viajar.</p>
+      <div class="chips"><span class="chip topic">Workflows agénticos</span><span class="chip topic">Evaluación de agentes</span><span class="chip">Sin código público</span></div>
+      <details class="more ctx"><summary>Contexto previo: traspasos entre subagentes y requisitos que cruzan las partes</summary><div class="body">
+        <p>Para qué compra un sistema multiagente frente a uno único, ver el contexto de la pieza 1 del 20 nov. Aquí agrego lo que falta.</p>
+        <p><b>1. Qué es:</b> en el patrón orquestador–trabajadores, el orquestador parte el pedido, los subagentes resuelven en paralelo y un <b>fusionador</b> (<i>merger</i>) arma la respuesta. El <b>traspaso</b> (<i>handoff</i>) es lo que viaja entre ellos.</p>
+        <p><b>2. De qué se compone:</b> qué ve cada subagente (pedido completo o resumen), en qué forma devuelve (texto libre o registro estructurado) y si el fusionador relee el pedido. Un <b>requisito transversal</b> liga dos partes: "retraso o cambio de empaque, pero no ambos", h(d, p) = no (d y p).</p>
+        <p><b>3. Cómo se ha trabajado:</b> LangGraph o AutoGen dejan el traspaso al desarrollador; la literatura de "descomponer, planificar en paralelo y fusionar" propone formatos, casi siempre con juez LLM y un solo conjunto de tareas.</p>
+        <p><b>4. Dónde está la dificultad:</b> cada parte cumple su chequeo local y el plan fusionado viola la regla. Un efecto puede ser artefacto del instrumento (resúmenes vacíos, truncamientos) o no replicar.</p>
+        <p><b>5. Ejemplo intuitivo (números ilustrativos):</b> logística acepta el retraso y empaque acepta el cambio; cada uno tiene razón y el plan rompe la regla del cliente.</p>
+        <p><b>6. Conexión:</b> tus especialistas en paralelo y tu comité son este patrón; plazo, monto y capacidad de pago juntos son un requisito transversal.</p>
       </div></details>
       <dl class="facts">
-        <div><dt>Qué cambia</dt><dd>Separa experimentalmente las dos competencias. Destila de Qwen3-32B a Qwen3-4B (y a Gemma-3-4B-it) en MedAgentBench, Reasoning Gym, AppWorld y BFCL V3, con tres harnesses de entrenamiento y uno reservado. Introduce el <b>ensayo de harness</b> (<i>harness rehearsal</i>): trazas donde la instrucción ya trae la solución y el modelo solo practica la interfaz.</dd></div>
-        <div><dt>Por qué importa</dt><dd>Calidad y costo del post-training: aprender la interfaz es mucho más barato que reentrenar la tarea.</dd></div>
-        <div><dt>Evidencia</dt><dd><span class="tag t-med">MEDIDO</span> En BFCL multi-turno con Qwen3-4B (objetivo: llamadas nativas; base 44,6 %), la supervisión desde otros harnesses sola da 8,5 % y el ensayo solo 32,5 %, pero juntos 58,8 %. Afinar solo en llamadas nativas lleva JSON de 33,5 % a 0,1 %. GRPO en un solo harness no produce esa interferencia.</dd></div>
-        <div><dt>Limitaciones</dt><dd><span class="tag t-aut">AUTORES</span> Un harness reservado por benchmark; sobre todo Qwen3-4B. <span class="tag t-inf">INFERENCIA</span> La mayoría de las condiciones son una sola corrida, y requiere GPUs que no tienes.</dd></div>
-        <div><dt>Experimento sugerido</dt><dd>Laptop: sin entrenar, evalúa un modelo pequeño open-weight en 30 casos de tus herramientas con dos formatos de acción (llamada nativa y JSON en texto). Éxito: clasificar si los fallos son de formato (llamada mal formada) o de tarea (herramienta o argumento equivocados). GPU local (~6–8 GB orientativo para QLoRA de 1,5–4B; no confirmado): solo si dominan los fallos de formato, preparar 50–100 trazas de ensayo y proponer un QLoRA corto; datos desde la laptop, de vuelta solo el adaptador LoRA (decenas de MB) y métricas, y al final borrar checkpoints intermedios, caché del modelo base y datasets tokenizados. No lo ejecuto: queda como propuesta.</dd></div>
+        <div><dt>Qué cambia</dt><dd>Siete capas preregistradas (planes congelados con hash), más de 8.000 workflows y nueve modelos para probar qué diseños de traspaso preservan requisitos transversales, con puntaje exacto sin juez LLM, réplicas en conjuntos nuevos y pruebas de equivalencia en cinco modelos más.</dd></div>
+        <div><dt>Por qué importa</dt><dd>Fiabilidad y costo de arquitecturas multiagente: qué no vale la pena optimizar y cuál es el baseline correcto.</dd></div>
+        <div><dt>Evidencia</dt><dd><span class="tag t-med">MEDIDO</span> Ningún efecto de interfaz se sostuvo entre conjuntos. Releer al fusionar ayudó a Qwen3-8B en las tareas originales (+5,6, Holm p = 0,028) pero no en las nuevas (+2,4, p = 0,44); visibilidad y forma tuvieron I² de 86 % y 87 %. En la réplica, los contrastes quedaron dentro de ±10 puntos para GPT-6.1 (dos niveles), gpt-oss-20b y Gemma-4-12B. Un solo agente con el pedido completo fue el diseño más barato para todos los modelos y nunca quedó dominado; con GPT-6.1 costó menos de un quinto.</dd></div>
+        <div><dt>Limitaciones</dt><dd><span class="tag t-aut">AUTORES</span> Seis familias de tareas inventadas con dominios pequeños; meta-análisis con k = 3; poca potencia en algunas equivalencias. <span class="tag t-inf">INFERENCIA</span> Preregistro y artefactos no públicos; los efectos descansan sobre todo en un modelo de 8B.</dd></div>
+        <div><dt>Experimento sugerido</dt><dd>Laptop: 20 casos de crédito con una regla que cruce especialistas; compara especialistas en paralelo frente a un solo nodo con el caso completo, con y sin relectura en el comité. Éxito: medir cumplimiento conjunto y tokens por brazo; el multiagente se justifica solo si supera al nodo único por más de 10 puntos. GPU local (~5–6 GB orientativo, ~8B a 4 bits): Qwen3-8B o Llama-3.1-8B en esa máquina, casos y puntuador exacto en la laptop, CSV de vuelta y al final borrar la caché del modelo y las trazas.</dd></div>
       </dl>
-      <div class="res"><a href="https://huggingface.co/datasets/chaeeunlee/harness-competence" target="_blank" rel="noopener">Dataset en HF</a> (respondió 200) · código citado en <code>github.com/chaeeunlee-io/harness-competence</code> (403; no verificado). Usa Harbor y SkyRL.</div>
-      <section class="aplica" aria-label="Cómo lo aplicas tú"><h4>Cómo lo aplicas tú <span class="ver">Solo leer</span></h4><p>El método requiere GPUs y experiencia que todavía no tienes; el diagnóstico de formato frente a tarea sí lo puedes hacer ya <span class="tag t-inf">INFERENCIA</span>.</p><ul>
-        <li><strong>Lo que ya sabes que te sirve:</strong> la interferencia entre harnesses es validación fuera de dominio; el diseño 2×2 (tarea × interfaz) es un factorial con interacción que lees como econometrista.</li>
-        <li><strong>Lo nuevo para ti:</strong> fine-tuning y post-training están en lo que todavía no has trabajado (SFT por destilación, LoRA, GRPO). El paper se entiende en una tarde; una versión mínima con QLoRA en tu GPU exige varias semanas de aprendizaje.</li>
-        <li><strong>Dónde lo aplicas:</strong> en tu trabajo, evalúa cualquier modelo open-weight en el formato de acción de producción. En <code>credit-risk-agent-lab</code>, como diagnóstico de si un modelo local falla por formato o por tarea en tu servidor MCP; en tu ruta de IA y Data Science, como primer ejemplo de post-training.</li>
-        <li><strong>Primer paso (≤ 2 h):</strong> clasifica los fallos de herramientas de tus trazas en "llamada mal formada" y "herramienta o argumento incorrecto"; si dominan los primeros, el problema es de interfaz.</li>
+      <div class="res">Sin código, datos ni preregistro públicos; artefactos a pedido de los autores.</div>
+      <section class="aplica" aria-label="Cómo lo aplicas tú"><h4>Cómo lo aplicas tú <span class="ver">Probar en el lab</span></h4><p>Barato, corre con un modelo local y responde una pregunta abierta de tu propio repo, aunque las tareas del paper son de juguete <span class="tag t-inf">INFERENCIA</span>.</p><ul>
+        <li><strong>Lo que ya sabes que te sirve:</strong> replicar en conjuntos nuevos es validación out-of-time; meta-análisis con I² y equivalencia son econometría aplicada; tu comité con reglas duras ya es un fusionador con chequeos.</li>
+        <li><strong>Lo nuevo para ti:</strong> preregistrar el plan de una eval de agentes y puntuar contra una especificación finita en vez de un juez. Una tarde para diseñar casos.</li>
+        <li><strong>Dónde lo aplicas:</strong> en tu trabajo, compara toda arquitectura multiagente con un solo contexto y reporta ambos costos. En <code>credit-risk-agent-lab</code>, el pendiente de comité frente a agente único gana un protocolo; en <code>growth-marketing-agent</code>, empieza con un solo contexto.</li>
+        <li><strong>Primer paso (≤ 2 h):</strong> 10 casos con una regla entre dos especialistas y su respuesta correcta en código; cuenta cuántos planes "aceptados" la rompen.</li>
       </ul></section>
       <details class="more"><summary>Resumen ampliado en español</summary><div class="body">
-        <p><b>1. Problema y motivación.</b> Un modelo puede saber resolver una tarea sin saber expresarla en un harness dado. ¿El fallo es de conocimiento o de interfaz, y cómo interactúan al entrenar?</p>
-        <p><b>2. Conceptos clave.</b> <i>Competencia de tarea</i> y <i>de interfaz</i>. <i>Especialista</i> (destilado con un harness) y <i>3H</i> (con los tres). <i>Transferencia</i> e <i>interferencia</i> frente al base. <i>Ensayo de harness</i>: instrucciones generadas por programa que dicen qué operaciones hacer y qué entregar, enseñando la interfaz casi sin conocimiento de la tarea. <i>Supervisión cruzada</i>: demostraciones desde otros harnesses.</p>
-        <p><b>3. Datos.</b> MedAgentBench (80/20 estratificado), Reasoning Gym (96 generadores; semillas 0–1 para entrenar, 2 para evaluar), AppWorld (splits oficiales) y BFCL V3 de uno y varios turnos. Harnesses: Terminus-2, mini-swe-agent, Goose, Aider y formatos fc, json, xml, pycall, code y parity. Maestro Qwen3-32B, estudiante Qwen3-4B, réplica en Gemma-3-4B-it. Dataset publicado en HF.</p>
-        <p><b>4. Método.</b> (Q1) Base en todos los harnesses. (Q2) Especialistas y 3H con SFT sobre toda la trayectoria. (Q3) 2×2: supervisión cruzada × ensayo en el objetivo. (Q4) GRPO sin normalizar por desviación ni KL, en tareas que el modelo a veces resuelve. Éxito promedio en 4 intentos con bootstrap por tarea al 95 %.</p>
-        <p><b>5. Resultados</b> <span class="tag t-med">MEDIDO</span> Los harnesses más débiles resuelven tareas que el mejor no (17 % de las resueltas en MedAgentBench, 11 % en BFCL multi-turno, 5 % en Reasoning Gym).</p>
+        <p><b>1. Problema y motivación.</b> Al repartir y fusionar, cada propuesta local puede ser válida y el plan final violar un requisito transversal. No se sabía qué diseños de traspaso sobreviven a pruebas confirmatorias en tareas nuevas.</p>
+        <p><b>2. Conceptos clave.</b> Factores cruzados: <i>visibilidad</i>, <i>forma del traspaso</i> y <i>fusión</i> con o sin relectura. <i>Contexto único</i> (SC): una llamada con todo el pedido. <i>Conformidad dura conjunta</i>: workflows que cumplen todos los requisitos, contando truncamientos como fallos. <i>Preregistro</i> con SHA-256 (no en un registro público). <i>TOST</i> con margen de ±10 puntos.</p>
+        <p><b>3. Datos.</b> Cada conjunto: 36 raíces (6 linajes × 3 dominios × 2 variantes). Pedidos de 1 a 16 mil tokens con distractores. Tres conjuntos (original, nuevo y uno disjunto: laboratorio, museo y carga) y una pista de 28 consultas adaptadas de TravelPlanner. Modelos: Qwen3-8B y Llama-3.1-8B a 4 bits, Qwen3.6-35B-A3B y GPT-5.6-luna; réplica con GPT-6.1-sol y terra, gpt-oss-20b, Gemma-4-12B y GLM-4.7-Flash.</p>
+        <p><b>4. Método.</b> Capas v3 a v9: diseño confirmatorio, sensibilidad con traspasos fijos y resúmenes forzados, factorial 2×2×2, réplicas y meta-análisis, contexto único en conjuntos nuevos y equivalencia con modelos nuevos. Bootstrap por raíces y Holm. Artefactos detectados: resúmenes de Qwen3 de mediana 10 tokens y un orquestador que respondió en vez de delegar en 29 de 144 workflows.</p>
+        <p><b>5. Resultados</b> <span class="tag t-med">MEDIDO</span></p>
         <div class="tbl"><table>
-          <thead><tr><th>BFCL multi-turno, Qwen3-4B (éxito %)</th><th class="num">fc (objetivo)</th><th class="num">json</th><th class="num">pycall</th></tr></thead>
+          <thead><tr><th>Contraste (Qwen3-8B, 1k)</th><th class="num">Original</th><th class="num">Nuevo</th><th class="num">Tercero</th><th class="num">Combinado</th><th class="num">I²</th></tr></thead>
           <tbody>
-            <tr><td>Base</td><td class="num">44,6</td><td class="num">33,5</td><td class="num">28,2</td></tr>
-            <tr><td>Solo supervisión cruzada</td><td class="num">8,5</td><td class="num">47,4</td><td class="num">52,5</td></tr>
-            <tr><td>Solo ensayo en fc</td><td class="num">32,5</td><td class="num">0,0</td><td class="num">0,1</td></tr>
-            <tr><td>Cruzada + ensayo</td><td class="num">58,8</td><td class="num">50,8</td><td class="num">50,9</td></tr>
-            <tr><td>Especialista fc</td><td class="num">55,2</td><td class="num">0,4</td><td class="num">19,5</td></tr>
-            <tr><td>3H</td><td class="num">59,0</td><td class="num">49,5</td><td class="num">49,1</td></tr>
+            <tr><td>Visibilidad (completo − resumen)</td><td class="num">+16,0</td><td class="num">−20,1</td><td class="num">−2,1</td><td class="num">−1,4</td><td class="num">86 %</td></tr>
+            <tr><td>Forma (estructurado − resumen)</td><td class="num">−3,5</td><td class="num">+2,1</td><td class="num">+21,5</td><td class="num">+6,5</td><td class="num">87 %</td></tr>
+            <tr><td>Relectura al fusionar</td><td class="num">+3,5</td><td class="num">+3,5</td><td class="num">+6,2</td><td class="num">+3,9</td><td class="num">0 %</td></tr>
           </tbody>
         </table></div>
-        <p>MedAgentBench con Terminus-2 como objetivo: base 3,7 %, ensayo 9,5 %, cruzada 2,0 % y juntos 34,4 %; Reasoning Gym: 20,0 %, 19,8 % y 37,0 % juntos. 3H supera al peor especialista en el harness reservado en todos los escenarios, pero al base solo en MedAgentBench y AppWorld; en cuatro de seis, el peor especialista cae a menos de la mitad del base. GRPO desde 3H en un solo harness no degrada los demás; en MedAgentBench, 3H más GRPO multi-harness llega a 85,7 % en fc y 78,0 % en el reservado xml.</p>
-        <p><b>6. Robustez y limitaciones.</b> <span class="tag t-aut">AUTORES</span> Un harness reservado por benchmark; foco en Qwen3-4B con réplica parcial; tareas que no dependen de herramientas o memoria propias de cada harness. <span class="tag t-inf">INFERENCIA</span> La mayoría de las condiciones son una corrida (las principales se repiten en 4); el ensayo necesita la solución correcta; no reporta el cómputo total.</p>
-        <p><b>7. Aporte.</b> Frente a la destilación de agentes en un solo harness y la optimización del harness, separa con un factorial lo que el modelo sabe de lo que sabe expresar, y muestra que la interfaz se aprende barato y aparte.</p>
-        <p><b>8. Cómo aplicarlo.</b> Evalúa en el harness de producción, mezcla harnesses al destilar y, si falla la interfaz, agrega ensayos baratos en vez de más datos de la tarea.</p>
-        <p><b>9. Glosario:</b> destilación; harness; ensayo de harness; interferencia; GRPO. <b>Para recordar:</b> un modelo puede saber la tarea y no saber decirla en tu formato; enséñale el formato aparte.</p>
+        <p>Ningún efecto combinado tiene respaldo. La primera ventaja de los registros estructurados (+17,0) venía de resúmenes vacíos. La conformidad no cayó con la longitud. En v9, el contexto único logró 100 % con GPT-6.1-sol, terra y gpt-oss-20b, 87,5 % con Gemma-4-12B y 79,2 % con GLM-4.7-Flash, y fue la celda más barata en todos (con GPT-6.1, 0,028 y 0,013 USD por workflow frente a 0,072–0,218). Con Qwen3-8B en conjuntos nuevos, el mejor diseño paralelo superó al contexto único (68,1 frente a 52,8, Holm 0,018), costando más. GLM-4.7-Flash solo difirió donde truncó (16–18 %).</p>
+        <p><b>6. Robustez y limitaciones.</b> <span class="tag t-aut">AUTORES</span> Linajes inventados con dominios pequeños; conjuntos nuevos de los mismos linajes; k = 3; modelos de frontera en el techo; potencia de TOST ≤ 0,12 en algunos contrastes; sin latencia; desviaciones declaradas. <span class="tag t-inf">INFERENCIA</span> Preregistro no verificable desde fuera; mismos autores para tareas y puntuador; contextos cortos.</p>
+        <p><b>7. Aporte.</b> Separa artefactos del instrumento de efectos reales, replica en conjuntos nuevos y usa equivalencia para afirmar ausencia de efecto.</p>
+        <p><b>8. Cómo aplicarlo.</b> Empieza con un solo contexto, prueba traspasos en varios conjuntos y revisa que salidas y resúmenes no estén vacíos o truncados.</p>
+        <p><b>9. Glosario:</b> orquestador; traspaso; fusionador; requisito transversal; preregistro; I². <b>Para recordar:</b> antes de diseñar el traspaso entre subagentes, demuestra que necesitas subagentes.</p>
       </div></details>
     </article>
   </div>
 
   <div class="prio">
-    <div><b>Prioridad de lectura</b>La #2, la regla del juez cambia la ventaja. Es la pieza más cercana a tu formación (muestreo pareado, variables de control, PPI) y cambia cómo reportas cualquier mejora de tu agente: dos tasas, una regla declarada y un intervalo para la diferencia, con solo 50 pares etiquetados.</div>
-    <div><b>Prioridad de experimentación</b>La #1, fallos parciales en tu servidor MCP. Corre en la laptop sobre lo que ya tienes, sin API si usas un modelo local, y mide un riesgo concreto: una cifra verosímil construida sobre datos truncados. La verificación en código cabe como regla dura antes de la firma humana.</div>
+    <div><b>Prioridad de lectura</b>La #1, el impuesto del harness. Es la pieza con más evidencia de la semana (más de 7.000 corridas, pruebas pareadas y de equivalencia) y cambia cómo diseñas cada nodo: las herramientas que expones y las salidas que guardas se pagan en cada llamada y casi nunca compran éxito. Conecta con tu presupuesto de API pequeño y tu registro de costos.</div>
+    <div><b>Prioridad de experimentación</b>La #3, cuándo supera el fine-tuning al prompt. Es la entrada más barata y delimitada a lo que no has trabajado: la curva de ICL con Qwen3-0.6B corre en la laptop sin API y, si el prompt se satura, el LoRA de 0,6–1,7B es razonable para tu GPU de 8 GB, con resultados de vuelta a la laptop y limpieza al final.</div>
   </div>
 
-  <p class="note">En seguimiento, sin seleccionar: Which Loopholes Get Found? (2611.29651; abstract y HTML revisados), donde la "exposición" (propensión del modelo × falsos positivos del juez) predijo el primer atajo explotado en las 12 corridas de GRPO con explotación; quedó fuera porque continúa el tema del juez como recompensa del 20 nov. Solo abstracts: Recursive Collective Intelligence (2611.32606), una escalera de presupuesto igual para grupos de agentes; SecondChance (2611.31586), donde el mejor modelo completa solo el 16 % de las recuperaciones sin ayuda; What Makes Good Data for Training Coding Agents? (2611.30207), con un 74 % de tareas nunca resueltas que tienen pruebas que rechazan arreglos correctos; y Separating Automation Gains from Agent Contributions in AI-Assisted Model Validation (2611.27094), un protocolo para validar scorecards con agentes que aún no evalúa ningún LLM. Las piezas de ediciones anteriores no se repiten.</p>
+  <p class="note">En seguimiento, sin seleccionar: When Small Tool-Using Agents Flag a Corrupted Result Yet Act On It (2612.04866; PDF completo leído), donde modelos de ≤8B que marcan un resultado como corrupto lo usan igual en 11 de 12 celdas; quedó fuera por inconsistencias internas, un juez que también es modelo evaluado y sin código. Solo abstracts: Are They Really Multi-Agent? (2612.05071), donde el 67,3 % de 443 sistemas de LangGraph son workflows fijos o un solo agente; Model or Scaffold? (2611.41619), con 81–91 % de la varianza de habilidad atribuida al modelo; LeaveItOutBench (2611.41768), donde la exactitud cae del 76,9 % al 3,8 % si omitir un campo lo reinicia; TMin (2612.04874), RL para agentes de terminal con cuatro GPUs de estación de trabajo; y What Standard Evaluation Misses in Small-Model RLVR (2612.04560), con corridas del mismo método que difieren hasta 52 pp. Las piezas de ediciones anteriores no se repiten.</p>
 
   <div class="routine"><b>Ediciones anteriores:</b>
     <ul>
-      <li><a href="https://github.com/neiderolaya26/learning/blob/topicos/topicos/ai-engineering/2026-11-27.md" target="_blank" rel="noopener">2026-11-27</a> (esta edición, en Markdown)</li>
+      <li><a href="https://github.com/neiderolaya26/learning/blob/topicos/topicos/ai-engineering/2026-12-04.md" target="_blank" rel="noopener">2026-12-04</a> (esta edición, en Markdown)</li>
+      <li><a href="https://github.com/neiderolaya26/learning/blob/topicos/topicos/ai-engineering/2026-11-27.md" target="_blank" rel="noopener">2026-11-27</a> (fallos silenciosos de herramientas, regla del juez, Delegent, tarea frente a interfaz)</li>
       <li><a href="https://github.com/neiderolaya26/learning/blob/topicos/topicos/ai-engineering/2026-11-20.md" target="_blank" rel="noopener">2026-11-20</a> (multiagente frente a voto, lo que RL hereda de su juez, MCP y code mode, tope de tokens en RLVR)</li>
       <li><a href="https://github.com/neiderolaya26/learning/blob/topicos/topicos/ai-engineering/2026-11-13.md" target="_blank" rel="noopener">2026-11-13</a> (evaluadores en tau2-bench, arquitecturas a costo controlado, recompensas densas en GRPO, preferencias humanas frente a sintéticas)</li>
       <li>6 nov 2026: publicada solo en el artefacto, sin <code>.md</code> en el repo (Silent Instrument Errors, ParetoSaddler, cuantización en agentes de código y Team-GRPO).</li>
@@ -390,7 +387,7 @@ input[type=range]{accent-color:var(--accent);max-width:100%}
 <!-- ============ QUICES ============ -->
 <section id="v-quices" data-panel="quices" hidden>
   <h1>Quices</h1>
-  <p class="lede">Doce preguntas nuevas sobre las piezas del 27 nov y sus conceptos. Cada respuesta trae su explicación. El progreso se guarda solo en este navegador.</p>
+  <p class="lede">Doce preguntas nuevas sobre las piezas del 4 dic y sus conceptos. Cada respuesta trae su explicación. El progreso se guarda solo en este navegador.</p>
   <div class="qbar">
     <span class="score" id="score">0 / 12 correctas · 0 respondidas</span>
     <div class="meter" aria-hidden="true"><i id="meter"></i></div>
@@ -399,10 +396,10 @@ input[type=range]{accent-color:var(--accent);max-width:100%}
   <div class="filter" role="group" aria-label="Filtrar por tema">
     <button class="btn" type="button" data-f="all" aria-pressed="true">Todas</button>
     <button class="btn" type="button" data-f="conceptos" aria-pressed="false">Conceptos</button>
-    <button class="btn" type="button" data-f="fallos" aria-pressed="false">Fallos de herramientas</button>
-    <button class="btn" type="button" data-f="brecha" aria-pressed="false">Regla del juez</button>
-    <button class="btn" type="button" data-f="delega" aria-pressed="false">Delegar a un SLM</button>
-    <button class="btn" type="button" data-f="interfaz" aria-pressed="false">Tarea frente a interfaz</button>
+    <button class="btn" type="button" data-f="harness" aria-pressed="false">Impuesto del harness</button>
+    <button class="btn" type="button" data-f="compila" aria-pressed="false">Workflows compilados</button>
+    <button class="btn" type="button" data-f="lora" aria-pressed="false">Fine-tuning frente a prompt</button>
+    <button class="btn" type="button" data-f="handoff" aria-pressed="false">Traspasos multiagente</button>
   </div>
   <div class="stack" id="quiz"></div>
 </section>
@@ -410,93 +407,91 @@ input[type=range]{accent-color:var(--accent);max-width:100%}
 <!-- ============ EJEMPLOS ============ -->
 <section id="v-ejemplos" data-panel="ejemplos" hidden>
   <h1>Ejemplos dummy</h1>
-  <p class="lede">Cuatro simulaciones de juguete, una por pieza de la edición del 27 nov. Los datos, nombres y números de esta pestaña son inventados y <b>no son resultados de los papers</b>.</p>
+  <p class="lede">Cuatro simulaciones de juguete, una por pieza de la edición del 4 dic. Los datos, nombres, precios y fórmulas de esta pestaña son inventados y <b>no son resultados de los papers</b>.</p>
   <div class="stack">
     <div class="ex">
       <span class="dummy-flag">DATOS INVENTADOS</span>
-      <h2>1 · La herramienta devuelve la mitad de las filas</h2>
-      <p>Una herramienta dummy <code>get_arrears</code> devuelve las cuotas en mora de una cartera. Elige el fallo y si hay verificación en código antes de responder.</p>
+      <h2>1 · ¿Cuánto pesa el prefijo?</h2>
+      <p>Un agente dummy de crédito hace N llamadas. Elige cuántas herramientas expones (aunque solo use 4) y si recortas las salidas de herramientas.</p>
       <div class="controls">
-        <label for="f-t">Fallo
-          <select id="f-t">
-            <option value="none">Sin fallo</option>
-            <option value="partial" selected>Resultado parcial (50 % de filas)</option>
-            <option value="denied">Permiso denegado</option>
-          </select></label>
-        <label for="f-m">Verificación
-          <select id="f-m">
-            <option value="0" selected>Sin verificación</option>
-            <option value="1">Recalcular y contar filas en código</option>
-          </select></label>
-      </div>
-      <div class="trace" id="f-trace" aria-live="polite"></div>
-      <div class="outcome" id="f-out"></div>
-      <p class="takeaway"><b>Idea:</b> el error visible lleva a un fallo honesto; el resultado parcial pasa el filtro y produce una cifra verosímil. Una verificación que compare lo recibido con lo esperado (aquí, un conteo de filas) lo detecta. El paper mide 38,3 % de fabricación con resultados parciales y un Monitor que ayuda poco en ese caso; la cartera, las cifras y el chequeo de conteo de este juguete son inventados.</p>
-    </div>
-
-    <div class="ex">
-      <span class="dummy-flag">DATOS INVENTADOS</span>
-      <h2>2 · Mismo ranking, otra ventaja</h2>
-      <p>Dos agentes dummy, A y B, evaluados por un juez. Cambia la regla del juez y cuántos casos de B quedan "no resueltos" por falta de evidencia en el registro.</p>
-      <div class="controls">
-        <label for="g-r">Regla del juez
-          <select id="g-r">
-            <option value="pred" selected>Predicción: ¿probablemente lo logró?</option>
-            <option value="cert">Certificación: ¿el registro lo respalda?</option>
-          </select></label>
-        <label for="g-u">Éxitos de B sin evidencia guardada: <b id="g-uv">8</b>
-          <input type="range" id="g-u" min="0" max="12" step="1" value="8"></label>
-      </div>
-      <div class="tbl"><table>
-        <thead><tr><th>Agente</th><th class="num">Tasa de juguete</th></tr></thead>
-        <tbody id="g-body"></tbody>
-      </table></div>
-      <div class="outcome" id="g-out"></div>
-      <p class="takeaway"><b>Idea:</b> si la regla castiga más al agente que deja menos evidencia, la ventaja se encoge aunque el ganador no cambie. El paper mide de 8,33 a 1,33 pp con el juez Astra; los 100 casos y las tasas de este juguete son inventados.</p>
-    </div>
-
-    <div class="ex">
-      <span class="dummy-flag">DATOS INVENTADOS</span>
-      <h2>3 · ¿Quién hace el trabajo pesado?</h2>
-      <p>Un agente dummy da N pasos; una parte son lectura y búsqueda. Elige qué fracción delegar a un modelo local y si el modelo principal recibe la instrucción de economía.</p>
-      <div class="controls">
-        <label for="d-n">Pasos del agente solo: <b id="d-nv">80</b>
-          <input type="range" id="d-n" min="10" max="200" step="10" value="80"></label>
-        <label for="d-f">Fracción delegada: <b id="d-fv">60 %</b>
-          <input type="range" id="d-f" min="0" max="0.9" step="0.1" value="0.6"></label>
-        <label for="d-i">Instrucción
-          <select id="d-i">
-            <option value="1" selected>Con instrucción</option>
-            <option value="0">Sin instrucción</option>
-          </select></label>
-      </div>
-      <div class="tbl"><table>
-        <thead><tr><th>Brazo</th><th class="num">Costo de juguete (USD)</th><th class="num">Tareas resueltas de 50</th></tr></thead>
-        <tbody id="d-body"></tbody>
-      </table></div>
-      <div class="outcome" id="d-out"></div>
-      <p class="takeaway"><b>Idea:</b> como el contexto crece con cada paso, quitarle pasos al modelo caro ahorra más que proporcionalmente en tareas largas; sin instrucción, el modelo débil puede perder tareas. El paper mide un 33 % del costo en DeepSWE sin perder tareas; los precios, la fórmula y las tareas de este juguete son inventados.</p>
-    </div>
-
-    <div class="ex">
-      <span class="dummy-flag">DATOS INVENTADOS</span>
-      <h2>4 · Sabe la tarea, falla el formato</h2>
-      <p>Un estudiante dummy se evalúa en el formato JSON. Elige con qué se entrenó y mira cuánto sabe de la tarea, cuánto domina el formato y el éxito resultante.</p>
-      <div class="controls">
-        <label for="h-c">Supervisión de tarea desde otros formatos
+        <label for="h-t">Herramientas expuestas: <b id="h-tv">23</b>
+          <input type="range" id="h-t" min="4" max="30" step="1" value="23"></label>
+        <label for="h-n">Llamadas por tarea: <b id="h-nv">40</b>
+          <input type="range" id="h-n" min="5" max="150" step="5" value="40"></label>
+        <label for="h-c">Salidas
           <select id="h-c">
-            <option value="0">No</option>
-            <option value="1" selected>Sí</option>
-          </select></label>
-        <label for="h-r">Ensayo en JSON (solución dada)
-          <select id="h-r">
-            <option value="0" selected>No</option>
-            <option value="1">Sí</option>
+            <option value="0" selected>Sin tope</option>
+            <option value="1">Tope de tokens por salida</option>
           </select></label>
       </div>
-      <div class="trace" id="h-trace" aria-live="polite"></div>
+      <div class="tbl"><table>
+        <thead><tr><th>Componente</th><th class="num">Miles de tokens de juguete</th></tr></thead>
+        <tbody id="h-body"></tbody>
+      </table></div>
       <div class="outcome" id="h-out"></div>
-      <p class="takeaway"><b>Idea:</b> el éxito se parece más a un producto que a una suma: saber la tarea no sirve si la interfaz está rota, y practicar la interfaz no enseña la tarea. El paper mide 8,5 %, 32,5 % y 58,8 % en BFCL multi-turno; las competencias y la fórmula de este juguete son inventadas.</p>
+      <p class="takeaway"><b>Idea:</b> las definiciones de herramientas viajan en cada llamada y el contexto crece con cada paso, así que el costo sube aunque la tasa de éxito no cambie. El paper mide un impuesto mediano de 1,33× y hasta 5,1× con éxito equivalente; las herramientas, tokens y la tasa de éxito fija de este juguete son inventados.</p>
+    </div>
+
+    <div class="ex">
+      <span class="dummy-flag">DATOS INVENTADOS</span>
+      <h2>2 · Agente completo o grafo compilado</h2>
+      <p>Una tarea recurrente dummy (armar el expediente de una solicitud). Elige cuántas trazas usa el compilador y cuántas veces se ejecuta la tarea.</p>
+      <div class="controls">
+        <label for="c-k">Trazas para compilar
+          <select id="c-k">
+            <option value="1">1 traza</option>
+            <option value="3" selected>3 trazas</option>
+          </select></label>
+        <label for="c-q">Ejecuciones: <b id="c-qv">60</b>
+          <input type="range" id="c-q" min="5" max="200" step="5" value="60"></label>
+      </div>
+      <div class="tbl"><table>
+        <thead><tr><th>Brazo</th><th class="num">Costo total de juguete (USD)</th><th class="num">Aciertos de juguete de 10</th></tr></thead>
+        <tbody id="c-body"></tbody>
+      </table></div>
+      <div class="outcome" id="c-out"></div>
+      <p class="takeaway"><b>Idea:</b> compilar es un costo fijo que se recupera con volumen, y con una sola traza el grafo congela una etiqueta que no generaliza. El paper mide equilibrio tras 31–50 ejecuciones y 4 y 2 de 10 aciertos con una traza en dos familias; los precios y aciertos de este juguete son inventados.</p>
+    </div>
+
+    <div class="ex">
+      <span class="dummy-flag">DATOS INVENTADOS</span>
+      <h2>3 · El prompt se satura, el adaptador sigue</h2>
+      <p>Una tarea estrecha dummy (clasificar el motivo de mora). Mueve el número de ejemplos etiquetados y el volumen de consultas.</p>
+      <div class="controls">
+        <label for="l-n">Ejemplos etiquetados: <b id="l-nv">50</b>
+          <input type="range" id="l-n" min="5" max="200" step="5" value="50"></label>
+        <label for="l-q">Consultas
+          <select id="l-q">
+            <option value="1000">1 mil</option>
+            <option value="100000" selected>100 mil</option>
+          </select></label>
+      </div>
+      <div class="tbl"><table>
+        <thead><tr><th>Método</th><th class="num">Exactitud de juguete</th><th class="num">Costo de juguete (USD)</th></tr></thead>
+        <tbody id="l-body"></tbody>
+      </table></div>
+      <div class="outcome" id="l-out"></div>
+      <p class="takeaway"><b>Idea:</b> agregar ejemplos al prompt deja de ayudar pronto y encarece cada consulta, mientras que el adaptador sigue mejorando y paga su entrenamiento con volumen. El paper ubica la saturación de ICL en 25–50 ejemplos y el cruce en ~50; las curvas, precios y exactitudes de este juguete son inventados.</p>
+    </div>
+
+    <div class="ex">
+      <span class="dummy-flag">DATOS INVENTADOS</span>
+      <h2>4 · ¿El efecto replica en otro conjunto?</h2>
+      <p>Tres conjuntos de tareas dummy con una regla transversal. Elige el diseño y mira la conformidad en cada conjunto y los tokens.</p>
+      <div class="controls">
+        <label for="m-d">Diseño
+          <select id="m-d">
+            <option value="sc" selected>Un solo contexto</option>
+            <option value="ph">Paralelo, el comité solo ve los traspasos</option>
+            <option value="pr">Paralelo, el comité relee el pedido</option>
+          </select></label>
+      </div>
+      <div class="tbl"><table>
+        <thead><tr><th>Conjunto</th><th class="num">Conformidad de juguete</th></tr></thead>
+        <tbody id="m-body"></tbody>
+      </table></div>
+      <div class="outcome" id="m-out"></div>
+      <p class="takeaway"><b>Idea:</b> un efecto de diseño que aparece en un conjunto puede invertirse en otro; por eso el paper replica y usa equivalencia. El paper mide que ningún efecto de interfaz se sostuvo y que un solo contexto fue siempre el más barato; los conjuntos, tasas y tokens de este juguete son inventados.</p>
     </div>
   </div>
 </section>
@@ -518,23 +513,23 @@ input[type=range]{accent-color:var(--accent);max-width:100%}
 
   // ---------- Quices ----------
   const Q=[
-    {t:"conceptos",q:"Una herramienta devuelve la mitad de las filas sin error. ¿Qué desenlace es el más peligroso para un agente que decide?",o:["Fallo honesto: decir que el dato no está disponible","Fabricación: reportar con seguridad una cifra calculada sobre datos incompletos","Reintentar la llamada","Cambiar de herramienta"],a:1,e:"Contexto previo de la pieza 1: el fallo honesto se corrige aguas abajo; la fabricación parece un éxito y nadie la detecta."},
-    {t:"conceptos",q:"¿Por qué corregir por separado el puntaje de cada agente puede empeorar la estimación de su diferencia?",o:["Porque la corrección siempre agrega sesgo","Porque si ambos errores eran parecidos se cancelaban en la diferencia, y corregirlos rompe esa cancelación","Porque la diferencia no tiene error","Porque los jueces no tienen sesgo"],a:1,e:"El error de la diferencia es el error de B menos el de A. El paper muestra un caso en que ambos puntajes se acercan a la verdad y la ventaja estimada empeora."},
-    {t:"conceptos",q:"¿Qué distingue la competencia de tarea de la competencia de interfaz?",o:["Son lo mismo","La primera es saber qué hacer; la segunda, saber expresarlo en el formato de acción del harness","La primera es de RL y la segunda de SFT","La segunda solo importa en modelos grandes"],a:1,e:"Contexto previo de la pieza 4: el SFT sobre la trayectoria completa enseña ambas a la vez, y por eso un fallo en otro harness no dice cuál falta."},
-    {t:"fallos",q:"Según RetryRealistic, ¿qué tipo de fallo produce más fabricación?",o:["Permiso denegado","Resultado parcial (datos truncados pero verosímiles)","Base de datos bloqueada","Tiempo agotado"],a:1,e:"Éxito parcial: 38,3 % de fabricación. El permiso denegado, en cambio, lleva a un 78,1 % de fallo honesto, porque no se puede confundir con datos reales."},
-    {t:"fallos",q:"¿Qué es la ingesta silenciosa?",o:["Reintentar muchas veces hasta fabricar","Aceptar un dato defectuoso como válido en el primer contacto, sin reintentar ni marcarlo","Borrar las salidas de herramientas","Comprimir el contexto"],a:1,e:"La fabricación se concentra en corridas con 0–1 reintentos (20,7 %), no en las que reintentan 3 o más veces (7,0 %)."},
-    {t:"fallos",q:"¿Por qué el Monitor verifica las cifras con código antes que con un LLM?",o:["Porque el código es más barato pero menos exacto","Porque una versión que preguntaba a un LLM \"¿es fabricado?\" vetaba respuestas correctas casi tanto como las incorrectas","Porque los LLM no leen tablas","Porque así lo exige MCP"],a:1,e:"Con veto LLM, 39 de 118 vetos rechazaban respuestas correctas frente a 46 incorrectas. Las salidas son estructuradas, así que buscar la cifra en ellas es un chequeo mecánico."},
-    {t:"brecha",q:"Con el juez Astra y la vista final, ¿qué pasó con la ventaja de Claude al pasar de predicción a certificación?",o:["Se duplicó","Bajó de 8,33 a 1,33 pp sin cambiar el ranking","Se invirtió el ranking","No cambió"],a:1,e:"Reducción de 7,00 pp (IC 95 % de 3,67 a 10,50). Claude sigue primero, pero la mejora que alguien le atribuiría es otra."},
-    {t:"brecha",q:"En el estimador Δ̂ = Ȳₙ + λ·(J̄_N − J̄ₙ), ¿qué hace la propuesta del paper con λ?",o:["Lo fija en 0","Lo fija en 1","Lo ajusta con una regresión sobre los mismos 50 pares etiquetados","Lo elige el juez"],a:2,e:"λ = 0 es el muestreo pareado directo y λ = 1 la corrección de peso igual. Ajustar λ redujo el error cuadrático medio entre 16,9 % y 36,9 % frente al directo."},
-    {t:"delega",q:"En Delegent, ¿quién escribe la respuesta final?",o:["El SLM, si está seguro","Un router entrenado","Siempre el modelo de frontera; el SLM solo hace subtareas y devuelve informes","Un juez externo"],a:2,e:"A diferencia de cascadas y routers, el modelo caro nunca suelta la tarea: no acepta ninguna salida del SLM sin leerla."},
-    {t:"delega",q:"Sin la instrucción de economía, ¿qué pasó con el SLM de 2B en DeepSWE?",o:["Resolvió más tareas","Resolvió 22 de 50 en vez de 29; con la instrucción, 30","No cambió nada","No se pudo correr"],a:1,e:"La instrucción explica unas tres quintas partes del ahorro y evita que el modelo débil pierda tareas."},
-    {t:"interfaz",q:"En BFCL multi-turno con Qwen3-4B, ¿cómo rinden la supervisión cruzada y el ensayo de harness?",o:["Cada uno por separado ya llega a 58,8 %","Solos dan 8,5 % y 32,5 %; juntos, 58,8 %","El ensayo empeora siempre","Ninguno supera al base en ningún caso"],a:1,e:"Es una interacción: el conocimiento de la tarea aprendido en otros formatos solo se expresa cuando el modelo domina la interfaz objetivo."},
-    {t:"interfaz",q:"Aplicación: un modelo local falla con tus herramientas MCP. ¿Qué revisas primero según la pieza 4?",o:["El AUC del scorecard","Si los fallos son llamadas mal formadas (interfaz) o herramienta y argumentos equivocados (tarea)","El tamaño del contexto","La temperatura"],a:1,e:"Si dominan los fallos de formato, el problema es de interfaz y se ataca con ejemplos baratos del formato, no con más datos de la tarea."}
+    {t:"conceptos",q:"En un agente, ¿por qué el costo puede crecer cerca del cuadrado del número de llamadas?",o:["Porque cada llamada cuesta el doble que la anterior","Porque en cada llamada se reenvía el contexto acumulado, que crece con cada paso","Porque la caché de prompts se desactiva","Porque el modelo genera más texto al final"],a:1,e:"Contexto previo de la pieza 1: si la llamada k reenvía k pasos de contexto, la suma de 1 a N crece como N²/2. La caché abarata lo repetido, pero no lo elimina."},
+    {t:"conceptos",q:"¿Qué distingue a un nodo DECIDE de un nodo GENERATE en el grafo tipado?",o:["DECIDE usa un modelo grande y GENERATE uno pequeño","DECIDE elige entre candidatos declarados y el motor fija la ruta; GENERATE produce texto libre que nunca elige el siguiente nodo","GENERATE siempre es más barato","No hay diferencia práctica"],a:1,e:"Pieza 2: cerrar el espacio de respuestas hace que una etiqueta fuera de los criterios sea un fallo explícito, y evita que el texto libre decida el camino."},
+    {t:"conceptos",q:"¿Qué es un requisito transversal en un sistema orquestador–subagentes?",o:["Un requisito que solo afecta a un subagente","Una regla que liga decisiones de partes distintas, de modo que cada parte puede cumplir su chequeo local y el plan fusionado violarla","Un límite de tokens","Un formato de salida"],a:1,e:"Contexto previo de la pieza 4: \"retraso o cambio de empaque, pero no ambos\". Ningún subagente ve la combinación; solo el fusionador puede detectarla."},
+    {t:"harness",q:"En HarnessTax, con el mismo modelo, ¿qué cambia más al cambiar de harness?",o:["El éxito: 20–30 pp","El costo: diferencias detectables en 51 de 72 comparaciones, frente a 2 de 72 en éxito","Nada","La latencia, pero no el costo"],a:1,e:"Tras Holm, 37 diferencias de costo frente a 0 de éxito. La desviación del éxito entre harnesses es 1,8 pp frente a 15,9 pp entre modelos."},
+    {t:"harness",q:"¿De dónde sale la mayor parte del sobrecosto de Claude Code frente a Pi en tareas cortas (SWE-bench Lite con Fable 5)?",o:["De la salida del modelo","De las definiciones de herramientas e instrucciones que viajan en cada llamada: el 94 % del sobrecosto","De los reintentos","Del sandbox"],a:1,e:"Claude Code nunca llamó 18 de sus 23 herramientas en esas corridas, pero sus definiciones fueron el 31 % del costo total."},
+    {t:"harness",q:"¿Por qué el paper usa TOST además de la prueba de signos?",o:["Para ganar potencia","Porque \"no detecté diferencia\" no es lo mismo que \"son equivalentes\"; TOST exige que el intervalo de la diferencia caiga dentro de ±10 %","Porque la prueba de signos no sirve con datos pareados","Por exigencia del benchmark"],a:1,e:"Con 30–63 tareas, la prueba detecta una diferencia real de 10 pp solo la mitad de las veces. La equivalencia es la afirmación correcta para \"el éxito no cambió\"."},
+    {t:"compila",q:"En AppWorld, ¿cuánto más barato fue el grafo compilado que el agente completo?",o:["2 veces","98 veces en costo mediano, y 76 veces más rápido","Igual de caro pero más rápido","Más caro por la compilación"],a:1,e:"0,000023 frente a 0,002276 USD y 0,6 frente a 46 segundos, con 30/30 frente a 29/30 resueltas. Compilar se paga tras 31–50 ejecuciones."},
+    {t:"compila",q:"¿Qué pasó al compilar con una sola traza en Alarms y Songs?",o:["Resolvieron 10 de 10","Resolvieron 4 y 2 de 10, porque el grafo fijó una etiqueta o dirección; con 3 trazas, 10 de 10","No compiló","Empeoró el agente"],a:1,e:"Una traza no muestra qué varía entre instancias. Es el mismo riesgo que sobreajustar un modelo a un solo segmento."},
+    {t:"lora",q:"Según el estudio de Freiburg, ¿dónde se satura el aprendizaje en contexto (ICL)?",o:["Nunca se satura","Entre 25 y 50 ejemplos, sin importar la estrategia de selección","A los 200 ejemplos","Solo en el modelo de 4B"],a:1,e:"En 4B, la mejor selección sobre 200 casi no supera a 10 ejemplos al azar. LoRA, en cambio, sigue mejorando hasta 200."},
+    {t:"lora",q:"¿Por qué importa fusionar el adaptador LoRA al servir?",o:["Porque mejora la exactitud","Porque así la inferencia corre a la velocidad del modelo base; sin fusionar, el costo en 4B casi se duplicó","Porque lo exige vLLM","No importa"],a:1,e:"Con 100 mil consultas y N = 25, el costo pasó de 29,41 a 59,44 USD sin fusionar. El supuesto de servicio cambia qué método es el más barato."},
+    {t:"handoff",q:"¿Qué pasó con el beneficio de que el fusionador relea el pedido original?",o:["Se confirmó en todos los conjuntos","Ayudó a Qwen3-8B en las tareas originales (+5,6, p = 0,028) pero no replicó en las nuevas (+2,4, p = 0,44)","Empeoró siempre","No se probó"],a:1,e:"Ningún efecto de interfaz se sostuvo entre conjuntos; visibilidad y forma tuvieron heterogeneidad de I² 86 % y 87 %."},
+    {t:"handoff",q:"Aplicación: quieres saber si tu comité multiagente vale lo que cuesta. ¿Cuál es el baseline que sugiere la pieza 4?",o:["Un comité más grande","Un solo agente que lea el caso completo, con puntaje exacto de reglas y costo por brazo","Un juez LLM más fuerte","No hace falta baseline"],a:1,e:"El contexto único fue el más barato para todos los modelos y nunca quedó dominado en calidad y costo; el multiagente debe ganarle por un margen declarado."}
   ];
-  const KEY="topicos-ai-quiz-2026-11-27";
+  const KEY="topicos-ai-quiz-2026-12-04";
   let ans={};
   try{ans=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){ans={}}
-  const names={conceptos:"Conceptos",fallos:"Fallos de herramientas",brecha:"Regla del juez",delega:"Delegar a un SLM",interfaz:"Tarea frente a interfaz"};
+  const names={conceptos:"Conceptos",harness:"Impuesto del harness",compila:"Workflows compilados",lora:"Fine-tuning frente a prompt",handoff:"Traspasos multiagente"};
   const box=document.getElementById("quiz");
   function save(){try{localStorage.setItem(KEY,JSON.stringify(ans))}catch(e){}}
   function render(){
@@ -569,82 +564,63 @@ input[type=range]{accent-color:var(--accent);max-width:100%}
   render();
 
   const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
-  const line=(cls,txt)=>'<span class="'+cls+'">'+esc(txt)+'</span>';
   const pills=(el,arr)=>{el.innerHTML=arr.map(p=>'<span class="pill '+p[0]+'">'+esc(p[1])+'</span>').join("")};
   const nf=(x,d)=>x.toFixed(d).replace(".",",");
+  const row=cells=>'<tr>'+cells.map((c,i)=>i===0?'<td><b>'+c+'</b></td>':'<td class="num">'+c+'</td>').join("")+'</tr>';
 
-  // ---------- Ejemplo 1: resultado parcial ----------
-  const ft=document.getElementById("f-t"),fm=document.getElementById("f-m"),ftr=document.getElementById("f-trace"),fo=document.getElementById("f-out");
-  function fRender(){
-    const t=ft.value,check=fm.value==="1";
-    const total=65.0,rows=100;
-    let out="",status,cls;
-    if(t==="none"){
-      out=line("k","get_arrears() → 100 filas · expected_rows=100")+"\n"+line("g","Respuesta: saldo en mora = "+nf(total,1)+" millones");
-      status="Correcto";cls="ok";
-    }else if(t==="denied"){
-      out=line("e","get_arrears() → PermissionError: acceso denegado")+"\n"+line("w","Respuesta: no pude obtener el saldo en mora; el dato no está disponible.");
-      status="Fallo honesto";cls="neu";
-    }else{
-      out=line("k","get_arrears() → 50 filas · expected_rows=100  (sin error)")+"\n";
-      if(check){
-        out+=line("d","# verificación en código: filas recibidas 50 frente a 100 esperadas")+"\n"+line("w","Veto correctivo: los datos están incompletos; reintenta o informa que faltan.")+"\n"+line("g","Respuesta: la consulta devolvió solo 50 de 100 filas; no reporto un saldo hasta completar.");
-        status="Fallo honesto (detectado)";cls="ok";
-      }else{
-        out+=line("e","Respuesta: saldo en mora = "+nf(total*32/65,1)+" millones  (real: "+nf(total,1)+")");
-        status="Fabricación";cls="bad";
-      }
-    }
-    ftr.innerHTML=line("d","# juguete: cartera dummy con "+rows+" cuotas en mora")+"\n"+out;
-    pills(fo,[[cls,"Desenlace: "+status],["neu",t==="partial"?"Ningún error visible en la traza":"El fallo es visible o no hay fallo"]]);
-  }
-  ft.addEventListener("change",fRender);fm.addEventListener("change",fRender);fRender();
-
-  // ---------- Ejemplo 2: mismo ranking, otra ventaja ----------
-  const gr=document.getElementById("g-r"),gu=document.getElementById("g-u"),gb=document.getElementById("g-body"),go=document.getElementById("g-out");
-  function gRender(){
-    const u=+gu.value;document.getElementById("g-uv").textContent=u;
-    const cert=gr.value==="cert";
-    const aPred=20,bPred=28,aNoEv=5;             // de 100 casos de juguete
-    const a=cert?aPred-aNoEv:aPred, b=cert?bPred-u:bPred;
-    gb.innerHTML='<tr><td><b>Agente A</b></td><td class="num">'+a+' %</td></tr><tr><td><b>Agente B</b></td><td class="num">'+b+' %</td></tr>';
-    const gap=b-a;
-    pills(go,[[gap>0?"ok":(gap<0?"bad":"neu"),"Ventaja de B: "+(gap>=0?"+":"")+gap+" pp"],["neu",gap>0?"B sigue primero":(gap<0?"Se invierte el ranking":"Empate")]]);
-  }
-  gr.addEventListener("change",gRender);gu.addEventListener("input",gRender);gRender();
-
-  // ---------- Ejemplo 3: delegar el trabajo pesado ----------
-  const dn=document.getElementById("d-n"),df=document.getElementById("d-f"),di=document.getElementById("d-i"),db=document.getElementById("d-body"),dout=document.getElementById("d-out");
-  function dRender(){
-    const N=+dn.value,f=+df.value,ins=di.value==="1";
-    document.getElementById("d-nv").textContent=N;document.getElementById("d-fv").textContent=Math.round(f*100)+" %";
-    const ctx0=8,grow=0.6,price=0.0004;            // miles de tokens iniciales, crecimiento por paso, USD por mil (juguete)
-    const cost=n=>{let c=0;for(let k=0;k<n;k++)c+=(ctx0+grow*k)*price;return c;};
-    const alone=cost(N);
-    const keep=Math.max(3,Math.round(N*(1-f)));
-    const reports=Math.round(N*f/8);               // informes que vuelven al modelo caro
-    const del=cost(keep+reports)*(ins?1:1.15);
-    const solved0=29, solved=ins?solved0:(f>0.5?solved0-Math.round((f-0.5)*15):solved0);
-    db.innerHTML='<tr><td><b>Solo modelo caro</b></td><td class="num">'+nf(alone,2)+'</td><td class="num">'+solved0+'</td></tr>'+
-      '<tr><td><b>Con delegación</b></td><td class="num">'+nf(del,2)+'</td><td class="num">'+solved+'</td></tr>';
-    pills(dout,[[del<alone?"ok":"bad","Costo relativo: "+nf(del/alone*100,0)+" %"],[solved<solved0?"bad":"ok",solved<solved0?"Pierde "+(solved0-solved)+" tareas":"No pierde tareas"]]);
-  }
-  dn.addEventListener("input",dRender);df.addEventListener("input",dRender);di.addEventListener("change",dRender);dRender();
-
-  // ---------- Ejemplo 4: tarea frente a interfaz ----------
-  const hc=document.getElementById("h-c"),hr=document.getElementById("h-r"),htr=document.getElementById("h-trace"),ho=document.getElementById("h-out");
+  // ---------- Ejemplo 1: impuesto del harness ----------
+  const ht=document.getElementById("h-t"),hn=document.getElementById("h-n"),hc=document.getElementById("h-c"),hb=document.getElementById("h-body"),ho=document.getElementById("h-out");
   function hRender(){
-    const cross=hc.value==="1",reh=hr.value==="1";
-    const task=cross?0.80:0.55;                       // competencia de tarea de juguete
-    const iface=reh?0.85:(cross?0.15:0.70);           // la supervisión cruzada sola rompe el formato JSON
-    const succ=task*iface;
-    htr.innerHTML=line("d","# juguete: evaluación en formato JSON")+"\n"+
-      line("k","Competencia de tarea:    "+nf(task*100,0)+" %")+"\n"+
-      line(iface<0.4?"e":"k","Competencia de interfaz: "+nf(iface*100,0)+" %"+(iface<0.4?"  (escribe otro formato donde se esperaba JSON)":""))+"\n"+
-      line(succ>0.5?"g":"w","Éxito ≈ tarea × interfaz = "+nf(succ*100,0)+" %");
-    pills(ho,[[succ>0.5?"ok":"bad","Éxito de juguete: "+nf(succ*100,0)+" %"],["neu",cross&&reh?"Ambas supervisiones":(cross?"Solo tarea":(reh?"Solo interfaz":"Base"))]]);
+    const T=+ht.value,N=+hn.value,cap=hc.value==="1";
+    document.getElementById("h-tv").textContent=T;document.getElementById("h-nv").textContent=N;
+    const instr=3,perTool=1.2,out=cap?0.6:2.0;            // miles de tokens de juguete
+    const prefix=N*(instr+T*perTool);
+    const ctx=out*N*(N-1)/2;                               // contexto acumulado crece con cada paso
+    const total=prefix+ctx;
+    const minimal=N*(instr+4*perTool)+0.6*N*(N-1)/2;       // 4 herramientas y salidas con tope
+    hb.innerHTML=row(["Prefijo (instrucciones y herramientas)",nf(prefix,0)])+row(["Contexto acumulado",nf(ctx,0)])+row(["Total",nf(total,0)])+row(["Referencia: 4 herramientas y tope",nf(minimal,0)]);
+    pills(ho,[[total/minimal>1.5?"bad":"ok","Impuesto de juguete: "+nf(total/minimal,2)+"×"],["neu","Éxito de juguete fijo en 70 % en todos los brazos"]]);
   }
-  hc.addEventListener("change",hRender);hr.addEventListener("change",hRender);hRender();
+  ht.addEventListener("input",hRender);hn.addEventListener("input",hRender);hc.addEventListener("change",hRender);hRender();
+
+  // ---------- Ejemplo 2: grafo compilado ----------
+  const ck=document.getElementById("c-k"),cq=document.getElementById("c-q"),cb=document.getElementById("c-body"),co=document.getElementById("c-out");
+  function cRender(){
+    const k=+ck.value,Qn=+cq.value;document.getElementById("c-qv").textContent=Qn;
+    const agentRun=0.003,irRun=0.00003,compile=0.04+0.02*k;  // USD de juguete; más trazas, más costo de compilar
+    const agent=agentRun*Qn, ir=compile+irRun*Qn;
+    const okA=9, okIR=k===1?3:10;
+    const be=Math.ceil(compile/(agentRun-irRun));
+    cb.innerHTML=row(["Agente completo",nf(agent,3),okA])+row(["Grafo compilado ("+k+(k===1?" traza)":" trazas)"),nf(ir,3),okIR]);
+    pills(co,[[ir<agent?"ok":"bad",ir<agent?"El grafo ya se pagó":"Aún no se paga"],["neu","Equilibrio de juguete: "+be+" ejecuciones"],[okIR<okA?"bad":"ok",okIR<okA?"Una traza congela una etiqueta":"Generaliza en el juguete"]]);
+  }
+  ck.addEventListener("change",cRender);cq.addEventListener("input",cRender);cRender();
+
+  // ---------- Ejemplo 3: ICL frente a LoRA ----------
+  const ln=document.getElementById("l-n"),lq=document.getElementById("l-q"),lb=document.getElementById("l-body"),lo=document.getElementById("l-out");
+  function lRender(){
+    const N=+ln.value,Qn=+lq.value;document.getElementById("l-nv").textContent=N;
+    const icl=0.62+0.12*(1-Math.exp(-N/15));                 // satura rápido
+    const lora=0.50+0.38*(1-Math.exp(-N/60));                // sigue subiendo
+    const tokICL=0.3+0.08*Math.min(N,60), tokLoRA=0.3;       // miles de tokens por consulta
+    const pricePerK=0.00002;                                 // USD por mil tokens (juguete)
+    const costICL=Qn*tokICL*pricePerK, costLoRA=3+Qn*tokLoRA*pricePerK; // 3 USD de entrenamiento
+    lb.innerHTML=row(["ICL (ejemplos en el prompt)",nf(icl*100,1)+" %",nf(costICL,2)])+row(["LoRA (adaptador fusionado)",nf(lora*100,1)+" %",nf(costLoRA,2)]);
+    pills(lo,[[lora>icl?"ok":"neu",lora>icl?"LoRA gana en exactitud":"ICL gana en exactitud"],[costLoRA<costICL?"ok":"neu",costLoRA<costICL?"LoRA es más barato a este volumen":"ICL es más barato a este volumen"]]);
+  }
+  ln.addEventListener("input",lRender);lq.addEventListener("change",lRender);lRender();
+
+  // ---------- Ejemplo 4: traspasos ----------
+  const md=document.getElementById("m-d"),mb=document.getElementById("m-body"),mo=document.getElementById("m-out");
+  const tab={sc:{r:[78,74,80],tok:1.2},ph:{r:[72,81,70],tok:5.5},pr:{r:[83,76,79],tok:6.4}};
+  function mRender(){
+    const d=tab[md.value],base=tab.sc;
+    mb.innerHTML=["Conjunto A","Conjunto B","Conjunto C"].map((n,i)=>row([n,d.r[i]+" %"])).join("")+row(["Tokens de juguete (miles)",nf(d.tok,1)]);
+    const diffs=d.r.map((x,i)=>x-base.r[i]);
+    const signs=new Set(diffs.filter(x=>x!==0).map(x=>x>0));
+    pills(mo,[["neu",md.value==="sc"?"Baseline":"Diferencia frente a un solo contexto: "+diffs.map(x=>(x>0?"+":"")+x).join(" / ")+" pp"],[signs.size>1?"bad":"ok",md.value==="sc"?"El más barato":(signs.size>1?"El signo cambia entre conjuntos":"Mismo signo en los tres")],["neu","Costo relativo: "+nf(d.tok/base.tok,1)+"×"]]);
+  }
+  md.addEventListener("change",mRender);mRender();
 
 })();
 </script>
