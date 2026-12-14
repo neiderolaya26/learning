@@ -122,7 +122,7 @@ input[type=range]{accent-color:var(--accent);max-width:100%}
 
 <header class="top">
   <div class="wrap">
-    <div class="brand">Tópicos Paid Media<small>edición 7 dic 2026</small></div>
+    <div class="brand">Tópicos Paid Media<small>edición 14 dic 2026</small></div>
     <nav class="tabs" aria-label="Secciones">
       <a href="#informe" data-view="informe">Informe</a>
       <a href="#quices" data-view="quices">Quices</a>
@@ -135,8 +135,8 @@ input[type=range]{accent-color:var(--accent);max-width:100%}
 
 <section id="v-informe" data-panel="informe">
   <h1>Cuatro lecturas de la semana</h1>
-  <p class="lede">Lo más útil publicado entre el 30 de noviembre y el 7 de diciembre de 2026: cuánto vale un pronóstico de IA junto a tus pruebas A/B, por qué el ECM no basta para calibrar CTR en subastas, cómo asignar incentivos por uplift a lo largo del tiempo y cuántos humanos necesita una audiencia sintética. Cada tarjeta empieza con un contexto previo y termina con un resumen ampliado, ambos desplegables.</p>
-  <div class="meta"><span>arXiv: 6 listados (1 a 7 dic) + 20 búsquedas en la API</span><span>485 títulos · 16 resúmenes · 4 textos completos</span><span>PyPI: scikit-uplift 0.6.0 y 0.7.0 (notas leídas)</span><span>GitHub inaccesible (403) · sin revisar: revistas, SSRN, blogs</span></div>
+  <p class="lede">Lo más útil publicado entre el 7 y el 14 de diciembre de 2026: por qué evaluar modelos de conversión con etiquetas inmaduras descarta al mejor, cómo elegir entre muchas variantes eliminando por mitades, cómo usar un LLM como prior de uplift y cómo predecir LTV para cualquier horizonte. Cada tarjeta empieza con un contexto previo y termina con un resumen ampliado, ambos desplegables.</p>
+  <div class="meta"><span>arXiv: 6 listados (8 a 14 dic) + 16 búsquedas en la API</span><span>492 títulos · 15 resúmenes · 4 textos completos</span><span>PyPI: scikit-uplift 0.7.1 (notas leídas)</span><span>sin revisar: GitHub, revistas, SSRN, blogs</span></div>
   <div class="legend">Cómo leer la evidencia:
     <span class="tag t-med">MEDIDO</span> resultado reportado por los autores
     <span class="tag t-aut">AUTORES</span> interpretación de los autores
@@ -146,196 +146,195 @@ input[type=range]{accent-color:var(--accent);max-width:100%}
   <div class="stack">
     <article class="piece">
       <div class="piece-head"><span class="rank">1</span>
-        <h2><a href="https://arxiv.org/abs/2612.02894" target="_blank" rel="noopener">Forecast Information: A Practitioner's Guide to Incorporating AI Predictions Into Empirical Measurement</a></h2>
-        <div class="byline">Ryan Kessler (Amazon) y Dmitry Taubinsky (UC Berkeley, como Scholar en Amazon) · v1, 1 dic 2026 · econ.EM</div>
+        <h2><a href="https://arxiv.org/abs/2612.13650" target="_blank" rel="noopener">When Early Offline Evaluation Rejects Better Conversion Models</a></h2>
+        <div class="byline">Zhe Dong (University of Maine at Presque Isle) · v1, 8 dic 2026 · cs.LG</div>
       </div>
-      <div class="chips"><span class="chip topic">Experimentación y pronósticos de IA</span><span class="chip">Sin código</span><span class="chip">Datos privados</span></div>
-      <details class="more ctx"><summary>Contexto previo: combinar un experimento ruidoso con una predicción previa</summary><div class="body">
-<p><b>1.</b> <b>Qué es:</b> cada estimación de una prueba A/B trae ruido de muestreo. La contracción (<i>shrinkage</i>) o Bayes empírico (<i>empirical Bayes</i>) la combina con lo que se sabe de antemano, por ejemplo el efecto típico de cambios parecidos, para predecir mejor el efecto verdadero.</p>
-<p><b>2.</b> <b>De qué se compone:</b> el efecto verdadero Δ de cada cambio (media μ y varianza σ² entre cambios), la estimación D = Δ + ruido con varianza τ² y, si existe, un pronóstico F hecho antes. La fórmula clásica es ρ·D + (1 − ρ)·μ, con ρ = σ²/(σ² + τ²): cuanto más ruidosa la prueba, más se acerca a la media.</p>
-<p><b>3.</b> <b>Cómo se ha trabajado:</b> la combinación de pronósticos viene de Bates y Granger (1969), y la contracción de estimaciones A/B, de trabajos de Bayes empírico en experimentación (Azevedo y coautores). Ahora se prueban LLM y agentes que "predicen" el resultado de un A/B.</p>
-<p><b>4.</b> <b>Dónde está la dificultad:</b> un pronóstico que siempre dobla el efecto está sesgado pero ordena perfecto; uno insesgado lleno de ruido no sirve. Compararlo con las estimaciones mezcla el ruido del A/B.</p>
-<p><b>5.</b> <b>Ejemplo intuitivo (números ilustrativos):</b> un A/B de checkout da +0,8 % con error estándar 0,5 %; si los cambios típicos mueven ±0,3 %, la contracción lo baja a cerca de +0,2 %. Si un modelo con buen historial predijo +0,6 %, la combinación debería quedar más arriba.</p>
-<p><b>6.</b> <b>Conexión:</b> el paper dice cuánto pesa un pronóstico de IA en esa combinación con una sola cifra y la mide con más de 1.500 pruebas reales.</p>
+      <div class="chips"><span class="chip topic">Evaluación de modelos de conversión</span><span class="chip">Datos públicos</span><span class="chip">Código anunciado</span></div>
+      <details class="more ctx"><summary>Contexto previo: conversiones retrasadas y etiquetas censuradas</summary><div class="body">
+<p><b>1.</b> <b>Qué es:</b> una conversión puede llegar días después del clic; mientras no llega, el clic parece un "no convirtió". Es la retroalimentación retrasada (<i>delayed feedback</i>): la etiqueta está censurada por la derecha (<i>right-censored</i>).</p>
+<p><b>2.</b> <b>De qué se compone:</b> el retraso D, la edad del clic e y un horizonte de atribución H. La etiqueta observada es y(τ) = y · 1{D ≤ e}. La distribución de retrasos F(e) dice qué fracción de conversiones ya es visible a la edad e.</p>
+<p><b>3.</b> <b>Cómo se ha trabajado:</b> para entrenar, el modelo de Chapelle (2014) modela conversión y retraso a la vez. En supervivencia, la ponderación por probabilidad inversa de censura (IPCW; Robins y Rotnitzky) reescala los eventos por la probabilidad de haberlos visto. Para evaluar, se suele comparar log loss con etiquetas visibles o esperar la madurez.</p>
+<p><b>4.</b> <b>Dónde está la dificultad:</b> esperar 30 días es lento; comparar antes cuenta como negativos conversiones que llegarán, y las correcciones fallan si cambian la tasa o la velocidad de llegada.</p>
+<p><b>5.</b> <b>Ejemplo intuitivo (números ilustrativos):</b> de 100 conversiones finales, al día 1 se ven 34. Un modelo que da probabilidad alta a quienes convertirán tarde parece fallar en 66 casos que acertará.</p>
+<p><b>6.</b> <b>Conexión:</b> es tu ventana de desempeño en crédito. El paper muestra que el error decide mal qué modelo pasa a producción y propone una regla para decidir antes sin equivocarse.</p>
       </div></details>
       <dl class="facts">
-        <div><dt>Qué cambia</dt><dd>Define la información del pronóstico ρ_A, la fracción de la varianza del pronóstico que se debe al efecto verdadero, y la estima con cinco momentos corrigiendo el ruido del A/B. Demuestra que ρ_A es suficiente para valorar el pronóstico al predecir y, con normalidad conjunta, al decidir qué lanzar.</dd></div>
-        <div><dt>Por qué importa</dt><dd>Da una regla simple para usar un LLM o un experto como "prior" de tus pruebas A/B sin creerle al pie de la letra.</dd></div>
-        <div><dt>Evidencia y limitaciones</dt><dd><span class="tag t-med">MEDIDO</span> Con 1.543 cambios de Amazon, ρ̂_A va de 0,15 (modelo menor sin ejemplos) a 0,43 (mayor con 100 ejemplos), con intervalos muy anchos (0,05–0,77); el mejor equivale a 38 % más muestra para predecir y 37 % para decidir. <span class="tag t-aut">AUTORES</span> Aplicación ilustrativa: una empresa, una métrica. <span class="tag t-inf">INFERENCIA</span> LLM no nombrados y sin datos ni código: no se puede replicar.</dd></div>
-        <div><dt>Experimento sugerido</dt><dd>En numpy, 1.000 cambios con Δ de colas gruesas, A/B con τ conocido y F = α0 + α1·Δ + ruido. Baseline: contracción solo con D. Tratamiento: estimar ρ_A por momentos y usar la combinación del paper. Métricas: reducción del ECM y valor de lanzar el 20 % con mayor predicción.</dd></div>
+        <div><dt>Qué cambia</dt><dd>Demuestra que la log loss con etiquetas visibles favorece al modelo con logits más bajos sobre las conversiones pendientes y propone una regla de acuerdo: ganador solo si IPCW e imputación con margen de sesgo cruzan la misma frontera secuencial con el mismo signo.</dd></div>
+        <div><dt>Por qué importa</dt><dd>Comparar modelos de conversión o de calidad de lead antes de que maduren las etiquetas puede descartar al mejor de forma sistemática, no por azar.</dd></div>
+        <div><dt>Evidencia y limitaciones</dt><dd><span class="tag t-med">MEDIDO</span> En Criteo, la red con pérdida de retroalimentación retrasada ganó con etiquetas maduras en las 8 ventanas y la comparación a un día la rechazó en todas. Con etiquetas a 7 días, la comparación directa erró en 25,0 % de 40 comparaciones y la regla en 2,5 %; en un replay de 21 semanas, 0 errores y 1,4 días antes que imputar a 3 días con test. <span class="tag t-aut">AUTORES</span> Cambios opuestos de tasa y retraso engañan a ambas correcciones. <span class="tag t-inf">INFERENCIA</span> Un autor, regla elegida en desarrollo; con 5 % del tráfico la ventaja se invierte.</dd></div>
+        <div><dt>Experimento sugerido</dt><dd>Con el dataset de atribución de Criteo, una logística (A) y un LightGBM (B) en ventanas diarias. Baseline: log loss con etiquetas visibles al día 1. Tratamiento: IPCW con F de un histórico anterior. Métrica: % de ventanas que coinciden con el ganador a 30 días.</dd></div>
       </dl>
-      <div class="res"><b>Código y datos.</b> No hay código ni datos públicos; el paper da todas las fórmulas (ecuaciones 13 a 16 y 24 a 30).</div>
-      <section class="aplica" aria-label="Cómo lo aplicas tú"><h4>Cómo lo aplicas tú <span class="ver">Probar en el lab</span></h4><p>La fórmula es barata y útil, pero necesitas un histórico de pruebas con errores estándar, y con pocas pruebas el intervalo será enorme.</p><ul><li><strong>Lo que ya sabes que te sirve:</strong> Regresión y R², calibración (α0 y α1 son el intercepto y la pendiente de una recalibración lineal), error de medición y econometría. La contracción es la lógica de credibilidad que usas con cosechas de pocos créditos.</li><li><strong>Lo nuevo para ti:</strong> Bayes empírico sobre carteras de experimentos, tamaño de muestra equivalente y el argumento de decisión (Blackwell). Esfuerzo bajo a medio: todo son momentos.</li><li><strong>Dónde lo aplicas:</strong> En tu trabajo, para priorizar pruebas de adquisición u oferta y medir si el juicio del equipo, un score o un LLM aporta información antes de usarlo. En <code>growth-marketing-agent</code>, para evaluar las "predicciones de impacto" del futuro agente; en <code>credit-risk-agent-lab</code>, para evaluar al juez LLM contra un resultado ruidoso.</li><li><strong>Primer paso (≤ 2 h):</strong> Programa las ecuaciones 29 y 30 (ρ̂_A = Cov(D, F)²/(σ̂²·Var(F)), con σ̂² = Var(D) − media de τ²) y valídalas en una simulación con ρ_A conocido.</li></ul></section>
+      <div class="res"><b>Código y datos.</b> Código anunciado "con el artículo", sin URL. Datos públicos: <a href="https://ailab.criteo.com/criteo-attribution-modeling-bidding-dataset/" target="_blank" rel="noopener">Criteo Attribution Modeling for Bidding</a> y <a href="https://www.kaggle.com/datasets/mkechinov/ecommerce-behavior-data-from-multi-category-store" target="_blank" rel="noopener">REES46 en Kaggle</a>.</div>
+      <section class="aplica" aria-label="Cómo lo aplicas tú"><h4>Cómo lo aplicas tú <span class="ver">Adoptar ya</span></h4><p>El principio es barato de aplicar y es tu misma disciplina de ventanas de desempeño, llevada a marketing.</p><ul><li><strong>Lo que ya sabes que te sirve:</strong> Variable de default con ventana de desempeño, cosechas y validación out-of-time: una cosecha de tres meses subestima el default de una de doce; aquí la cosecha es de días. También la log loss y la calibración.</li><li><strong>Lo nuevo para ti:</strong> IPCW e imputación de etiquetas censuradas (cerca de supervivencia y PD de vida completa, que estás aprendiendo) y tests secuenciales tipo O'Brien–Fleming. Esfuerzo bajo a medio.</li><li><strong>Dónde lo aplicas:</strong> En tu trabajo, al comparar scores de originación o modelos de conversión de solicitudes con datos recientes, o campañas cuyo evento llega con retraso. En <code>growth-marketing-agent</code>, en la sesión de embudo y valor por lead y como chequeo del futuro agente; en <code>credit-risk-agent-lab</code>, como argumento formal de por qué el backtest exige etiquetas maduras.</li><li><strong>Primer paso (≤ 2 h):</strong> Descarga Criteo, estima la curva F(e) de retrasos y compara dos modelos simples con etiquetas visibles al día 1 y a 30 días.</li></ul></section>
       <details class="more"><summary>Resumen ampliado en español</summary><div class="body">
-<p><i>Leí el texto completo y las tablas del apéndice B; solo hojeé las pruebas del apéndice A y no pude ver las figuras.</i></p>
-<p><b>1.</b> <b>Problema y motivación.</b> Las pruebas A/B y los cuasiexperimentos son lentos, caros y dejan margen de error. Las empresas empiezan a usar pronósticos auxiliares (expertos, ML, agentes) sin un marco para combinarlos con la evidencia experimental. El objetivo es "extraer el contenido de información de un pronóstico, no tomarlo al pie de la letra".</p>
-<p><b>2.</b> <b>Conceptos clave.</b> <i>Información del pronóstico</i> (<i>forecast information</i>, ρ_A): con F = α0 + α1·Δ + u, ρ_A = α1²σ²/Var(F) = Corr(Δ, F)²; no cambia con el sesgo α0. <i>Pronóstico desesgado</i>: F^d = (F − α0)/α1. <i>Información del A/B</i> (ρ_D): σ²/Var(D). <i>Mejor predictor lineal</i> (<i>best linear predictor</i>, BLP). <i>Tamaño de muestra equivalente</i>: cuánto habría que agrandar el A/B para igualar la mejora.</p>
-<p><b>3.</b> <b>Datos.</b> 1.898 cambios del sitio de retail de Amazon en 1.383 pruebas A/B (enero a agosto de 2026); resultado: impacto porcentual en una métrica de ingreso y su varianza; descripciones escritas antes de la prueba. Dos LLM no nombrados ("menor" y "mayor" capacidad), con y sin 100 ejemplos de pruebas pasadas, 5 pronósticos promediados. Muestra final: 1.543 cambios y 1.155 pruebas. Resultados solo relativos; datos privados.</p>
-<p><b>4.</b> <b>Método paso a paso.</b> (a) Supuesto clave: D y F independientes dado Δ. (b) Cinco momentos: E(D) = μ; E(F) = α0 + α1μ; Var(D) − media(τ²) = σ²; Cov(D, F) = α1σ²; Var(F) = α1²σ² + Var(u). (c) ρ̂_A = Cov(D, F)²/(σ̂²·Var(F)). (d) Diagnóstico: ρ_A = Corr(D, F)²/ρ_D. (e) Combinación: BLP = μ + [σ²(1 − ρ_A)(D − μ) + τ²ρ_A(F^d − μ)] / [τ² + σ²(1 − ρ_A)]; el peso relativo del pronóstico es proporcional a ρ_A/(1 − ρ_A). (f) Tamaño equivalente: n·[ρ_A/(1 − ρ_A)]/[ρ_D/(1 − ρ_D)]. (g) Bootstrap bayesiano de 2.000 réplicas por prueba.</p>
+<p><i>Leí el PDF completo con apéndices A a D y tablas 1 a 16; no pude ver las figuras.</i></p>
+<p><b>1.</b> <b>Problema y motivación.</b> Los modelos de tasa de conversión (CVR) se filtran offline comparando log loss en clics recientes, con los clics sin conversión como negativos. En Criteo solo 34 % de las conversiones es visible al día 1. En una ventana de 555.284 clics, B (con el modelo de Chapelle, DFM) gana con etiquetas maduras (+21,34×10⁻³), pero al día 1 la comparación da −15,08×10⁻³ a favor de A hasta el día 7.</p>
+<p><b>2.</b> <b>Conceptos clave.</b> <i>Proposición 1</i>: el sesgo de la comparación directa es −(1/n)·Σ sobre las conversiones pendientes de (logit q_B − logit q_A). <i>IPCW</i>: ŷ = y(τ)/F(e). <i>Imputación</i>: ŷ = y(τ) + (1 − y(τ))·µ(x, e), con µ la probabilidad de convertir dado que aún no convirtió (GBM monótono). <i>Impute+floor</i>: decide solo si el efecto supera su error más 5 % de una cota del sesgo. <i>Regla de acuerdo</i>: ambas correcciones cruzan con el mismo signo (intersección–unión). <i>Fronteras</i>: Lan–DeMets con gasto O'Brien–Fleming, α = 0,05.</p>
+<p><b>3.</b> <b>Datos.</b> Criteo Attribution, días 0–30: 5.947.563 clics, conversión 13,6 %, retraso mediano 3,7 días. REES46 (Kaggle): 16.282.697 unidades, conversión 3,4 %, retraso mediano de minutos; y 24.368.781 unidades para un replay de 21 semanas. Todo público. 17 pares de modelos (8 realistas: logística, LightGBM y red, con y sin DFM).</p>
+<p><b>4.</b> <b>Método paso a paso.</b> (a) Fijar candidatos y correcciones con el histórico [w − H − 7, w − H). (b) Mirar a 1, 2, 3, 5, 7, 10, 14 y 21 días. (c) Calcular diferencia, error estándar por usuario y Z. (d) Aplicar fronteras y margen. (e) Si nadie decide, esperar la madurez. (f) Medir errores, esperas, día de decisión y regret con 100, 25, 5 y 1 % del tráfico. El replay se registró antes de ejecutarlo.</p>
 <p><b>5.</b> <b>Resultados.</b></p>
-<div class="tbl"><table><thead><tr><th>Modelo</th><th>Ejemplos</th><th class="num">Corr(D, F)</th><th class="num">ρ̂_A [IC 95 %]</th><th class="num">Cambio ECM</th><th class="num">Muestra equiv. (predicción)</th><th class="num">Muestra equiv. (decisión)</th></tr></thead><tbody>
-<tr><td>Menor</td><td>No</td><td class="num">0,36</td><td class="num">0,15 [0,01; 0,43]</td><td class="num">−5,8 %</td><td class="num">9,5 %</td><td class="num">8,7 %</td></tr>
-<tr><td>Menor</td><td>Sí</td><td class="num">0,57</td><td class="num">0,38 [0,05; 0,73]</td><td class="num">−16,6 %</td><td class="num">31,4 %</td><td class="num">30,2 %</td></tr>
-<tr><td>Mayor</td><td>No</td><td class="num">0,59</td><td class="num">0,41 [0,06; 0,74]</td><td class="num">−18,3 %</td><td class="num">35,4 %</td><td class="num">34,1 %</td></tr>
-<tr><td>Mayor</td><td>Sí</td><td class="num">0,60</td><td class="num">0,43 [0,05; 0,77]</td><td class="num">−19,5 %</td><td class="num">38,4 %</td><td class="num">37,1 %</td></tr>
+<div class="tbl"><table><thead><tr><th>Replay de 30 días (168 comparaciones)</th><th class="num">Errores</th><th class="num">Día medio</th></tr></thead><tbody>
+<tr><td>Comparación directa</td><td class="num">16 (9,5 %)</td><td class="num">3,5</td></tr>
+<tr><td>Regla de acuerdo</td><td class="num">0 (17 esperas)</td><td class="num">4,5</td></tr>
+<tr><td>Imputar a 3 días con test</td><td class="num">0</td><td class="num">5,9</td></tr>
+<tr><td>Lote maduro de hace un mes</td><td class="num">29 (17,3 %)</td><td class="num">no aplica</td></tr>
+<tr><td>Etiquetas visibles a 3 días</td><td class="num">14,3 %</td><td class="num">3</td></tr>
 </tbody></table></div>
-<ul><li><span class="tag t-med">MEDIDO</span> Agregar ejemplos sube ρ̂_A en 0,23 al modelo menor y 0,02 al mayor: capacidad y ejemplos son casi sustitutos (diferencia en diferencias −0,21).</li><li><span class="tag t-med">MEDIDO</span> Pronósticos atenuados (α1 &lt; 1); el 5 % de cambios con mayor efecto explica 97–98 % de la correlación; coincidencia de signo de 50,6–51,5 %, igual al azar: fallan cerca de cero y aciertan en los grandes.</li><li><span class="tag t-med">MEDIDO</span> Con descripciones de alta calidad ρ̂_A es más del doble (0,25–0,55 frente a 0,01–0,16), en general no significativo; un placebo con descripciones permutadas da 0,000.</li></ul>
-<p><b>6.</b> <b>Robustez y limitaciones.</b> <span class="tag t-aut">AUTORES</span> Aproximación lineal; independencia condicional difícil de probar; la relación debe ser estable en el tiempo; aplicación ilustrativa con prompts simples. <span class="tag t-inf">INFERENCIA</span> Modelos anónimos, sin código ni datos, autores de la misma empresa e intervalos amplísimos; la calidad de la descripción la clasificó el mismo LLM.</p>
-<p><b>7.</b> <b>Aporte frente a trabajos previos.</b> Frente a los estudios que miden si los LLM predicen experimentos con correlaciones corregidas, demuestra que ρ_A es la cifra suficiente para estimar y decidir, en forma de contracción de Bayes empírico y combinación de pronósticos.</p>
-<p><b>8.</b> <b>Cómo aplicarlo.</b> Estima ρ_A con tu histórico de pruebas y úsalo como peso, no como verdad.</p>
-<p><b>9.</b> <b>Glosario breve.</b> Información del pronóstico: parte de su varianza que viene del efecto real. Contracción: acercar una estimación ruidosa a la media. BLP: mejor combinación lineal. Atenuación: pronósticos más planos que la realidad. Tamaño equivalente: muestra extra que vale el pronóstico.</p>
-<p><b>Frase para recordar:</b> un pronóstico no vale por acertar el signo, sino por cuánta de su variación viene del efecto real.</p>
+<ul><li><span class="tag t-med">MEDIDO</span> Criteo a 7 días: directa 25,0 % de errores (8 de 19 diferencias claras) en 2,9 días; regla 2,5 % (un casi empate) en 4,0 días, esperando 40 %. Esperar 3 días: 30,0 %; 5 días: 7,5 %.</li><li><span class="tag t-med">MEDIDO</span> REES46 a 14 días: la directa acierta las 64 (retrasos de minutos); la regla acierta 61 y espera 3.</li><li><span class="tag t-med">MEDIDO</span> Con 5 % del tráfico, la regla espera 62 % de las veces y es más lenta (19,5 frente a 18,2 días). De 7.685 victorias tempranas del modelo con mayor predicción media, solo 1 fue incorrecta.</li><li><span class="tag t-med">MEDIDO</span> En empates exactos simulados, la imputación sin margen cruza la frontera 97,8 % de las veces; con margen, 2,7 %; la regla, 1,0 %.</li></ul>
+<p><b>6.</b> <b>Robustez y limitaciones.</b> <span class="tag t-aut">AUTORES</span> El único error real ocurrió con tasa 4,4 % más alta y llegadas más lentas, que se cancelaron en el diagnóstico O/E (1,006); con cambios opuestos simulados, la regla erró en 170 y 190 de 360. Dos datasets, Criteo submuestreado, hacen falta 59 ventanas para acotar el error: recomendación post hoc. <span class="tag t-inf">INFERENCIA</span> Margen y regla elegidos en desarrollo, 2 ventanas de holdout por dataset, sin logs de producción.</p>
+<p><b>7.</b> <b>Aporte frente a trabajos previos.</b> Pasa el problema de la retroalimentación retrasada del entrenamiento (Chapelle, Yasui, Ktena) a la selección de modelos, con IPCW, identificación parcial y tests secuenciales.</p>
+<p><b>8.</b> <b>Cómo aplicarlo.</b> No compares con etiquetas inmaduras sin corregir; para decidir antes, exige que dos correcciones coincidan.</p>
+<p><b>9.</b> <b>Glosario breve.</b> Retroalimentación retrasada: la conversión llega después. Censura: el evento aún no se observa. IPCW: reescalar por la probabilidad de haberlo visto. Imputación: completar con la probabilidad de que aún ocurra. Frontera secuencial: umbral para mirar varias veces.</p>
+<p><b>Frase para recordar:</b> antes de que maduren las etiquetas, el modelo pesimista siempre parece mejor.</p>
       </div></details>
     </article>
 
     <article class="piece">
       <div class="piece-head"><span class="rank">2</span>
-        <h2><a href="https://arxiv.org/abs/2612.05056" target="_blank" rel="noopener">Beyond Pointwise Calibration: How Relative CTR Errors Shape Ad Auction Outcomes</a></h2>
-        <div class="byline">Dongyue Xie (investigador independiente) · v1, 3 dic 2026 · stat.AP</div>
+        <h2><a href="https://arxiv.org/abs/2612.18521" target="_blank" rel="noopener">Sequential-Halving Switchback</a></h2>
+        <div class="byline">Paul Missault, Blake Mason, Dhivya Eswaran y Hancao Li (Amazon) · v1, 11 dic 2026 · stat.ME</div>
       </div>
-      <div class="chips"><span class="chip topic">Calibración de CTR y subastas</span><span class="chip">Repo sin verificar</span><span class="chip">Solo simulación</span></div>
-      <details class="more ctx"><summary>Contexto previo: calibración de probabilidades y subastas de anuncios</summary><div class="body">
-<p><b>1.</b> <b>Qué es:</b> un modelo está calibrado (<i>calibrated</i>) si, entre los casos a los que asigna 2 %, el evento ocurre cerca del 2 % de las veces. En anuncios, el evento es el clic y la probabilidad es el CTR predicho.</p>
-<p><b>2.</b> <b>De qué se compone:</b> un score, un calibrador que lo vuelve probabilidad y una métrica global (ECM de la probabilidad o Brier). En la subasta, cada anuncio compite con b·q (el eCPM) y, en segundo precio, paga por clic lo justo para seguir ganando.</p>
-<p><b>3.</b> <b>Cómo se ha trabajado:</b> Platt (1999) ajusta una logística sobre el score; la regresión isotónica con PAV ajusta una función escalonada monótona (Zadrozny y Elkan, 2002). Es lo mismo que haces al recalibrar un LightGBM.</p>
-<p><b>4.</b> <b>Dónde está la dificultad:</b> la subasta usa cocientes entre competidores. Multiplicar todo por 1,2 cambia el ECM pero no el ganador ni el precio; dos calibradores con el mismo ECM pueden ordenar muy distinto.</p>
-<p><b>5.</b> <b>Ejemplo intuitivo (números del paper):</b> A puja 2 con CTR 0,10 y B puja 3 con CTR 0,06: gana A (0,20 frente a 0,18). Si el modelo sobreestima B en 20 % (0,072), B pasa a 0,216 y gana, aunque el orden de los CTR se mantuvo.</p>
-<p><b>6.</b> <b>Conexión:</b> el paper muestra que importa el error relativo entre competidores y que una calibración escalonada lo empeora.</p>
+      <div class="chips"><span class="chip topic">Experimentos con muchas variantes</span><span class="chip">Sin código</span><span class="chip">Un estudio real</span></div>
+      <details class="more ctx"><summary>Contexto previo: experimentos con muchas variantes</summary><div class="body">
+<p><b>1.</b> <b>Qué es:</b> con muchas variantes, el objetivo suele ser encontrar la mejor: identificación del mejor brazo (<i>best-arm identification</i>). Los diseños adaptativos (<i>adaptive designs</i>) mueven tráfico hacia los brazos prometedores.</p>
+<p><b>2.</b> <b>De qué se compone:</b> K brazos, un presupuesto de tráfico, una métrica y una regla de eliminación. En la reducción a la mitad secuencial (<i>sequential halving</i>) hay log₂K rondas; en cada una se reparte el tráfico por igual y se elimina la peor mitad.</p>
+<p><b>3.</b> <b>Cómo se ha trabajado:</b> el A/B fijo estima sin sesgo cada efecto. Karnin y coautores (2013) propusieron el halving con presupuesto fijo; los switchback (Bojinov y coautores, 2023) re-sortean la asignación en el tiempo. En ensayos clínicos se desaconseja juntar etapas por sesgo de selección (Bauer y Köhne, 1994).</p>
+<p><b>4.</b> <b>Dónde está la dificultad:</b> con muchos brazos cae la potencia o se alarga el experimento, y lo adaptativo complica la inferencia.</p>
+<p><b>5.</b> <b>Ejemplo intuitivo (números ilustrativos):</b> 9 creatividades con 90.000 usuarios dan 10.000 por brazo; eliminando la mitad cada semana, los finalistas reciben mucho más tráfico cada uno.</p>
+<p><b>6.</b> <b>Conexión:</b> el paper dice que para elegir basta ordenar bien, combina halving con re-sorteo diario y defiende juntar rondas antes de un A/B final.</p>
       </div></details>
       <dl class="facts">
-        <div><dt>Qué cambia</dt><dd>Organiza identidades de ranking y precio de segundo precio alrededor del error logarítmico diferencial D_ij = log[(q_j/q_i)/(p_j/p_i)]: el ganador cambia si D supera el margen logarítmico del ganador, y el error del CPC es D más un término por cambio del que fija el precio. Compara siete calibradores con el mismo ECM.</dd></div>
-        <div><dt>Por qué importa</dt><dd>Elegir calibrador por Brier o ECM no basta cuando la probabilidad se usa para rankear o fijar precios.</dd></div>
-        <div><dt>Evidencia y limitaciones</dt><dd><span class="tag t-med">MEDIDO</span> En la curva principal, a ECM de 0,001, el PAV escalonado necesita 5,07 millones de etiquetas frente a 0,38 millones del B-spline monótono, y aun así tiene 4,11 % de cambios de ganador frente a 2,43 % y error del CPC de 1,72 frente a 1,02. <span class="tag t-aut">AUTORES</span> Todo sintético, un solo espacio y sin reserva. <span class="tag t-inf">INFERENCIA</span> Una curva principal, un autor, sin datos reales.</dd></div>
-        <div><dt>Experimento sugerido</dt><dd>Clics Bernoulli con p(s) = σ(−3 + 0,9s + 0,2 sin 2s); ajusta isotónica de scikit-learn y una logística con splines monótonos; simula subastas de 50 anuncios con pujas lognormales. Baseline: isotónica. Métricas: ECM, cambios de ganador y error del CPC.</dd></div>
+        <div><dt>Qué cambia</dt><dd>Re-aleatoriza cada día entre los brazos activos, elimina la peor mitad por ronda y junta las observaciones de todas las rondas; demuestra que juntar solo es peor si un choque propio de un brazo supera cerca de la mitad de su brecha con el mejor.</dd></div>
+        <div><dt>Por qué importa</dt><dd>Una receta simple para probar muchas creatividades u ofertas sin un experimento eterno, con una regla clara de cuándo juntar datos.</dd></div>
+        <div><dt>Evidencia y limitaciones</dt><dd><span class="tag t-med">MEDIDO</span> En simulación de 8 brazos y 3 rondas, el corte teórico s/Δ = 0,570 se mide en 0,576 y 0,570; sin choque y con λ = 2, juntar sube la probabilidad de elegir el mejor de 0,935 a 0,974. En el estudio real de 9 brazos, exploración y validación coinciden en signo en 13 de 14 comparaciones. <span class="tag t-aut">AUTORES</span> No validan directamente la selección ni estiman la varianza dependiente. <span class="tag t-inf">INFERENCIA</span> Sin comparación contra el A/B uniforme; métricas ocultas y tráfico no reportado.</dd></div>
+        <div><dt>Experimento sugerido</dt><dd>En numpy, 8 brazos con efectos conocidos. Baseline: A/B uniforme con el mismo presupuesto. Tratamiento: halving con y sin juntar rondas, con un choque en el segundo brazo. Métrica: probabilidad de elegir el mejor en 10.000 réplicas.</dd></div>
       </dl>
-      <div class="res"><b>Código y datos.</b> <code>github.com/DongyueXie/ad-auction-calibration</code> (403 desde este entorno; sin verificar). Datos simulados.</div>
-      <section class="aplica" aria-label="Cómo lo aplicas tú"><h4>Cómo lo aplicas tú <span class="ver">Probar en el lab</span></h4><p>Barato, con herramientas que ya manejas, y la lección aplica a tu decisión por utilidad esperada, aunque la evidencia sea solo sintética.</p><ul><li><strong>Lo que ya sabes que te sirve:</strong> La recalibración de tu LightGBM campeón en <code>credit-risk-agent-lab</code>, la isotónica, el Brier y la diferencia entre discriminar (AUC, Gini) y calibrar. Que el error relativo importe más cuando decides comparando es lo mismo que ordenar solicitantes por utilidad esperada.</li><li><strong>Lo nuevo para ti:</strong> La subasta de segundo precio con eCPM (diseño de subastas no lo has trabajado; aquí basta b·q y el precio del segundo, esfuerzo bajo) y los B-splines monótonos en escala logit.</li><li><strong>Dónde lo aplicas:</strong> En tu trabajo, cuando una probabilidad calibrada entra en una comparación (ofertas, límites, cobranza): revisa los cocientes entre casos cercanos, no solo el Brier. En <code>credit-risk-agent-lab</code>, compara la recalibración actual con isotónica y spline y cuenta cuántas aprobaciones cambian; en <code>growth-marketing-agent</code>, para la futura sesión de pujas.</li><li><strong>Primer paso (≤ 2 h):</strong> Con las predicciones de validación del campeón, ajusta isotónica y Platt y cuenta cuántos pares de solicitantes cercanos cambian de orden con el mismo Brier.</li></ul></section>
+      <div class="res"><b>Código y datos.</b> Sin código ni datos; las fórmulas están en el texto.</div>
+      <section class="aplica" aria-label="Cómo lo aplicas tú"><h4>Cómo lo aplicas tú <span class="ver">Probar en el lab</span></h4><p>Simulación barata y regla útil, pero la evidencia real es un solo estudio con métricas ocultas.</p><ul><li><strong>Lo que ya sabes que te sirve:</strong> Error estándar de una media, la normal y Φ, sesgo de selección (como entrenar con aprobados) y promedios ponderados. La regla de pooling es álgebra de varianzas.</li><li><strong>Lo nuevo para ti:</strong> Identificación del mejor brazo, diseños adaptativos y switchback (parte de los A/B que estás aprendiendo), y observaciones unidad-día no independientes. Esfuerzo bajo.</li><li><strong>Dónde lo aplicas:</strong> En tu trabajo, cuando growth quiera probar varias creatividades, mensajes o montos de incentivo con tráfico limitado. En <code>growth-marketing-agent</code>, como herramienta del agente para diseñar pruebas de varias variantes.</li><li><strong>Primer paso (≤ 2 h):</strong> Programa el halving de 8 brazos, reproduce la fila sin choque de la tabla 1 y agrega el baseline de A/B uniforme que el paper no reporta.</li></ul></section>
       <details class="more"><summary>Resumen ampliado en español</summary><div class="body">
-<p><i>Leí el texto completo, con apéndices; no pude ver las figuras 1 a 8, así que no tengo cifras de las curvas Logistic, Shoulder y Kink.</i></p>
-<p><b>1.</b> <b>Problema y motivación.</b> En la subasta el CTR predicho entra al puntaje y fija el precio. ¿Dos calibradores con el mismo ECM dan los mismos resultados? No necesariamente: un error multiplicativo común cambia el ECM y nada en la subasta.</p>
-<p><b>2.</b> <b>Conceptos clave.</b> <i>Error logarítmico</i> e_i = log(q_i/p_i). <i>Error diferencial</i> D_ij = e_j − e_i. <i>Margen del oráculo</i> m_wj = log(v_w/v_j), con v = b·p. <i>Cambio de ganador</i> (<i>winner flip</i>). <i>CPC de segundo precio</i>: b_r·p_r/p_w. <i>Error del CPC con el mismo ganador</i>: log del cociente entre CPC predicho y verdadero.</p>
-<p><b>3.</b> <b>Datos.</b> Todo simulado. Ilustración: cinco formas de error con ECM idéntico de 0,002 y 128.000 subastas de 200 candidatos por forma. Estudio: cuatro curvas verdaderas (Logistic, Wavy, Shoulder, Kink), de 10.000 a 30 millones de etiquetas, 30 semillas, 14.000 subastas de 200 candidatos por ajuste, pujas lognormales; 6.720 evaluaciones. Wavy se eligió como caso principal antes de evaluar.</p>
-<p><b>4.</b> <b>Método paso a paso.</b> (a) j supera al ganador si y solo si D_wj &gt; m_wj; cualquier competidor puede cruzar. (b) Con el mismo ganador, log(C_q/C_p) = D_wr + T, con T ≥ 0 si cambia quien fija el precio. (c) Con errores correlacionados, E[D²] = 2σ²(1 − ρ). (d) En un calibrador escalonado, dos scores cercanos a ambos lados de un salto heredan todo el salto, y en una meseta el cociente predicho es 1. (e) Siete calibradores: PAV escalonado, PAV de scikit-learn, PAV interpolado, PCHIP, PAV suavizado gaussiano, B-spline monótono en logit y Platt.</p>
-<p><b>5.</b> <b>Resultados.</b> <span class="tag t-med">MEDIDO</span> El escalado común no cambia nada; la forma ondulada produce más error relativo que las pendientes o la V con el mismo ECM.</p>
-<div class="tbl"><table><thead><tr><th>Wavy, ECM 0,001</th><th class="num">Etiquetas (M)</th><th class="num">Error relativo ×100</th><th class="num">Cambios de ganador</th><th class="num">Error CPC ×100</th></tr></thead><tbody>
-<tr><td>PAV escalonado</td><td class="num">5,07</td><td class="num">1,79</td><td class="num">4,11 %</td><td class="num">1,72</td></tr>
-<tr><td>B-spline monótono</td><td class="num">0,38</td><td class="num">1,05</td><td class="num">2,43 %</td><td class="num">1,02</td></tr>
-<tr><td>Diferencia</td><td class="num">4,69</td><td class="num">0,74</td><td class="num">1,68 pp</td><td class="num">0,70</td></tr>
+<p><i>Leí el texto completo en HTML (artículo corto) con las tablas 1 y 2; no pude ver las figuras.</i></p>
+<p><b>1.</b> <b>Problema y motivación.</b> Con muchos brazos, un A/B obliga a alargar el experimento o perder potencia. Para K ≥ 3 hay diseños adaptativos que dominan a cualquier diseño fijo (Imbens y coautores, 2025). Para explorar basta ordenar bien; el sesgo se cubre con un A/B final.</p>
+<p><b>2.</b> <b>Conceptos clave.</b> <i>Re-aleatorización diaria</i>: la unidad pasa a ser unidad-día. <i>Sesgo tolerable</i>: si E[τ̂_a] = τ_a + s_a, basta con que el mejor siga arriba; un arrastre al día siguiente sesga a todos igual. <i>Ganancia de juntar</i>: G = raíz de (n total / n de la última ronda), menor que raíz de 2 con halving exacto. <i>Regla</i>: juntar es peor solo si s·w_J &gt; Δ(1 − 1/G); en el peor caso el corte es Δ·G/(G + 1), entre 0,55Δ y 0,59Δ.</p>
+<p><b>3.</b> <b>Datos.</b> Simulación: Y = τ + ruido normal, 8 brazos, 3 rondas, el segundo a Δ y seis a 3Δ, choque s en el segundo salvo en la última ronda, 400.000 a 600.000 réplicas. Estudio real: 9 brazos, 2 rondas hasta 2 finalistas y control, A/B de validación de tres semanas; 7 métricas ocultas en unidades de σ; tráfico no reportado.</p>
+<p><b>4.</b> <b>Método paso a paso.</b> (a) Brazos y métrica. (b) Cada día, re-sortear entre activos con reparto igual. (c) Al final de cada ronda, eliminar la mitad inferior con el estimador agrupado. (d) Repetir hasta los finalistas. (e) Validar con un A/B convencional.</p>
+<p><b>5.</b> <b>Resultados.</b></p>
+<div class="tbl"><table><thead><tr><th>s/Δ</th><th class="num">λ = 1 juntar / ronda</th><th class="num">λ = 2 juntar / ronda</th><th class="num">λ = 3 juntar / ronda</th></tr></thead><tbody>
+<tr><td>0</td><td class="num">0,776 / 0,736</td><td class="num">0,974 / 0,935</td><td class="num">0,999 / 0,989</td></tr>
+<tr><td>0,570</td><td class="num">0,713 / 0,700</td><td class="num">0,932 / 0,931</td><td class="num">0,988 / 0,988</td></tr>
+<tr><td>1,00</td><td class="num">0,657 / 0,679</td><td class="num">0,870 / 0,931</td><td class="num">0,957 / 0,989</td></tr>
 </tbody></table></div>
-<ul><li><span class="tag t-med">MEDIDO</span> El PAV de scikit-learn casi coincide con el escalonado; B-spline y PAV suavizado tienen menos error con muchas menos etiquetas; Platt gana con curva logística y se estanca con curvas no lineales.</li><li><span class="tag t-med">MEDIDO</span> Diez ajustes pareados con el mismo ECM: 13,44 % de cambios de ganador del PAV frente a 5,81 % del suavizado (7,6 ± 1,5 pp) y error del CPC de 5,38 frente a 2,37.</li><li><span class="tag t-med">MEDIDO</span> Suavizar solo alrededor de los saltos casi no ayuda (−0,19 pp): no se puede separar el efecto de saltos y mesetas.</li></ul>
-<p><b>6.</b> <b>Robustez y limitaciones.</b> <span class="tag t-aut">AUTORES</span> Sintético, un espacio, sin reserva; CPC solo con el mismo ganador; sin ranking universal; en producción no se observan los CTR verdaderos. <span class="tag t-inf">INFERENCIA</span> Un autor, una curva principal, suavizado de comparación ajustado con el oráculo y 25 % más etiquetas para los métodos con validación.</p>
-<p><b>7.</b> <b>Aporte frente a trabajos previos.</b> Frente a la literatura de calibración y de pérdidas alineadas con la subasta, explicita la conexión entre error relativo, cambio de ganador y error del precio.</p>
-<p><b>8.</b> <b>Cómo aplicarlo.</b> Además del Brier, mide cuántas decisiones de ranking cambian con el calibrador y prefiere calibradores suaves.</p>
-<p><b>9.</b> <b>Glosario breve.</b> Calibración: probabilidad igual a frecuencia. eCPM: puja por CTR. Error diferencial: error de un CTR respecto del competidor. Cambio de ganador: gana el anuncio equivocado. PAV: algoritmo de la isotónica.</p>
-<p><b>Frase para recordar:</b> en una subasta, el CTR no tiene que ser exacto; tiene que equivocarse igual que el de sus competidores.</p>
+<ul><li><span class="tag t-med">MEDIDO</span> Con λ = 1 el corte se mueve a 0,75; con λ = 0,5 juntar domina incluso con s = Δ. La tabla 2 coincide con las fórmulas con diferencia máxima de 0,019.</li><li><span class="tag t-med">MEDIDO</span> La re-aleatorización aumentó 2,6 veces la muestra pero el error estándar bajó solo unas 1,4 veces. Juntar redujo el error estándar en un factor de 1,4 y dio los mismos eliminados y finalistas.</li><li><span class="tag t-med">MEDIDO</span> Signo coincidente en 13 de 14 comparaciones; ninguna diferencia significativa entre exploración y validación; desacuerdo mediano 0,18σ y máximo 1,63σ (p = 0,10).</li></ul>
+<p><b>6.</b> <b>Robustez y limitaciones.</b> <span class="tag t-aut">AUTORES</span> Supuestos estrictos para la estimación insesgada; varianza dependiente sin estimar; halving exacto, normalidad y varianzas iguales; selección no validada directamente. <span class="tag t-inf">INFERENCIA</span> Un solo estudio, sin baseline de A/B uniforme ni de halving sin re-sorteo; el intervalo más estrecho puede reflejar varianza subestimada.</p>
+<p><b>7.</b> <b>Aporte frente a trabajos previos.</b> Combina sequential halving con switchback y cuestiona con una cota explícita la regla de no juntar etapas.</p>
+<p><b>8.</b> <b>Cómo aplicarlo.</b> Elimina por mitades, junta rondas salvo choques grandes en un brazo y confirma con un A/B.</p>
+<p><b>9.</b> <b>Glosario breve.</b> Mejor brazo: variante con mayor efecto. Halving: eliminar la peor mitad. Switchback: re-sortear en el tiempo. Pooling: juntar rondas. Choque localizado: sesgo de un solo brazo.</p>
+<p><b>Frase para recordar:</b> para elegir al ganador no necesitas medirlo perfecto; necesitas no confundir el orden, y confirmar al final.</p>
       </div></details>
     </article>
 
     <article class="piece">
       <div class="piece-head"><span class="rank">3</span>
-        <h2><a href="https://arxiv.org/abs/2612.05359" target="_blank" rel="noopener">UADT: Uplift-Aware Decision Transformer for Budget-Constrained Sequential Marketing Incentive Allocation</a></h2>
-        <div class="byline">Zixing Shi, Yilei Zhao, Hua Wei, Shijiao Yu, Peng Li, Tianzhu Wei y Junjun Zhang (DiDi Chuxing; Shi también en Inner Mongolia University) · v1, 3 dic 2026 · cs.LG</div>
+        <h2><a href="https://arxiv.org/abs/2612.16098" target="_blank" rel="noopener">CUPA: Direct Uplift Learning with LLM Counterfactual Profiles for Advertiser Rebate Allocation</a></h2>
+        <div class="byline">Ke Chen, Kai Wang, Boning Xu, Yi Mao, Xin Zhu, Jie He, Zhangang Lin, Ching Law y Xiaosong Han (Jilin University y JD.com) · v1, 10 dic 2026 · cs.AI</div>
       </div>
-      <div class="chips"><span class="chip topic">Uplift con presupuesto</span><span class="chip">Sin código</span><span class="chip">Criteo y Hillstrom</span></div>
-      <details class="more ctx"><summary>Contexto previo: uplift con presupuesto y decisiones repetidas</summary><div class="body">
-<p><b>1.</b> <b>Qué es:</b> el uplift (<i>uplift modeling</i>) estima cuánto cambia el resultado de cada cliente si recibe un incentivo frente a no recibirlo (el CATE). La asignación con presupuesto usa esas estimaciones para decidir a quién dar cupones sin pasar un gasto total.</p>
-<p><b>2.</b> <b>De qué se compone:</b> covariables x, acciones (sin incentivo, cupón chico, cupón grande), un costo por acción, el ingreso potencial con cada acción y un presupuesto B. Con una sola decisión, se ordena por uplift sobre costo y se reparte hasta agotar B, como una mochila (<i>knapsack</i>).</p>
-<p><b>3.</b> <b>Cómo se ha trabajado:</b> meta-learners (Künzel y coautores, 2019; DR-learner de Kennedy), bosques causales (Wager y Athey, 2018) y redes como TARNet o DragonNet. Para decisiones repetidas, RL fuera de línea; el Decision Transformer (Chen y coautores, 2021) predice la siguiente acción condicionando en el retorno futuro deseado.</p>
-<p><b>4.</b> <b>Dónde está la dificultad:</b> el uplift trata cada decisión como independiente; los métodos secuenciales condicionan en el ingreso observado, que mezcla el valor propio del cliente con el causado, y los registros vienen de una política no aleatoria.</p>
-<p><b>5.</b> <b>Ejemplo intuitivo (números ilustrativos):</b> un cliente gasta 100 con o sin cupón; otro, 20 sin cupón y 50 con cupón. Imitar "lo que dio más ingreso" premia al primero; el uplift ve que el segundo aporta 30 incrementales.</p>
-<p><b>6.</b> <b>Conexión:</b> el paper reemplaza el retorno observado por un uplift acumulado y lo usa en una política secuencial con presupuesto, en una plataforma de pagos a crédito.</p>
+      <div class="chips"><span class="chip topic">Uplift con prior de LLM</span><span class="chip">Sin código</span><span class="chip">Datos observacionales</span></div>
+      <details class="more ctx"><summary>Contexto previo: uplift para incentivos y el estimador doblemente robusto</summary><div class="body">
+<p><i>El contexto general de uplift con presupuesto está en la edición del 7 de diciembre (pieza 3). Aquí va lo que falta.</i></p>
+<p><b>1.</b> <b>Qué es:</b> el uplift es τ(x) = μ1(x) − μ0(x). Los persuadibles tienen τ alto; los adoptantes naturales, μ0 alto y τ bajo.</p>
+<p><b>2.</b> <b>De qué se compone:</b> dos superficies de respuesta, la propensión e(x) de recibir el incentivo según la política vigente y una ganancia: valor por τ menos costo del incentivo pagado a quienes adoptan.</p>
+<p><b>3.</b> <b>Cómo se ha trabajado:</b> meta-learners S, T y X (Künzel y coautores, 2019) restan dos modelos; R-learner (Nie y Wager) y DR-learner (Kennedy) apuntan a τ. El puntaje doblemente robusto (AIPW) corrige con residuos ponderados por la inversa de la propensión: es insesgado si el modelo de resultado o la propensión son correctos.</p>
+<p><b>4.</b> <b>Dónde está la dificultad:</b> con eventos raros, restar dos probabilidades pequeñas amplifica el error, y en registros no aleatorizados la propensión extrema dispara la varianza.</p>
+<p><b>5.</b> <b>Ejemplo intuitivo (números ilustrativos):</b> un anunciante tiene μ1 = 0,06 y μ0 = 0,05; otro, 0,05 y 0,01. Ordenar por μ1 premia al primero; el uplift dice que el segundo cambia 4 puntos y el primero 1.</p>
+<p><b>6.</b> <b>Conexión:</b> el paper aprende τ directamente y usa un LLM para inventar perfiles contrafactuales que supervisen τ, corregidos con el puntaje AIPW.</p>
       </div></details>
       <dl class="facts">
-        <div><dt>Qué cambia</dt><dd>Un modelo de uplift secuencial (Transformer causal con cabezas de ingreso potencial y propensión), un uplift por venir (<i>uplift-to-go</i>) que suma el ingreso incremental futuro y un Decision Transformer entrenado con imitación, pérdida doblemente robusta de uplift, pérdida de costo y guía de un crítico. Al inferir busca el parámetro de costo que maximiza el ingreso sin pasar el presupuesto.</dd></div>
-        <div><dt>Por qué importa</dt><dd>Ataca incentivos repetidos en una fintech con presupuesto fijo, que es tu escenario.</dd></div>
-        <div><dt>Evidencia y limitaciones</dt><dd><span class="tag t-med">MEDIDO</span> Frente al bosque causal, UADT gana 9,55 % (Criteo), 6,97 % (Hillstrom), 8,06 % (sintético) y 7,59 % (industrial) de ingreso relativo; SACO, el segundo, 5,89 %, 0,93 %, 5,15 % y 4,15 %. Rankear solo por uplift de un paso pierde 7–10 %. <span class="tag t-aut">AUTORES</span> Hay que ajustar horizonte y cuantil objetivo por dataset. <span class="tag t-inf">INFERENCIA</span> Evaluación solo fuera de línea, con contrafactuales predichos por la misma familia de modelos y sin pruebas de significancia.</dd></div>
-        <div><dt>Experimento sugerido</dt><dd>Con Hillstrom (tres brazos aleatorizados), a presupuesto fijo, compara una política de T-learner por uplift sobre costo (baseline) con una por ingreso predicho sin uplift. Métrica: ingreso incremental por IPW en el test aleatorizado, con bootstrap.</dd></div>
+        <div><dt>Qué cambia</dt><dd>Red con cabeza de respuesta con incentivo (μ1) y cabeza de uplift (τ), de las que se deriva μ0. Un LLM (Qwen3-8B) predice la adopción con y sin reembolso; esas diferencias se vuelven preferencias por pares y se refinan con residuos de un puntaje AIPW con propensión cross-fitted. En producción no se usa el LLM.</dd></div>
+        <div><dt>Por qué importa</dt><dd>Una forma de usar un LLM como prior barato de uplift en eventos raros, sin depender de él al servir.</dd></div>
+        <div><dt>Evidencia y limitaciones</dt><dd><span class="tag t-med">MEDIDO</span> En 1.074.601 registros de JD.com (adopción 4,56 %), AUUC 0,1485 frente a 0,0627 del bosque causal y Qini 0,4375 frente a 0,2804; en IHDP, raíz de PEHE 0,446 frente a 0,507 del X-learner, que tiene menor error de ATE. <span class="tag t-aut">AUTORES</span> Las etiquetas refinadas no son doblemente robustas. <span class="tag t-inf">INFERENCIA</span> Datos observacionales sin aclarar ajuste por propensión en la evaluación: ganancias posiblemente infladas.</dd></div>
+        <div><dt>Experimento sugerido</dt><dd>En datos sintéticos con τ conocido, un prior ruidoso τ̃ = τ + ruido en lugar del LLM. Baseline: T-learner con LightGBM. Tratamiento: LightGBM sobre el pseudo-resultado DR usando τ̃. Métrica: Qini y raíz de PEHE según el ruido del prior.</dd></div>
       </dl>
-      <div class="res"><b>Código y datos.</b> Sin código publicado. Datos públicos: Criteo Uplift v2 y Hillstrom; el sintético y el industrial no se publican.</div>
-      <section class="aplica" aria-label="Cómo lo aplicas tú"><h4>Cómo lo aplicas tú <span class="ver">Solo leer</span></h4><p>La idea de condicionar en el uplift y no en el ingreso observado vale, pero el método exige deep learning y RL, no tiene código y se evalúa fuera de línea.</p><ul><li><strong>Lo que ya sabes que te sirve:</strong> La decisión por utilidad esperada de <code>credit-risk-agent-lab</code>, la rentabilidad por cliente y el sesgo de selección de entrenar con aprobados, que aquí es el sesgo de la política de cupones anterior. Hillstrom ya está en <code>growth-marketing-agent</code>.</li><li><strong>Lo nuevo para ti:</strong> Meta-learners y estimador doblemente robusto (los estás aprendiendo); Transformers y RL fuera de línea están en lo que no has trabajado, esfuerzo alto.</li><li><strong>Dónde lo aplicas:</strong> En tu trabajo, en campañas de incentivos de crédito con presupuesto donde importa el ingreso incremental. En <code>growth-marketing-agent</code>, en el pendiente de uplift: empieza por la versión de un paso (uplift sobre costo) con Hillstrom y Lenta, el baseline que UADT mejora.</li><li><strong>Primer paso (≤ 2 h):</strong> Con Hillstrom en DuckDB, T-learner con LightGBM para el gasto, orden por uplift sobre un costo supuesto por correo y curva de ingreso incremental acumulado frente al presupuesto.</li></ul></section>
+      <div class="res"><b>Código y datos.</b> Sin código; datos industriales no publicados; IHDP es público. El prompt está en el apéndice A.1.</div>
+      <section class="aplica" aria-label="Cómo lo aplicas tú"><h4>Cómo lo aplicas tú <span class="ver">Solo leer</span></h4><p>La idea vale, pero perfilar un millón de registros cuesta unas 40 horas de GPU H100 y la evaluación industrial no es aleatorizada.</p><ul><li><strong>Lo que ya sabes que te sirve:</strong> La decisión por utilidad esperada de <code>credit-risk-agent-lab</code> (la ganancia del paper es la misma idea), la calibración de μ1 para costear el reembolso y el sesgo de selección. Hillstrom y Lenta ya están en <code>growth-marketing-agent</code>.</li><li><strong>Lo nuevo para ti:</strong> Puntaje AIPW, cross-fitting, curvas de uplift y Qini, y un LLM como generador de supervisión. La red Transformer es deep learning, que no has trabajado; no hace falta replicarla.</li><li><strong>Dónde lo aplicas:</strong> En tu trabajo, incentivos para aceptar un aumento de cupo o un producto con adopción rara. En el pendiente de uplift de <code>growth-marketing-agent</code>, como DR-learner con prior sobre Hillstrom.</li><li><strong>Primer paso (≤ 2 h):</strong> En Hillstrom, calcula el pseudo-resultado AIPW con propensión conocida, ajusta un DR-learner con LightGBM y compara su Qini con un T-learner.</li></ul></section>
       <details class="more"><summary>Resumen ampliado en español</summary><div class="body">
-<p><i>Leí el texto completo y los apéndices; no pude ver las figuras 2 y 3.</i></p>
-<p><b>1.</b> <b>Problema y motivación.</b> Las plataformas financieras dan cupones y descuentos para promover pagos a crédito; los usuarios interactúan muchas veces, la respuesta depende de intervenciones previas y hay un presupuesto total. El uplift ignora la secuencia; los métodos secuenciales confunden valor propio con ganancia causada; los registros tienen sesgo y los experimentos continuos son caros.</p>
-<p><b>2.</b> <b>Conceptos clave.</b> <i>Modelo de uplift causal secuencial</i> (SCU): Transformer con atención causal que predice el ingreso potencial de cada acción y la propensión de la política anterior. <i>Uplift por venir</i> (UTG): suma futura del ingreso de la acción real menos el predicho sin intervenir. <i>Retorno por venir</i> (<i>return-to-go</i>): lo que usa el Decision Transformer original. <i>Doblemente robusto</i> (<i>doubly robust</i>): combina modelo de resultado y propensión. <i>Guía de valor de largo plazo</i>: un crítico que predice media e incertidumbre del UTG.</p>
-<p><b>3.</b> <b>Datos.</b> Criteo Uplift v2 (unos 13,9 millones de registros de un experimento; conversión como ingreso) y Hillstrom (64.000 clientes, tres brazos; gasto como ingreso), ambos de una ronda, con "secuencias" armadas agrupando registros parecidos. Sintético: 10.000 usuarios, 30 pasos, 4 acciones. Industrial: una semana de una plataforma de pago a crédito, 1.224 variables, 4 acciones; sin número de usuarios. Entrenamiento con registros sesgados; validación y test aleatorizados.</p>
-<p><b>4.</b> <b>Método paso a paso.</b> (a) Entrenar y congelar el SCU (ECM del ingreso + β·log-verosimilitud de la propensión). (b) Calcular el UTG. (c) Preentrenar el crítico. (d) Entrenar la política con imitación, pérdida doblemente robusta (valor de la política menos no intervenir, pesos recortados en 10), costo por λ_c sorteado entre 0 y 1 y guía del crítico. (e) Inferir con un UTG objetivo igual al cuantil q del entrenamiento y elegir λ_c por grilla sin pasar el presupuesto. Supuesto implícito, no enunciado: ignorabilidad secuencial.</p>
-<p><b>5.</b> <b>Resultados.</b> Ingreso relativo frente al bosque causal, 5 corridas y 9 niveles de presupuesto:</p>
-<div class="tbl"><table><thead><tr><th>Método</th><th class="num">Criteo</th><th class="num">Hillstrom</th><th class="num">Sintético</th><th class="num">Industrial</th></tr></thead><tbody>
-<tr><td>UADT</td><td class="num">9,55 %</td><td class="num">6,97 %</td><td class="num">8,06 %</td><td class="num">7,59 %</td></tr>
-<tr><td>SACO</td><td class="num">5,89 %</td><td class="num">0,93 %</td><td class="num">5,15 %</td><td class="num">4,15 %</td></tr>
-<tr><td>EFIN</td><td class="num">0,10 %</td><td class="num">−0,05 %</td><td class="num">4,42 %</td><td class="num">−0,06 %</td></tr>
-<tr><td>Bi-DFCL</td><td class="num">−0,79 %</td><td class="num">0,04 %</td><td class="num">0,14 %</td><td class="num">1,46 %</td></tr>
-<tr><td>DR-learner</td><td class="num">−0,11 %</td><td class="num">−0,31 %</td><td class="num">−0,17 %</td><td class="num">−1,16 %</td></tr>
-<tr><td>CMDP con λ = 0,5</td><td class="num">−1,64 %</td><td class="num">−1,15 %</td><td class="num">−1,68 %</td><td class="num">−0,47 %</td></tr>
+<p><i>Leí el texto completo en HTML con el apéndice del prompt; no pude leer los valores de la figura 2.</i></p>
+<p><b>1.</b> <b>Problema y motivación.</b> JD.com recomienda a anunciantes subir su presupuesto, a veces con pop-up y un reembolso condicional sobre el gasto posterior. Hay que encontrar a quienes adoptan por el reembolso. Ganancia: G(x) = τ(x)·V(x) − μ1(x)·C(x). Restar μ1 − μ0 con adopción rara deja que el error domine.</p>
+<p><b>2.</b> <b>Conceptos clave.</b> <i>Descomposición respuesta–uplift</i>: μ̂1 = sigmoide(f1), τ̂ = 0,1·tanh(f_τ), μ̂0 = μ̂1 − τ̂ recortado (0,3 % del test). <i>Perfiles contrafactuales</i>: dos respuestas del LLM por anunciante dan μ̃1, μ̃0 y τ̃. <i>Preferencias por pares</i>: q_ij = sigmoide((τ̃i − τ̃j)/κ). <i>AIPW</i>: φ = τ̃ + T(Y − μ̃1)/ê − (1 − T)(Y − μ̃0)/(1 − ê). <i>Refinamiento</i>: q̃_ij = q_ij + ω_ij·(r_i − r_j), con r = φ − τ̃.</p>
+<p><b>3.</b> <b>Datos.</b> Logs de producción de JD.com bajo la política vigente (no aleatorizados): 1.074.601 registros, 57.369 anunciantes, adopción 4,56 %, tratamiento 38,77 %, ventana de 7 días, 85 campos; periodo no informado. IHDP-100. Qwen3-8B offline, unas 40 horas de H100 por millón de perfiles pareados.</p>
+<p><b>4.</b> <b>Método paso a paso.</b> (a) 86 tokens por anunciante en un Transformer pequeño. (b) Cabezas μ1, τ y propensión. (c) Perfiles del LLM con dos prompts que solo difieren en el incentivo. (d) Propensión con bosques aleatorios de 5 folds. (e) φ, residuos y etiquetas refinadas. (f) Pérdida: factual + 0,3·perfil + 0,5·pares + propensión + regularización de DragonNet. (g) En inferencia, solo la red.</p>
+<p><b>5.</b> <b>Resultados.</b></p>
+<div class="tbl"><table><thead><tr><th>Industrial</th><th class="num">AUUC</th><th class="num">Qini</th><th class="num">Uplift 10 % superior</th></tr></thead><tbody>
+<tr><td>CUPA</td><td class="num">0,1485</td><td class="num">0,4375</td><td class="num">0,2572</td></tr>
+<tr><td>Bosque causal</td><td class="num">0,0627</td><td class="num">0,2804</td><td class="num">0,1002</td></tr>
+<tr><td>DragonNet</td><td class="num">0,0576</td><td class="num">0,2650</td><td class="num">0,1345</td></tr>
+<tr><td>DR-learner (RF)</td><td class="num">0,0447</td><td class="num">0,2171</td><td class="num">0,0451</td></tr>
+<tr><td>Rank-Learner</td><td class="num">0,0427</td><td class="num">0,1957</td><td class="num">0,1344</td></tr>
 </tbody></table></div>
-<ul><li><span class="tag t-med">MEDIDO</span> Mejor ingreso y retorno por costo en los cuatro conjuntos (1,1806 frente a 1,1033 del bosque causal en el industrial), gastando 99,1–99,9 % del presupuesto.</li><li><span class="tag t-med">MEDIDO</span> Ablación: sin pérdida doblemente robusta, −4,83 % a −6,67 %; sin costo, −3,48 % a −5,22 %; sin guía, −1,43 % a −2,38 %; solo uplift de un paso, −7,06 % a −10,16 %.</li><li><span class="tag t-med">MEDIDO</span> El mejor cuantil objetivo es 0,8–0,9; usar el máximo empeora en los cuatro.</li></ul>
-<p><b>6.</b> <b>Robustez y limitaciones.</b> <span class="tag t-aut">AUTORES</span> Sin sección de limitaciones; reconocen que el contrafactual no se observa y que q y el largo de la secuencia dependen del dataset. <span class="tag t-inf">INFERENCIA</span> Sin prueba en línea ni simulador; contrafactuales predichos con la misma familia de modelos; secuencias artificiales en Criteo y Hillstrom; sin desvíos; λ_c elegido sobre el test; costos no reportados.</p>
-<p><b>7.</b> <b>Aporte frente a trabajos previos.</b> Frente a meta-learners y métodos centrados en decisión (DFCL, Bi-DFCL) agrega la secuencia; frente a SACO y CMDP, cambia el retorno observado por uplift acumulado con corrección doblemente robusta.</p>
-<p><b>8.</b> <b>Cómo aplicarlo.</b> Condiciona las políticas de incentivos en el ingreso incremental, no en el ingreso total del cliente.</p>
-<p><b>9.</b> <b>Glosario breve.</b> Uplift: efecto del incentivo en un cliente. Uplift por venir: uplift futuro acumulado. Decision Transformer: RL como predicción de secuencias. Doblemente robusto: modelo más propensión. Propensión: probabilidad de que la política anterior eligiera la acción.</p>
-<p><b>Frase para recordar:</b> imitar a los clientes que más pagan premia a los que pagarían igual; hay que imitar a los que pagan por el incentivo.</p>
+<ul><li><span class="tag t-med">MEDIDO</span> S-, T- y X-learner cerca de cero. Partición por anunciante: AUUC 0,1472; temporal: 0,1456.</li><li><span class="tag t-med">MEDIDO</span> IHDP: raíz de PEHE 0,446 (X-learner 0,507), Spearman 0,827, error de ATE 0,063 (X-learner 0,033).</li><li><span class="tag t-med">MEDIDO</span> Ablación de AUUC: DragonNet 0,0576 → respuesta dual 0,0908 → Rank-Learner con Transformer 0,1060 → con LLM 0,1080 → uplift directo 0,1382 → refinamiento 0,1485.</li><li><span class="tag t-med">MEDIDO</span> Perfiles del LLM: AUC 0,733 y 0,846, pero Spearman con tasas empíricas de 0,258 y 0,297. AUUC por tamaño del LLM: 0,0856 (0,6B), 0,1387 (4B), 0,1485 (8B), 0,1586 (32B), 0,1669 (235B).</li></ul>
+<p><b>6.</b> <b>Robustez y limitaciones.</b> <span class="tag t-aut">AUTORES</span> q̃ es una aproximación de primer orden; varianza alta con poco solapamiento; el LLM puede ordenar mal segmentos; no evalúan G(x) de punta a punta. <span class="tag t-inf">INFERENCIA</span> Evaluación observacional; baselines muy débiles; el modelo de resultado en φ es el propio LLM; posible memorización de IHDP; sin A/B en línea.</p>
+<p><b>7.</b> <b>Aporte frente a trabajos previos.</b> Aprende τ como objetivo explícito frente a DragonNet, DESCN y TSCAN; frente a GATE y CURL, usa el LLM solo como prior de entrenamiento.</p>
+<p><b>8.</b> <b>Cómo aplicarlo.</b> Un prior barato de uplift sirve si lo corriges con residuos reales y evalúas con datos aleatorizados.</p>
+<p><b>9.</b> <b>Glosario breve.</b> Persuadible: adopta solo con incentivo. Adoptante natural: adopta igual. AIPW: corrección doblemente robusta. Cross-fitting: modelos auxiliares en otros pliegues. Qini: ganancia acumulada de un ranking de uplift.</p>
+<p><b>Frase para recordar:</b> no premies a quien ya iba a decir que sí: aprende el cambio, no la respuesta.</p>
       </div></details>
     </article>
 
     <article class="piece">
       <div class="piece-head"><span class="rank">4</span>
-        <h2><a href="https://arxiv.org/abs/2612.05544" target="_blank" rel="noopener">MarketingSynth: Grounding and Calibrating Synthetic Audiences for Marketing Research</a></h2>
-        <div class="byline">Jinyi Ye (USC y Adobe Research), Sunav Choudhary, Ishita Dasgupta y Mustafa Doga Dogan (Adobe Research) · v1, 3 dic 2026 · cs.AI</div>
+        <h2><a href="https://arxiv.org/abs/2612.11153" target="_blank" rel="noopener">LTV-GPT: A Generative Framework for Any-Horizon Customer Lifetime Value Prediction</a></h2>
+        <div class="byline">Hongji Li (MBZUAI y Alibaba), Haoran Bai, Putian Zhao, Chang-You Tai, Huoyu Liu, Yue Hu y Junxiong Zhu (Taobao &amp; Tmall Group) · v1, 7 dic 2026; v2, 8 dic (mismo texto) · cs.IR · WSDM 2027</div>
       </div>
-      <div class="chips"><span class="chip topic">Creatividades y audiencias sintéticas</span><span class="chip">Sin código</span><span class="chip">Datos privados</span></div>
-      <details class="more ctx"><summary>Contexto previo: pretest de creatividades y audiencias sintéticas</summary><div class="body">
-<p><b>1.</b> <b>Qué es:</b> el pretest de creatividades (<i>ad pretesting</i>) mide, antes de pautar, cómo responde el público objetivo a un anuncio. Una audiencia sintética (<i>synthetic audience</i>) usa un LLM que responde "como si fuera" cada persona descrita en el prompt.</p>
-<p><b>2.</b> <b>De qué se compone:</b> la descripción de cada persona, el estímulo (imagen o video), el cuestionario y la comparación con humanos en tres niveles: individual, de proceso (relaciones entre constructos) y poblacional (distribución).</p>
-<p><b>3.</b> <b>Cómo se ha trabajado:</b> la jerarquía de efectos (Lavidge y Steiner, 1961) y la conducta planeada (Ajzen, 1991) ordenan la respuesta de la percepción a la intención. Con LLM se simulan encuestas y A/B, y se ha visto que aplanan las diferencias entre grupos.</p>
-<p><b>4.</b> <b>Dónde está la dificultad:</b> no se sabía qué datos humanos ni cuántos hacen falta; lo sintético suele tener menos dispersión y relaciones demasiado fuertes.</p>
-<p><b>5.</b> <b>Ejemplo intuitivo (números ilustrativos):</b> 200 personas califican la intención de clic con desvío de 25; el LLM responde con desvío de 12. El promedio puede coincidir, pero el porcentaje de "muy interesados" sale muy mal.</p>
-<p><b>6.</b> <b>Conexión:</b> el paper mide con encuestas emparejadas qué información de persona hace falta, si estructurar la respuesta ayuda y cuántos humanos bastan para calibrar.</p>
+      <div class="chips"><span class="chip topic">LTV multihorizonte</span><span class="chip">Sin código</span><span class="chip">Kaggle público</span></div>
+      <details class="more ctx"><summary>Contexto previo: predicción de LTV con valores cero y colas largas</summary><div class="body">
+<p><b>1.</b> <b>Qué es:</b> el valor de vida del cliente (<i>customer lifetime value</i>, LTV) es el valor que genera un cliente en un horizonte; se usa para fijar el CPA máximo y pujar por valor.</p>
+<p><b>2.</b> <b>De qué se compone:</b> historial, horizonte H y un objetivo con muchos ceros y cola larga. LTV(H) es la suma de los valores diarios hasta H.</p>
+<p><b>3.</b> <b>Cómo se ha trabajado:</b> BG/NBD con Gamma-Gamma para compras repetidas, gradient boosting directo y la pérdida log-normal inflada en cero (ZILN, Google, 2019), que separa probabilidad de compra y monto; un modelo o cabeza por horizonte.</p>
+<p><b>4.</b> <b>Dónde está la dificultad:</b> modelos por horizonte no garantizan LTV(14) ≥ LTV(7); la cola larga desestabiliza el MSE; y la trayectoria diaria castiga errores de fecha aunque el monto sea correcto.</p>
+<p><b>5.</b> <b>Ejemplo intuitivo (números ilustrativos):</b> un cliente compra 50 el día 9 y el modelo predice 50 el día 11: el error diario es 100, pero el LTV a 14 días es perfecto.</p>
+<p><b>6.</b> <b>Conexión:</b> el paper genera la trayectoria con un modelo tipo GPT y ataca esos tres problemas.</p>
       </div></details>
       <dl class="facts">
-        <div><dt>Qué cambia</dt><dd>Empareja 1.051 respuestas humanas a 39 creatividades de software con respuestas de dos LLM multimodales y varía cuatro capas de persona (público, demografía, comportamiento y relato generado), tres formas de preguntar y tres etapas de calibración con 25 a 800 humanos.</dd></div>
-        <div><dt>Por qué importa</dt><dd>Dice cuánto dato humano necesitas para usar un pretest sintético sin engañarte.</dd></div>
-        <div><dt>Evidencia y limitaciones</dt><dd><span class="tag t-med">MEDIDO</span> Con solo demografía la correlación individual es 0,065; con atributos de comportamiento autorreportados, 0,399, y si el LLM los infiere no mejora (Δr = −0,027). El desvío sintético es 0,579 del humano; 25 personas corrigen la dispersión y unas 200 las correlaciones. <span class="tag t-aut">AUTORES</span> Validar al cambiar de creatividades. <span class="tag t-inf">INFERENCIA</span> Dominio estrecho, intención declarada y sin datos ni código.</dd></div>
-        <div><dt>Experimento sugerido</dt><dd>Simula 1.000 "humanos" con correlaciones conocidas y una versión "sintética" comprimida (desvío 0,6) y sobreacoplada. Baseline: sin calibrar. Tratamiento: mapeo de cuantiles y blanqueo-recoloreo con 25, 50, 100 y 200 humanos. Métricas: cociente de desvíos y error de correlaciones.</dd></div>
+        <div><dt>Qué cambia</dt><dd>Un Transformer causal pequeño (3,4 millones de parámetros) genera valores por bloques de días; tokeniza el valor con bins ordenados, pérdida ordinal y ajuste continuo dentro del bin, y corrige el sesgo de exposición con RL cuya recompensa separa ocurrencia de compra y monto.</dd></div>
+        <div><dt>Por qué importa</dt><dd>Un solo modelo da LTV consistente para cualquier horizonte dentro de la ventana, lo que necesitas para fijar CPA por canal.</dd></div>
+        <div><dt>Evidencia y limitaciones</dt><dd><span class="tag t-med">MEDIDO</span> En Kaggle Acquire Valued Shoppers, Norm-Gini a 30 días de 0,859 frente a 0,856 de OptDist y 0,727 de ZILN; NMAE 0,367 frente a 0,489 de OptDist. Sin tokenización ordinal, NMAE de 0,650 frente a 0,505 en Industrial1. <span class="tag t-aut">AUTORES</span> Cualquier horizonte solo dentro de la ventana. <span class="tag t-inf">INFERENCIA</span> Ventana de 30 días, 3 semillas, datos industriales cerrados, sin código y ganancias pequeñas en ranking.</dd></div>
+        <div><dt>Experimento sugerido</dt><dd>Compras diarias sintéticas infladas en cero. Baseline: tres LightGBM independientes para 7, 14 y 30 días. Tratamiento: modelo en dos partes por bloques de 7 días sumados. Métricas: NMAE, Norm-Gini y % de clientes con LTV(14) &lt; LTV(7).</dd></div>
       </dl>
-      <div class="res"><b>Código y datos.</b> Sin código ni datos; los prompts están en el apéndice.</div>
-      <section class="aplica" aria-label="Cómo lo aplicas tú"><h4>Cómo lo aplicas tú <span class="ver">Solo leer</span></h4><p>Buen mapa de qué funciona, pero el dominio es estrecho, mide intención declarada y simularlo exige llamadas pagadas a LLM multimodales.</p><ul><li><strong>Lo que ya sabes que te sirve:</strong> Calibración y PSI (el mapeo de cuantiles es una corrección de distribución como al recalibrar un score en una población nueva), segmentación y muestreo. Tu juez LLM en <code>credit-risk-agent-lab</code> tiene el mismo problema: ¿cuánto se parece el LLM al humano?</li><li><strong>Lo nuevo para ti:</strong> Modelos de respuesta publicitaria, concordancia de Lin y blanqueo-recoloreo de covarianzas. Esfuerzo bajo a medio.</li><li><strong>Dónde lo aplicas:</strong> En tu trabajo, como filtro barato de creatividades de adquisición, siempre calibrado con una muestra humana chica y validado con campañas reales. En <code>growth-marketing-agent</code>, como herramienta de pretest del agente, pasando atributos de comportamiento reales y no relatos inventados.</li><li><strong>Primer paso (≤ 2 h):</strong> Programa en numpy las tres calibraciones del paper sobre datos simulados y mide con cuántos "humanos" se recupera el 80 % del error de correlación.</li></ul></section>
+      <div class="res"><b>Código y datos.</b> Sin código. Datos públicos: Kaggle Acquire Valued Shoppers Challenge; industriales de Taobao no publicados.</div>
+      <section class="aplica" aria-label="Cómo lo aplicas tú"><h4>Cómo lo aplicas tú <span class="ver">Solo leer</span></h4><p>El método exige deep learning y RL y no tiene código, pero las ideas de bloques y consistencia entre horizontes te sirven ya.</p><ul><li><strong>Lo que ya sabes que te sirve:</strong> Rentabilidad por cliente y P&amp;L de cartera, el modelado en dos partes (como PD por LGD), el Gini y la calibración agregada (el PCOC es predicho sobre observado).</li><li><strong>Lo nuevo para ti:</strong> Modelos generativos autorregresivos, sesgo de exposición y PPO (deep learning y RL, no trabajados: esfuerzo alto). La pérdida ordinal y los bloques sí son accesibles.</li><li><strong>Dónde lo aplicas:</strong> En tu trabajo, LTV por canal para fijar CPA, siempre neto de pérdida esperada en crédito. En el pendiente de LTV de <code>growth-marketing-agent</code> con The Complete Journey u Olist, empezando por ZILN o dos partes.</li><li><strong>Primer paso (≤ 2 h):</strong> Con The Complete Journey en DuckDB, arma el gasto diario por hogar, entrena un modelo en dos partes para 7, 14 y 30 días y cuenta violaciones de monotonía.</li></ul></section>
       <details class="more"><summary>Resumen ampliado en español</summary><div class="body">
-<p><i>Leí el texto completo y los apéndices; no pude ver las figuras. Las cifras del resumen del paper (r = 0,067 y 0,489) no aparecen explícitas en el cuerpo; aquí uso las de las tablas.</i></p>
-<p><b>1.</b> <b>Problema y motivación.</b> Las audiencias sintéticas podrían hacer la investigación de marketing más rápida y grande, pero no se sabía qué datos humanos ni cuántos se necesitan para ser fieles en los niveles individual, de proceso y poblacional.</p>
-<p><b>2.</b> <b>Conceptos clave.</b> <i>Anclaje de la persona</i> (<i>persona grounding</i>): L1 público; L2 demografía; L3 comportamiento (experiencia, herramientas, metas, familiaridad, intención y actitud previas); L4 relato generado de unas 100 palabras. <i>Elicitación</i>: M1 directa; M2 reflexión; M3 siete constructos en orden y luego las intenciones. <i>Calibración</i>: C1 marginal, C2 conjunta, C3 estructural. <i>Compresión</i>: menos dispersión que la real. <i>Concordancia de Lin</i> (CCC): acuerdo en nivel y escala.</p>
-<p><b>3.</b> <b>Datos.</b> 39 creatividades (19 imágenes, 20 videos) de cinco productos de software, publicadas entre 2023 y 2026; 1.051 respuestas de 980 personas de 17 países (Prolific); 28 ítems, 7 constructos y 3 intenciones de 0 a 100 (interacción, clic y conversión). Simulador gemini-3.8-flash y réplica con qwen3.8-27b, según los nombres del paper. Sin datos ni código.</p>
-<p><b>4.</b> <b>Método paso a paso.</b> (a) Cada humano se empareja con un gemelo sintético con su persona y la misma creatividad. (b) Varía L1 a L4 con controles (atributos inferidos, de otra persona, barajados o irrelevantes). (c) Compara M1 a M3 y la regresión de la intención sobre los constructos. (d) Con 800 humanos de calibración y 100 de prueba: C1 ṽ = F_H⁻¹(F_S(v)); C2 z̃ = (z − μ_S)·Σ_S^(−1/2)·Σ_H^(1/2) + μ_H; C3 ỹ = y + m̂_H(z) − m̂_S(z), con MCO; n de 25 a 800 con 200 sorteos; umbral de 80 % de recuperación. (e) Elección forzada entre pares.</p>
+<p><i>Leí el texto completo de la v2 en HTML; no pude ver los valores de las figuras 3 a 6.</i></p>
+<p><b>1.</b> <b>Problema y motivación.</b> Los métodos de LTV predicen un acumulado por horizonte; un generador autorregresivo da cualquier horizonte por sumas parciales, pero sufre la pérdida categórica que ignora distancias, el sesgo de exposición y el castigo a desplazamientos de fecha.</p>
+<p><b>2.</b> <b>Conceptos clave.</b> <i>Tokenización que preserva el orden</i>: bins por cuantiles con bin cero y cola abierta; pérdida binaria por frontera. <i>Offset dentro del bin</i>: posición continua, con softplus en la cola. <i>Sesgo de exposición</i> (<i>exposure bias</i>): entrena con prefijos reales y predice con los suyos. <i>DARL</i>: 8 trayectorias por usuario, recompensa de ocurrencia más energy score del monto, PPO. <i>AVG</i>: totales de bloques de L días y una cabeza que reparte el bloque entre días.</p>
+<p><b>3.</b> <b>Datos.</b> Kaggle: 308.217 usuarios, 158 millones de registros, 83,56 % de ceros, contexto de 365 días y prueba de 30. Industrial1 (Taobao): 4,3 millones de usuarios, 82,10 % de ceros. Industrial2: 100.000 usuarios, 35,13 % de ceros. Horizontes 7, 14 y 30 días.</p>
+<p><b>4.</b> <b>Método paso a paso.</b> (a) Supervisado por bloques (L = 3, 10 bins). (b) Cabeza de desagregación congelada. (c) DARL con PPO en la ventana etiquetada más reciente. (d) Inferencia determinista. Dos GPU de 192 GB; 3 semillas con t-test pareado.</p>
 <p><b>5.</b> <b>Resultados.</b></p>
-<ul><li><span class="tag t-med">MEDIDO</span> Correlación individual en los 10 constructos: L1 0,002; L2 0,065; L3 0,399; L4 0,396. Intenciones con L3: interacción 0,423, clic 0,479, conversión 0,555.</li><li><span class="tag t-med">MEDIDO</span> L3 observado frente a controles: Δr de 0,360 (inferido por el LLM), 0,435 (otra persona), 0,427 (barajado) y 0,361 (irrelevante). El relato generado no agrega.</li><li><span class="tag t-med">MEDIDO</span> M3 frente a M1 mejora el error absoluto en 1,81 pp, no la correlación, y no se replica con Qwen. Los coeficientes se parecen (correlación 0,816; relevancia 0,476 humano y 0,463 sintético), pero lo sintético está sobreacoplado: R² 0,871 frente a 0,655.</li></ul>
-<div class="tbl"><table><thead><tr><th>Etapa (n = 800)</th><th class="num">Cociente de desvíos</th><th class="num">W1</th><th class="num">Error correlaciones</th><th class="num">Error coeficientes</th><th class="num">r individual</th></tr></thead><tbody>
-<tr><td>C0 sin calibrar</td><td class="num">0,579</td><td class="num">0,110</td><td class="num">0,163</td><td class="num">0,217</td><td class="num">0,452</td></tr>
-<tr><td>C1 marginal</td><td class="num">1,067</td><td class="num">0,119</td><td class="num">0,133</td><td class="num">0,144</td><td class="num">0,436</td></tr>
-<tr><td>C2 conjunta</td><td class="num">1,034</td><td class="num">0,077</td><td class="num">0,068</td><td class="num">0,137</td><td class="num">0,428</td></tr>
-<tr><td>C3 estructural</td><td class="num">1,002</td><td class="num">0,068</td><td class="num">0,068</td><td class="num">0,119</td><td class="num">0,426</td></tr>
+<div class="tbl"><table><thead><tr><th>Kaggle, 30 días</th><th class="num">NMAE</th><th class="num">Norm-Gini</th><th class="num">Spearman</th></tr></thead><tbody>
+<tr><td>LTV-GPT</td><td class="num">0,367</td><td class="num">0,859</td><td class="num">0,771</td></tr>
+<tr><td>OptDist</td><td class="num">0,489</td><td class="num">0,856</td><td class="num">0,769</td></tr>
+<tr><td>ZILN</td><td class="num">1,780</td><td class="num">0,727</td><td class="num">no reportado aquí</td></tr>
 </tbody></table></div>
-<ul><li><span class="tag t-med">MEDIDO</span> 80 % de recuperación con 25 humanos para la dispersión y con 200 para correlaciones y coeficientes; la calibración no mejora la correlación individual.</li><li><span class="tag t-med">MEDIDO</span> En elección forzada, de 12 pares con mayoría humana clara, las calificaciones humanas aciertan 7 (58,3 %) y Gemini con L3 también 7. Gemini L3 menciona la claridad en 85,4 % de sus explicaciones frente a 50,6 % de los humanos.</li></ul>
-<p><b>6.</b> <b>Robustez y limitaciones.</b> <span class="tag t-aut">AUTORES</span> Atributos autorreportados; la calibración de orden superior es menos estable con creatividades nuevas; imagen y video sin separar; la fidelidad depende de la tarea. <span class="tag t-inf">INFERENCIA</span> Un solo dominio, panel no probabilístico, una corrida por combinación, elección forzada con 12 y 5 pares, intención declarada y no comportamiento.</p>
-<p><b>7.</b> <b>Aporte frente a trabajos previos.</b> Mide juntas las tres fidelidades con respuestas emparejadas y da una guía de cuánto dato humano hace falta para cada una.</p>
-<p><b>8.</b> <b>Cómo aplicarlo.</b> Atributos de comportamiento reales y compactos, calibración de dispersión con 25 personas y de relaciones con unas 200, y validación en creatividades nuevas.</p>
-<p><b>9.</b> <b>Glosario breve.</b> Audiencia sintética: LLM que imita personas. Anclaje: información de la persona. Compresión: menos dispersión que la real. Mapeo de cuantiles: igualar distribuciones. Sobreacople: relaciones demasiado fuertes.</p>
-<p><b>Frase para recordar:</b> el LLM no adivina a quien no conoce: dale lo que esa persona hace, no lo que es, y calibra con humanos.</p>
+<ul><li><span class="tag t-med">MEDIDO</span> En Kaggle, TimesFM tiene mejor NRMSE y varios baselines mejor calibración agregada a 30 días (CC-OR-Net 0,039 frente a 0,091).</li><li><span class="tag t-med">MEDIDO</span> Industrial1 a 30 días: Norm-Gini 0,952 (ZILN 0,950), Spearman 0,917 (GR 0,921), NMAE 0,505 (MDME mejor).</li><li><span class="tag t-med">MEDIDO</span> Ablación a 30 días (NMAE): sin ordinal 0,650; sin offset 0,600; sin DARL 0,575; sin AVG 0,508; completo 0,505.</li><li><span class="tag t-med">MEDIDO</span> La brecha de NMAE entre prefijos reales y generados baja de 0,250 con teacher forcing a 0,219 con DARL (dataset no indicado).</li></ul>
+<p><b>6.</b> <b>Robustez y limitaciones.</b> <span class="tag t-aut">AUTORES</span> Cualquier horizonte solo dentro de la ventana; garantías poblacionales; AVG puede costar precisión diaria; riesgos con usuarios de poco historial. <span class="tag t-inf">INFERENCIA</span> 30 días no es LTV de largo plazo; datos opacos; asteriscos de significancia incluso donde un baseline gana; sin A/B en línea.</p>
+<p><b>7.</b> <b>Aporte frente a trabajos previos.</b> Frente a ZILN, OptDist, MDME y ExpLTV, y frente a Timer y TimesFM, une generación autorregresiva, pérdida ordinal y RL con recompensa distribucional.</p>
+<p><b>8.</b> <b>Cómo aplicarlo.</b> Modela trayectoria o bloques y suma, en lugar de un modelo por horizonte; separa siempre compra y monto.</p>
+<p><b>9.</b> <b>Glosario breve.</b> LTV: valor del cliente en un horizonte. Inflado en cero: muchos sin compra. Pérdida ordinal: castiga más los errores lejanos. Sesgo de exposición: entrenar con la verdad, predecir con lo propio. PCOC: predicho sobre observado.</p>
+<p><b>Frase para recordar:</b> predice el camino del cliente por bloques y suma: el horizonte lo eliges después.</p>
       </div></details>
     </article>
   </div>
 
-  <div class="note"><b>Novedad de software: scikit-uplift 0.6.0 y 0.7.0</b> (4 y 6 dic, primeras versiones desde 2022; <a href="https://www.uplift-modeling.com/en/latest/changelog.html" target="_blank" rel="noopener">notas oficiales</a>). 0.6.0 exige Python 3.11+, mueve las descargas de Hillstrom, Lenta, MegaFon, Criteo y X5 a GitHub Releases y corrige métricas. 0.7.0 agrega <code>fetch_lazada</code> (vouchers con entrenamiento sesgado por producción y test aleatorizado), <code>fetch_orange</code> (retención con churn), <code>fetch_gym</code> y <code>fetch_criteo_uvet</code> (multiplicadores de puja), con verificación SHA-256; <code>weighted_average_uplift</code> ahora falla si un bin no tiene tratados o controles. <span class="tag t-inf">INFERENCIA</span> Te sirve directo: ya usas Hillstrom y Lenta, y Orange es un caso de churn aleatorizado.</div>
+  <div class="note"><b>Novedad de software: scikit-uplift 0.7.1</b> (11 dic; <a href="https://www.uplift-modeling.com/en/latest/changelog.html" target="_blank" rel="noopener">notas oficiales</a>). Restaura las métricas de uplift y Qini con scikit-learn 1.10, agrega una guía ilustrada de uplift@k, AUUC normalizado, Qini y <code>weighted_average_uplift</code>, y suma tutoriales de SHAP para cuatro modelos de uplift. <span class="tag t-inf">INFERENCIA</span> Si usas scikit-learn 1.10 en <code>growth-marketing-agent</code>, actualiza; los tutoriales de SHAP conectan con la explicabilidad que ya usas.</div>
 
   <div class="prio">
-    <div><b>Prioridad de lectura</b>pieza 1 (información del pronóstico). La más sólida de la semana: más de 1.500 pruebas A/B reales, fórmulas cerradas y una conclusión que va más allá de los LLM: cualquier pronóstico vale por su ρ_A, que se estima con momentos simples.</div>
-    <div><b>Prioridad de experimentación</b>pieza 2 (calibración de CTR). Todo sintético, corre en minutos con numpy y scikit-learn, con verdad conocida, baseline claro (la isotónica) y métricas directas; la misma prueba te dice si la recalibración de tu campeón cambia aprobaciones.</div>
+    <div><b>Prioridad de lectura</b>pieza 1 (conversiones retrasadas). La más rigurosa de la semana: datos públicos, replay registrado antes de correrlo y limitaciones honestas; traduce tu disciplina de ventanas de desempeño a marketing y te prepara para IPCW.</div>
+    <div><b>Prioridad de experimentación</b>pieza 2 (Sequential-Halving Switchback). Todo se simula en numpy en minutos, con verdad conocida, un baseline que el paper no reporta (A/B uniforme) y una métrica directa: probabilidad de elegir el mejor brazo.</div>
   </div>
 
   <div class="note"><b>En seguimiento:</b>
-    <ul><li><i>Convergence of Pacing Dynamics in Second-Price Auction Markets</i> (2611.39388, Afiouni y Kroer, v1 29 nov): condiciones para que el pacing de presupuesto tenga equilibrio único y la dinámica dual converja; teórico, solo leí el resumen.</li><li><i>Assessing conditional average treatment effect estimates via matching</i> (2612.07036, Liu, Cui y Yang, v1 4 dic): prueba de bondad de ajuste para cualquier estimación de CATE; útil para validar uplift, solo leí el resumen.</li><li><i>Causal Inference for Long-Term Effects from Separate Treatment and Outcome Data</i> (2612.00715, Liu y Ghassami, v1 1 dic): efectos de largo plazo con tratamiento y resultado en bases separadas, sin supuesto de sustituto; solo leí el resumen.</li><li><i>Scenario- and Value-Aware Model Scaling for Ad Ranking</i> (2612.00834, Che y coautores, Tencent, v1 1 dic): 16,7 veces más parámetros con 11,7 % más recursos; A/B de 12 días con +1,96 % de GMV; solo leí el resumen.</li></ul></div>
+    <ul><li><i>Coordinated Bidding Mechanism for Value Maximizers with Budget and ROI Constraints</i> (2612.12716, Liu y coautores, v1 8 dic): puja coordinada con reparto por Shapley; +7,611 % de valor en simulación y +2,2 % en un A/B de 17 días; solo leí el resumen.</li><li><i>HydraLTV</i> (2612.16191, Lu y coautores, v1 10 dic, AAAI 2027): LTV multihorizonte como incrementos monótonos con difusión; 4,1 % menos NMAE; solo leí el resumen.</li><li><i>Proof-Carrying Context Auctions for LLM Advertising</i> (2612.12337, Vale y Hollis, v1 8 dic): copiar la consulta del usuario en las pistas sube la tasa de victoria de 12,5 % a 95,5 % con TF-IDF; solo leí el resumen.</li><li><i>ADAGE</i> (2612.10949, Zuo y coautores, v1 7 dic, ya en v3; KDD 2027): un LLM evoluciona algoritmos de puja; +3,25 % de ROI en un A/B de 11 días; solo leí el resumen.</li></ul></div>
 
   <div class="routine"><b>Ediciones anteriores:</b>
-    <ul><li><a href="https://github.com/neiderolaya26/learning/blob/topicos/topicos/paid-media/2026-11-30.md" target="_blank" rel="noopener">30 nov 2026</a>: largo plazo con experimentos cortos, pujas con modelos de razonamiento, A/B con red y anuncios en MCP.</li><li><a href="https://github.com/neiderolaya26/learning/blob/topicos/topicos/paid-media/2026-11-23.md" target="_blank" rel="noopener">23 nov 2026</a>: calibración en el embudo, experimentos pasados, calidad de match y auto-puja generativa.</li><li><a href="https://github.com/neiderolaya26/learning/blob/topicos/topicos/paid-media/2026-11-16.md" target="_blank" rel="noopener">16 nov 2026</a>: impacto en el total, metas con interferencia, validez externa y conversión alineada.</li><li><a href="https://github.com/neiderolaya26/learning/blob/topicos/topicos/paid-media/2026-11-13.md" target="_blank" rel="noopener">13 nov 2026</a>: churn con EMP, DynamAuction, CHO-Bench y promociones.</li><li>9 nov 2026: publicada solo en este artefacto (piezas 2611.06111, 2611.08990 y 2611.09091). Su <code>.md</code> no llegó al repositorio porque falló el push de esa ejecución.</li></ul>
-    <b>Esta edición en GitHub:</b> <a href="https://github.com/neiderolaya26/learning/blob/topicos/topicos/paid-media/2026-12-07.md" target="_blank" rel="noopener">2026-12-07</a>. <b>Rutina semanal:</b> cada semana se genera un informe nuevo en <code>topicos/paid-media/</code> de la rama <code>topicos</code>.</div>
+    <ul><li><a href="https://github.com/neiderolaya26/learning/blob/topicos/topicos/paid-media/2026-12-07.md" target="_blank" rel="noopener">7 dic 2026</a>: pronósticos de IA y A/B, calibración de CTR en subastas, uplift secuencial y audiencias sintéticas.</li><li><a href="https://github.com/neiderolaya26/learning/blob/topicos/topicos/paid-media/2026-11-30.md" target="_blank" rel="noopener">30 nov 2026</a>: largo plazo con experimentos cortos, pujas con modelos de razonamiento, A/B con red y anuncios en MCP.</li><li><a href="https://github.com/neiderolaya26/learning/blob/topicos/topicos/paid-media/2026-11-23.md" target="_blank" rel="noopener">23 nov 2026</a>: calibración en el embudo, experimentos pasados, calidad de match y auto-puja generativa.</li><li><a href="https://github.com/neiderolaya26/learning/blob/topicos/topicos/paid-media/2026-11-16.md" target="_blank" rel="noopener">16 nov 2026</a>: impacto en el total, metas con interferencia, validez externa y conversión alineada.</li><li><a href="https://github.com/neiderolaya26/learning/blob/topicos/topicos/paid-media/2026-11-13.md" target="_blank" rel="noopener">13 nov 2026</a>: churn con EMP, DynamAuction, CHO-Bench y promociones.</li><li>9 nov 2026: publicada solo en este artefacto (piezas 2611.06111, 2611.08990 y 2611.09091). Su <code>.md</code> no llegó al repositorio porque falló el push de esa ejecución.</li></ul>
+    <b>Esta edición en GitHub:</b> <a href="https://github.com/neiderolaya26/learning/blob/topicos/topicos/paid-media/2026-12-14.md" target="_blank" rel="noopener">2026-12-14</a>. <b>Rutina semanal:</b> cada semana se genera un informe nuevo en <code>topicos/paid-media/</code> de la rama <code>topicos</code>.</div>
 </section>
 
 <section id="v-quices" data-panel="quices" hidden>
@@ -349,10 +348,10 @@ input[type=range]{accent-color:var(--accent);max-width:100%}
   <div class="filter" role="group" aria-label="Filtrar por tema">
     <button class="btn" type="button" data-f="all" aria-pressed="true">Todas</button>
     <button class="btn" type="button" data-f="conceptos" aria-pressed="false">Conceptos</button>
-    <button class="btn" type="button" data-f="pron" aria-pressed="false">Pronósticos de IA</button>
-    <button class="btn" type="button" data-f="ctr" aria-pressed="false">Calibración de CTR</button>
-    <button class="btn" type="button" data-f="uplift" aria-pressed="false">Uplift secuencial</button>
-    <button class="btn" type="button" data-f="synth" aria-pressed="false">Audiencias sintéticas</button>
+    <button class="btn" type="button" data-f="ret" aria-pressed="false">Conversiones retrasadas</button>
+    <button class="btn" type="button" data-f="shs" aria-pressed="false">Halving switchback</button>
+    <button class="btn" type="button" data-f="cupa" aria-pressed="false">Uplift con LLM</button>
+    <button class="btn" type="button" data-f="ltv" aria-pressed="false">LTV generativo</button>
   </div>
   <div class="stack" id="quiz"></div>
 </section>
@@ -363,72 +362,72 @@ input[type=range]{accent-color:var(--accent);max-width:100%}
   <div class="stack">
     <div class="ex">
       <span class="dummy-flag">DATOS INVENTADOS</span>
-      <h2>1 · Cuánto vale un pronóstico junto a tu A/B</h2>
-      <p>Un A/B dio +0,80 % y el pronóstico desesgado decía +0,60 %; los cambios típicos tienen media 0 y desvío 0,30 %. Mueve la información del A/B (ρ_D) y la del pronóstico (ρ_A) para ver el peso de cada fuente con las fórmulas del paper.</p>
+      <h2>1 · Cuándo la comparación temprana elige mal</h2>
+      <p>El modelo B es mejor con etiquetas maduras (ventaja de +0,020 en log loss). Mientras haya conversiones pendientes, la comparación directa castiga a B en proporción a lo que falta por llegar; IPCW reescala por la fracción visible. Mueve los días desde el cierre y la velocidad de llegada.</p>
       <div class="controls">
-        <label for="f-d">Información del A/B ρ_D: <b id="f-dv">0,50</b>
-          <input type="range" id="f-d" min="0.1" max="0.9" step="0.05" value="0.5"></label>
-        <label for="f-a">Información del pronóstico ρ_A: <b id="f-av">0,40</b>
-          <input type="range" id="f-a" min="0" max="0.9" step="0.05" value="0.4"></label>
+        <label for="d-k">Días desde el cierre: <b id="d-kv">1</b>
+          <input type="range" id="d-k" min="1" max="21" step="1" value="1"></label>
+        <label for="d-m">Retraso medio (días): <b id="d-mv">4</b>
+          <input type="range" id="d-m" min="1" max="10" step="1" value="4"></label>
       </div>
       <div class="tbl"><table>
-        <thead><tr><th>Predicción del efecto</th><th class="num">Valor</th></tr></thead>
-        <tbody id="f-body"></tbody>
+        <thead><tr><th>Criterio</th><th class="num">Ventaja de B</th><th>Elige</th></tr></thead>
+        <tbody id="d-body"></tbody>
       </table></div>
-      <div class="outcome" id="f-out"></div>
-      <p class="takeaway"><b>Idea:</b> el peso del pronóstico crece con ρ_A/(1 − ρ_A) y vale más cuanto más ruidoso es el A/B; si ρ_A = ρ_D, la muestra efectiva se duplica. Las fórmulas son las del paper; el +0,80 %, el +0,60 % y el desvío son inventados. El paper mide ρ̂_A de 0,15 a 0,43 en Amazon.</p>
+      <div class="outcome" id="d-out"></div>
+      <p class="takeaway"><b>Idea:</b> el sesgo de la comparación directa depende de las conversiones pendientes y favorece al modelo "pesimista"; corregir por la fracción visible lo elimina si el retraso está bien estimado. La curva de retrasos y las ventajas son inventadas. El paper mide 25,0 % de errores de la comparación directa frente a 2,5 % de su regla en Criteo.</p>
     </div>
 
     <div class="ex">
       <span class="dummy-flag">DATOS INVENTADOS</span>
-      <h2>2 · Cuándo un error de CTR cambia al ganador</h2>
-      <p>Tres anuncios con pujas y CTR verdaderos inventados. Aplica un error multiplicativo a todos (escala común) o solo al anuncio B (error relativo) y mira ganador y precio por clic en segundo precio.</p>
+      <h2>2 · Halving: juntar rondas o no</h2>
+      <p>8 brazos, 3 rondas (8, 4 y 2 activos). El mejor tiene efecto 0, el segundo −1 y el resto −3. Un choque favorece al segundo en las dos primeras rondas. La simulación corre 3.000 réplicas en tu navegador.</p>
       <div class="controls">
-        <label for="c-g">Error común de todos: <b id="c-gv">×1,00</b>
-          <input type="range" id="c-g" min="0.5" max="1.5" step="0.05" value="1"></label>
-        <label for="c-b">Error solo de B: <b id="c-bv">×1,00</b>
-          <input type="range" id="c-b" min="0.7" max="1.4" step="0.02" value="1"></label>
+        <label for="h-n">Ruido por ronda: <b id="h-nv">1,0</b>
+          <input type="range" id="h-n" min="0.3" max="2" step="0.1" value="1"></label>
+        <label for="h-s">Choque en el segundo (s/Δ): <b id="h-sv">0,00</b>
+          <input type="range" id="h-s" min="0" max="1" step="0.05" value="0"></label>
       </div>
       <div class="tbl"><table>
-        <thead><tr><th>Anuncio</th><th class="num">Puja</th><th class="num">CTR verdadero</th><th class="num">CTR predicho</th><th class="num">eCPM predicho</th></tr></thead>
-        <tbody id="c-body"></tbody>
+        <thead><tr><th>Estimador</th><th class="num">Prob. de elegir el mejor</th></tr></thead>
+        <tbody id="h-body"></tbody>
       </table></div>
-      <div class="outcome" id="c-out"></div>
-      <p class="takeaway"><b>Idea:</b> el error común cambia el ECM pero no el ganador ni el precio; un error relativo de B mayor que el margen logarítmico del ganador lo hace ganar. Las identidades son las del paper; estos anuncios son inventados. El paper mide 4,11 % frente a 2,43 % de cambios de ganador entre calibradores con el mismo ECM.</p>
+      <div class="outcome" id="h-out"></div>
+      <p class="takeaway"><b>Idea:</b> juntar rondas gana precisión y solo pierde cuando el choque de un brazo es grande frente a su brecha con el mejor. La regla viene del paper; los efectos, el ruido y el choque son inventados. El paper mide el corte en s/Δ ≈ 0,57 con λ ≥ 2.</p>
     </div>
 
     <div class="ex">
       <span class="dummy-flag">DATOS INVENTADOS</span>
-      <h2>3 · Repartir cupones por ingreso o por uplift</h2>
-      <p>Ocho clientes con gasto sin cupón y con cupón inventados; cada cupón cuesta 10. Con el presupuesto elegido, compara dar cupones a quien más gasta con dárselos a quien más cambia por el cupón.</p>
+      <h2>3 · Reembolsos por respuesta o por uplift</h2>
+      <p>Ocho anunciantes con probabilidad de adoptar sin y con reembolso. Cada reembolso cuesta 1 si el anunciante adopta. Con k reembolsos, compara ordenar por μ1 (respuesta con incentivo) frente a ordenar por τ (uplift).</p>
       <div class="controls">
-        <label for="u-b">Presupuesto: <b id="u-bv">30</b>
-          <input type="range" id="u-b" min="10" max="80" step="10" value="30"></label>
+        <label for="r-k">Reembolsos a entregar: <b id="r-kv">3</b>
+          <input type="range" id="r-k" min="1" max="8" step="1" value="3"></label>
       </div>
       <div class="tbl"><table>
-        <thead><tr><th>Cliente</th><th class="num">Gasto sin cupón</th><th class="num">Gasto con cupón</th><th class="num">Uplift</th><th>Por ingreso</th><th>Por uplift</th></tr></thead>
-        <tbody id="u-body"></tbody>
+        <thead><tr><th>Anunciante</th><th class="num">μ0</th><th class="num">μ1</th><th class="num">τ</th><th>Por μ1</th><th>Por τ</th></tr></thead>
+        <tbody id="r-body"></tbody>
       </table></div>
-      <div class="outcome" id="u-out"></div>
-      <p class="takeaway"><b>Idea:</b> ordenar por ingreso observado gasta el presupuesto en clientes que comprarían igual; ordenar por uplift recupera el ingreso incremental. UADT lleva esta idea a decisiones repetidas; estos clientes son inventados. El paper reporta 6,97 % a 9,55 % más ingreso que el bosque causal según el dataset.</p>
+      <div class="outcome" id="r-out"></div>
+      <p class="takeaway"><b>Idea:</b> ordenar por respuesta con incentivo paga reembolsos a adoptantes naturales; ordenar por uplift compra adopciones incrementales. CUPA aprende τ directamente; estos anunciantes son inventados. El paper reporta AUUC de 0,1485 frente a 0,0627 del bosque causal en datos observacionales.</p>
     </div>
 
     <div class="ex">
       <span class="dummy-flag">DATOS INVENTADOS</span>
-      <h2>4 · Una audiencia sintética comprimida</h2>
-      <p>Intención de clic humana normal con media 50 y desvío 25. La audiencia sintética acierta la media pero comprime el desvío. La calibración marginal reescala con una muestra de n humanos, cuyo desvío estimado tiene error de muestreo.</p>
+      <h2>4 · Error diario, por bloques y acumulado</h2>
+      <p>Un cliente compra 50 el día 7 y 30 el día 19. La predicción acierta los montos pero corre las fechas. Mira cómo cambia el error según se mida por día, por bloques de L días o como LTV acumulado.</p>
       <div class="controls">
-        <label for="s-r">Cociente de desvíos sintético: <b id="s-rv">0,58</b>
-          <input type="range" id="s-r" min="0.3" max="1" step="0.02" value="0.58"></label>
-        <label for="s-n">Humanos para calibrar: <b id="s-nv">25</b>
-          <select id="s-n"><option>25</option><option>50</option><option>100</option><option>200</option><option>800</option></select></label>
+        <label for="l-s">Desplazamiento de fechas (días): <b id="l-sv">1</b>
+          <input type="range" id="l-s" min="0" max="6" step="1" value="1"></label>
+        <label for="l-l">Largo de bloque L: <b id="l-lv">3</b>
+          <select id="l-l"><option>1</option><option selected>3</option><option>7</option><option>10</option></select></label>
       </div>
       <div class="tbl"><table>
-        <thead><tr><th>Población</th><th class="num">Desvío</th><th class="num">% con intención ≥ 80</th></tr></thead>
-        <tbody id="s-body"></tbody>
+        <thead><tr><th>Medida</th><th class="num">Error absoluto</th></tr></thead>
+        <tbody id="l-body"></tbody>
       </table></div>
-      <div class="outcome" id="s-out"></div>
-      <p class="takeaway"><b>Idea:</b> con desvío comprimido, la cola de "muy interesados" desaparece aunque la media sea correcta; unas pocas decenas de humanos bastan para recuperar la dispersión. El paper mide un cociente de 0,579 y recuperación del 80 % de la dispersión con 25 humanos; la escala y los porcentajes de este juguete son inventados.</p>
+      <div class="outcome" id="l-out"></div>
+      <p class="takeaway"><b>Idea:</b> supervisar por bloques hace al objetivo insensible a corrimientos de fecha dentro del bloque, sin cambiar el LTV. El paper usa bloques de 3 días; las compras y fechas de este juguete son inventadas.</p>
     </div>
   </div>
 </section>
@@ -448,23 +447,23 @@ input[type=range]{accent-color:var(--accent);max-width:100%}
   show();
 
   const Q=[
-    {t:"conceptos",q:"En la contracción clásica, ¿qué pasa con la estimación de un A/B muy ruidoso (τ² grande)?",o:["Se usa tal cual","Se acerca más a la media de los cambios típicos","Se duplica","Se descarta siempre"],a:1,e:"Contexto previo de la pieza 1: el peso del A/B es σ²/(σ² + τ²); con mucho ruido, la predicción se acerca a μ."},
-    {t:"conceptos",q:"En una subasta de segundo precio con eCPM, ¿qué pasa si el modelo multiplica por 1,2 el CTR de todos los anuncios?",o:["Cambia el ganador","Sube el precio por clic","Empeora el ECM pero no cambian ni el ganador ni el precio por clic","Nada cambia, tampoco el ECM"],a:2,e:"Contexto previo de la pieza 2: un error común se cancela en los cocientes que usan el ranking y el precio."},
-    {t:"pron",q:"¿Qué mide la información del pronóstico ρ_A?",o:["Qué tan seguido acierta el signo","La fracción de la varianza del pronóstico que viene del efecto verdadero","El sesgo promedio del pronóstico","El ECM contra las estimaciones del A/B"],a:1,e:"[autores] ρ_A = α1²σ²/Var(F) = Corr(Δ, F)²; no cambia con el sesgo de nivel."},
-    {t:"pron",q:"¿Por qué un pronóstico que siempre dobla el efecto verdadero puede ser muy útil?",o:["Porque es insesgado","Porque se puede desesgar dividiendo por α1 y conserva toda la información","Porque acierta el signo la mitad de las veces","No es útil"],a:1,e:"[autores] El sesgo de escala se corrige con F^d = (F − α0)/α1; lo que importa es ρ_A."},
-    {t:"pron",q:"En Amazon, ¿qué efecto tuvo agregar 100 ejemplos de pruebas pasadas al contexto?",o:["Subió mucho ρ̂_A en ambos modelos","Subió ρ̂_A en 0,23 al modelo menor y casi nada al mayor","Bajó ρ̂_A","No se probó"],a:1,e:"[medido] Capacidad y ejemplos son casi sustitutos: +0,23 en el menor y +0,02 en el mayor."},
-    {t:"pron",q:"¿Qué dice el paper sobre acertar el signo del efecto?",o:["Los LLM aciertan 80 %","La coincidencia de signo es 50,6–51,5 %, como el azar, pero los pronósticos informan sobre los efectos grandes","No lo midió","Aciertan solo con ejemplos"],a:1,e:"[medido] La información está concentrada en los cambios de efecto grande; cerca de cero fallan."},
-    {t:"ctr",q:"Según la Proposición 1, ¿cuándo un competidor j le quita la subasta al ganador verdadero w?",o:["Cuando su CTR predicho es mayor","Cuando el error diferencial D_wj supera el margen logarítmico m_wj","Cuando el ECM supera 0,001","Solo si es el segundo"],a:1,e:"[autores] log(v̂_j/v̂_w) = D_wj − m_wj; cualquier competidor puede cruzar, no solo el segundo."},
-    {t:"ctr",q:"A ECM de 0,001 en la curva principal, ¿cómo le fue al PAV escalonado frente al B-spline monótono?",o:["Mejor en todo","Necesitó 5,07 frente a 0,38 millones de etiquetas y tuvo más cambios de ganador (4,11 % frente a 2,43 %)","Igual","Peor solo en etiquetas"],a:1,e:"[medido] Con el mismo error global, el calibrador escalonado distorsiona más los cocientes entre competidores."},
-    {t:"uplift",q:"¿Qué reemplaza UADT en el Decision Transformer original?",o:["El presupuesto por un costo fijo","El retorno observado por venir por el uplift por venir (ingreso incremental futuro)","La propensión por un bosque causal","Nada"],a:1,e:"[autores] El retorno observado mezcla el valor propio del cliente con la ganancia causada; el UTG se queda solo con la causada."},
-    {t:"uplift",q:"¿Por qué conviene leer con cautela las ganancias de UADT?",o:["Porque solo usa datos sintéticos","Porque toda la evaluación es fuera de línea y el ingreso contrafactual lo predice la misma familia de modelos","Porque pierde contra SACO","Porque no usa presupuesto"],a:1,e:"[inferencia] No hay prueba en línea ni simulador, ni desvíos; además, λ_c se elige con estimaciones sobre el test."},
-    {t:"synth",q:"¿Qué información de persona hizo que las respuestas sintéticas se parecieran a las de cada humano?",o:["La demografía","Atributos de comportamiento autorreportados (experiencia, herramientas, metas, intención previa)","Un relato generado por otro LLM","Atributos inferidos por el LLM"],a:1,e:"[medido] r pasa de 0,065 con demografía a 0,399 con comportamiento; inferidos por el LLM no mejoran y el relato no agrega."},
-    {t:"synth",q:"Aplicación: quieres usar un LLM para pretestear creatividades de adquisición. ¿Qué haces primero?",o:["Confiar en el promedio sintético","Pasarle atributos de comportamiento reales y calibrar dispersión con unas decenas de humanos y relaciones con unos 200","Generar relatos largos de cada persona","Usar solo demografía"],a:1,e:"Es la guía del paper: comportamiento real, 25 humanos para la dispersión, unos 200 para correlaciones, y validar en creatividades nuevas."}
+    {t:"conceptos",q:"¿Qué significa que una etiqueta de conversión esté censurada por la derecha?",o:["Que el clic es fraudulento","Que la conversión aún no se observa, pero puede llegar","Que el modelo la ignora","Que la conversión nunca ocurrirá"],a:1,e:"Contexto previo de la pieza 1: un clic sin conversión todavía no es un negativo definitivo; es como una cosecha inmadura en crédito."},
+    {t:"conceptos",q:"¿Qué distingue a un persuadible de un adoptante natural?",o:["El persuadible tiene μ0 alto","El persuadible adopta solo con incentivo (τ alto); el natural adopta igual (μ0 alto)","Son lo mismo","El natural tiene τ alto"],a:1,e:"Contexto previo de la pieza 3: dar el incentivo a un adoptante natural es costo sin ganancia incremental."},
+    {t:"ret",q:"Según la Proposición 1, ¿a qué modelo favorece la comparación de log loss con etiquetas visibles?",o:["Al de logits más altos sobre las conversiones pendientes","Al de logits más bajos sobre las conversiones pendientes","Al más calibrado","A ninguno en particular"],a:1,e:"[autores] El sesgo es −(1/n)·Σ sobre las pendientes de (logit q_B − logit q_A): gana el modelo más pesimista con quienes convertirán tarde."},
+    {t:"ret",q:"En Criteo con etiquetas a 7 días, ¿cuántas veces eligió mal la comparación directa frente a la regla de acuerdo?",o:["25,0 % frente a 2,5 %","2,5 % frente a 25,0 %","Igual","9,5 % frente a 0 %"],a:0,e:"[medido] 10 de 40 frente a 1 de 40, y ese único error de la regla fue un casi empate."},
+    {t:"ret",q:"¿Qué exige la regla de acuerdo para declarar ganador antes de la madurez?",o:["Que la log loss visible baje","Que IPCW e imputación con margen crucen la frontera con el mismo signo en el mismo momento","Esperar 30 días","Un A/B en línea"],a:1,e:"[autores] Es una lógica de intersección–unión: cada corrección falla en condiciones distintas, así que se pide que coincidan."},
+    {t:"shs",q:"¿Por qué el paper acepta estimadores sesgados durante la exploración?",o:["Porque el sesgo siempre es cero","Porque para elegir basta con ordenar bien, y el sesgo se cubre con un A/B final","Porque no hay A/B final","Porque usa Bayes"],a:1,e:"[autores] Lo que importa es que el mejor siga arriba; luego se confirma con un A/B convencional."},
+    {t:"shs",q:"¿Cuándo es peor juntar las observaciones de todas las rondas?",o:["Siempre","Cuando un choque propio de un brazo supera cerca de la mitad de su brecha con el mejor","Cuando hay pocos brazos","Nunca"],a:1,e:"[autores] El corte de peor caso es Δ·G/(G + 1), entre 0,55Δ y 0,59Δ; un arrastre común a todos los brazos no cambia el orden."},
+    {t:"shs",q:"En el estudio real, ¿qué pasó al re-aleatorizar diariamente?",o:["La muestra observada creció 2,6 veces pero el error estándar bajó solo unas 1,4 veces","El error bajó 2,6 veces","Nada cambió","La muestra bajó"],a:0,e:"[medido] Las observaciones unidad-día no son independientes: la ganancia es menor que la raíz de 2,6."},
+    {t:"cupa",q:"¿Para qué usa CUPA el LLM?",o:["Para servir predicciones en producción","Para generar perfiles contrafactuales offline que supervisen la cabeza de uplift","Para estimar la propensión","Para escribir los anuncios"],a:1,e:"[autores] El LLM responde con y sin reembolso; esas diferencias se vuelven preferencias por pares que se refinan con residuos AIPW. En producción no se usa."},
+    {t:"cupa",q:"¿Por qué hay que leer con cautela el salto de AUUC de CUPA?",o:["Porque usa pocos registros","Porque los datos industriales son observacionales y no se aclara el ajuste por propensión en la evaluación","Porque pierde en IHDP","Porque no usa LLM"],a:1,e:"[inferencia] Con asignación no aleatoria, las curvas de uplift sin ajuste pueden reflejar confusión; además los baselines quedan sospechosamente débiles."},
+    {t:"ltv",q:"¿Qué resuelve la generación por bloques (AVG) de LTV-GPT?",o:["La cola larga del monto","Que pequeños corrimientos de la fecha de compra dentro de un bloque no cambien el objetivo supervisado","El sesgo de selección","La falta de datos"],a:1,e:"[autores] Supervisar totales de bloques de L días hace al objetivo invariante a desplazamientos dentro del bloque."},
+    {t:"ltv",q:"Aplicación: quieres LTV a 7, 14 y 30 días por canal para fijar CPA. ¿Qué haces primero?",o:["Entrenar un Transformer con PPO","Un modelo en dos partes (compra y monto) y revisar que LTV(14) ≥ LTV(7) en cada cliente","Usar solo el promedio histórico","Tres regresiones MSE sin revisar"],a:1,e:"Es el baseline accesible del paper (ZILN y dos partes) y la propiedad que LTV-GPT garantiza: consistencia entre horizontes."}
   ];
-  const KEY="topicos-paid-media-2026-12-07";
+  const KEY="topicos-paid-media-2026-12-14";
   let ans={};
   try{ans=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){ans={}}
-  const names={conceptos:"Conceptos",pron:"Pronósticos de IA",ctr:"Calibración de CTR",uplift:"Uplift secuencial",synth:"Audiencias sintéticas"};
+  const names={conceptos:"Conceptos",ret:"Conversiones retrasadas",shs:"Halving switchback",cupa:"Uplift con LLM",ltv:"LTV generativo"};
   const box=document.getElementById("quiz");
   function save(){try{localStorage.setItem(KEY,JSON.stringify(ans))}catch(e){}}
   let filt="all";
@@ -502,74 +501,79 @@ input[type=range]{accent-color:var(--accent);max-width:100%}
   const pills=(el,arr)=>{el.innerHTML=arr.map(p=>'<span class="pill '+p[0]+'">'+esc(p[1])+'</span>').join("")};
   const fm=(x,d)=>(Math.abs(x)<0.5*Math.pow(10,-d)?0:x).toFixed(d).replace(".",",").replace("-","−");
 
-  // Ejemplo 1: información del pronóstico
-  const fd=document.getElementById("f-d"),fa=document.getElementById("f-a"),fb=document.getElementById("f-body"),fo=document.getElementById("f-out");
-  function fRender(){
-    const rD=+fd.value,rA=+fa.value,mu=0,s2=0.09,D=0.8,Fd=0.6;
-    document.getElementById("f-dv").textContent=fm(rD,2);document.getElementById("f-av").textContent=fm(rA,2);
-    const t2=s2*(1-rD)/rD;
-    const shrink=mu+(s2/(s2+t2))*(D-mu);
-    const blp=mu+(s2*(1-rA)*(D-mu)+t2*rA*(Fd-mu))/(t2+s2*(1-rA));
-    const wF=t2*rA/(t2+s2*(1-rA)), wD=s2*(1-rA)/(t2+s2*(1-rA));
-    const red=rA*t2/(s2*(1-rA)+t2);
-    const nA=rA>=0.999?Infinity:(rA/(1-rA))/(rD/(1-rD));
-    fb.innerHTML=[["Solo el A/B",D],["Contracción solo con el A/B",shrink],["A/B + pronóstico (BLP del paper)",blp]].map(r=>'<tr><td>'+r[0]+'</td><td class="num">'+fm(r[1],2)+' %</td></tr>').join("");
-    pills(fo,[["neu","Peso del A/B "+fm(wD,2)+" · del pronóstico "+fm(wF,2)],[red>0.15?"ok":"neu","ECM baja "+fm(red*100,0)+" % frente a la contracción"],[nA>=0.5?"ok":"neu","Equivale a +"+fm(nA*100,0)+" % de muestra"]]);
+  // Ejemplo 1: comparación temprana con conversiones retrasadas
+  const dk=document.getElementById("d-k"),dm=document.getElementById("d-m"),db=document.getElementById("d-body"),dout=document.getElementById("d-out");
+  function dRender(){
+    const k=+dk.value,m=+dm.value,truth=0.020,c=0.060;
+    document.getElementById("d-kv").textContent=k;document.getElementById("d-mv").textContent=m;
+    const F=1-Math.exp(-k/m);
+    const direct=truth-c*(1-F);
+    const ipcw=truth;
+    const pick=v=>v>0?"B (correcto)":"A (equivocado)";
+    db.innerHTML=[["Etiquetas maduras (verdad)",truth],["Directa con etiquetas visibles",direct],["IPCW con F bien estimada",ipcw]].map(r=>'<tr><td>'+r[0]+'</td><td class="num">'+(r[1]>=0?"+":"")+fm(r[1],3)+'</td><td>'+pick(r[1])+'</td></tr>').join("");
+    pills(dout,[["neu","Visible: "+fm(F*100,0)+" % de las conversiones"],[direct>0?"ok":"bad",direct>0?"La directa ya elige bien":"La directa rechaza al mejor modelo"]]);
   }
-  [fd,fa].forEach(x=>x.addEventListener("input",fRender));fRender();
+  [dk,dm].forEach(x=>x.addEventListener("input",dRender));dRender();
 
-  // Ejemplo 2: error relativo de CTR en la subasta
-  const cg=document.getElementById("c-g"),cbb=document.getElementById("c-b"),cb=document.getElementById("c-body"),co=document.getElementById("c-out");
-  const ADS=[{n:"A",b:2,p:0.10},{n:"B",b:3,p:0.06},{n:"C",b:1.5,p:0.09}];
-  function cpc(sc,bids,ctr){
-    const order=sc.map((v,i)=>i).sort((x,y)=>sc[y]-sc[x]);const w=order[0],r=order[1];
-    return {w:w,price:bids[r]*ctr[r]/ctr[w]};
+  // Ejemplo 2: sequential halving con y sin juntar rondas
+  const hn=document.getElementById("h-n"),hs=document.getElementById("h-s"),hb=document.getElementById("h-body"),ho=document.getElementById("h-out");
+  let seed=12345;
+  function rnd(){seed=(seed*1103515245+12345)%2147483648;return seed/2147483648;}
+  function gauss(){let u=0,v=0;while(u===0)u=rnd();v=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}
+  function hRender(){
+    const sig=+hn.value,s=+hs.value;
+    document.getElementById("h-nv").textContent=fm(sig,1);document.getElementById("h-sv").textContent=fm(s,2);
+    const mu=[0,-1,-3,-3,-3,-3,-3,-3];
+    const sizes=[1,2,4];
+    seed=12345;
+    let okP=0,okR=0;const N=3000;
+    for(let rep=0;rep<N;rep++){
+      for(const pool of [true,false]){
+        let act=[0,1,2,3,4,5,6,7];const sum=new Array(8).fill(0),cnt=new Array(8).fill(0);
+        for(let r=0;r<3;r++){
+          const n=sizes[r];const last={};
+          act.forEach(a=>{const shock=(a===1&&r<2)?s:0;const m=mu[a]+shock+sig*gauss()/Math.sqrt(n);last[a]=m;sum[a]+=m*n;cnt[a]+=n;});
+          const est=a=>pool?sum[a]/cnt[a]:last[a];
+          act=act.slice().sort((x,y)=>est(y)-est(x)).slice(0,Math.max(1,act.length/2));
+        }
+        if(act[0]===0){if(pool)okP++;else okR++;}
+      }
+    }
+    const pP=okP/N,pR=okR/N;
+    hb.innerHTML=[["Juntar todas las rondas",pP],["Solo la última ronda",pR]].map(r=>'<tr><td>'+r[0]+'</td><td class="num">'+fm(r[1]*100,1)+' %</td></tr>').join("");
+    pills(ho,[[pP>=pR?"ok":"bad",pP>=pR?"Juntar conviene":"Juntar pierde por el choque"],["neu","Diferencia: "+fm((pP-pR)*100,1)+" pp"]]);
   }
-  function cRender(){
-    const g=+cg.value,eb=+cbb.value;
-    document.getElementById("c-gv").textContent="×"+fm(g,2);document.getElementById("c-bv").textContent="×"+fm(eb,2);
-    const q=ADS.map((a,i)=>a.p*g*(i===1?eb:1));
-    const bids=ADS.map(a=>a.b),p=ADS.map(a=>a.p);
-    const tru=cpc(ADS.map(a=>a.b*a.p),bids,p);
-    const pre=cpc(ADS.map((a,i)=>a.b*q[i]),bids,q);
-    const truePrice=tru.price;
-    cb.innerHTML=ADS.map((a,i)=>'<tr><td>'+a.n+(i===pre.w?" ★":"")+'</td><td class="num">'+fm(a.b,2)+'</td><td class="num">'+fm(a.p,3)+'</td><td class="num">'+fm(q[i],3)+'</td><td class="num">'+fm(a.b*q[i],3)+'</td></tr>').join("");
-    const flip=pre.w!==tru.w;
-    const margin=Math.log((ADS[0].b*ADS[0].p)/(ADS[1].b*ADS[1].p));
-    pills(co,[[flip?"bad":"ok",flip?"Ganador cambiado: "+ADS[pre.w].n+" en vez de "+ADS[tru.w].n:"Ganador correcto: "+ADS[tru.w].n],["neu","CPC predicho "+fm(pre.price,3)+" · verdadero "+fm(truePrice,3)],["neu","D(A,B) = "+fm(Math.log(eb),3)+" frente a margen "+fm(margin,3)]]);
-  }
-  [cg,cbb].forEach(x=>x.addEventListener("input",cRender));cRender();
+  [hn,hs].forEach(x=>x.addEventListener("change",hRender));hRender();
 
-  // Ejemplo 3: cupones por ingreso o por uplift
-  const ub=document.getElementById("u-b"),ubody=document.getElementById("u-body"),uo=document.getElementById("u-out");
-  const CL=[["Ana",120,124],["Beto",95,97],["Caro",80,90],["Dani",60,62],["Eli",30,58],["Fede",25,50],["Gabi",20,41],["Hugo",10,14]];
-  function uRender(){
-    const B=+ub.value,k=Math.floor(B/10),cost=10;
-    document.getElementById("u-bv").textContent=B;
-    const idx=CL.map((c,i)=>i);
-    const byRev=idx.slice().sort((x,y)=>CL[y][1]-CL[x][1]).slice(0,k);
-    const byUp=idx.slice().sort((x,y)=>(CL[y][2]-CL[y][1])-(CL[x][2]-CL[x][1])).slice(0,k);
-    const inc=s=>s.reduce((a,i)=>a+CL[i][2]-CL[i][1],0);
-    ubody.innerHTML=CL.map((c,i)=>'<tr><td>'+c[0]+'</td><td class="num">'+c[1]+'</td><td class="num">'+c[2]+'</td><td class="num">'+(c[2]-c[1])+'</td><td>'+(byRev.includes(i)?"cupón":"—")+'</td><td>'+(byUp.includes(i)?"cupón":"—")+'</td></tr>').join("");
-    const iR=inc(byRev),iU=inc(byUp),spend=k*cost;
-    pills(uo,[[iR-spend>=0?"ok":"bad","Por ingreso: +"+iR+" incremental, neto "+(iR-spend)],[iU-spend>=0?"ok":"bad","Por uplift: +"+iU+" incremental, neto "+(iU-spend)],["neu","Gasto en cupones: "+spend]]);
+  // Ejemplo 3: reembolsos por respuesta o por uplift
+  const rk=document.getElementById("r-k"),rb=document.getElementById("r-body"),ro=document.getElementById("r-out");
+  const AD=[["Alfa",0.30,0.32],["Beta",0.25,0.28],["Gama",0.05,0.20],["Delta",0.22,0.23],["Épsilon",0.02,0.15],["Zeta",0.10,0.12],["Eta",0.03,0.12],["Theta",0.01,0.03]];
+  function rRender(){
+    const k=+rk.value;document.getElementById("r-kv").textContent=k;
+    const idx=AD.map((a,i)=>i);
+    const byR=idx.slice().sort((x,y)=>AD[y][2]-AD[x][2]).slice(0,k);
+    const byU=idx.slice().sort((x,y)=>(AD[y][2]-AD[y][1])-(AD[x][2]-AD[x][1])).slice(0,k);
+    const inc=s=>s.reduce((t,i)=>t+AD[i][2]-AD[i][1],0);
+    const cost=s=>s.reduce((t,i)=>t+AD[i][2],0);
+    rb.innerHTML=AD.map((a,i)=>'<tr><td>'+a[0]+'</td><td class="num">'+fm(a[1],2)+'</td><td class="num">'+fm(a[2],2)+'</td><td class="num">'+fm(a[2]-a[1],2)+'</td><td>'+(byR.includes(i)?"reembolso":"—")+'</td><td>'+(byU.includes(i)?"reembolso":"—")+'</td></tr>').join("");
+    pills(ro,[["neu","Por μ1: +"+fm(inc(byR),2)+" adopciones incrementales, costo esperado "+fm(cost(byR),2)],["ok","Por τ: +"+fm(inc(byU),2)+" adopciones incrementales, costo esperado "+fm(cost(byU),2)]]);
   }
-  ub.addEventListener("input",uRender);uRender();
+  rk.addEventListener("input",rRender);rRender();
 
-  // Ejemplo 4: audiencia sintética comprimida
-  const sr=document.getElementById("s-r"),sn=document.getElementById("s-n"),sb=document.getElementById("s-body"),so=document.getElementById("s-out");
-  function ncdf(z){const t=1/(1+0.2316419*Math.abs(z));const d=0.3989423*Math.exp(-z*z/2);const p=d*t*(0.3193815+t*(-0.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return z>0?1-p:p;}
-  function sRender(){
-    const r=+sr.value,n=+sn.value,mu=50,sd=25;
-    document.getElementById("s-rv").textContent=fm(r,2);document.getElementById("s-nv").textContent=n;
-    const sdS=sd*r;
-    const se=sd/Math.sqrt(2*(n-1));
-    const lo=sd-1.96*se,hi=sd+1.96*se;
-    const tail=s=>100*(1-ncdf((80-mu)/s));
-    sb.innerHTML=[["Humana",sd],["Sintética sin calibrar",sdS],["Calibrada, extremo bajo (IC 95 %)",lo],["Calibrada, extremo alto (IC 95 %)",hi]].map(x=>'<tr><td>'+x[0]+'</td><td class="num">'+fm(x[1],1)+'</td><td class="num">'+fm(tail(x[1]),1)+' %</td></tr>').join("");
-    pills(so,[[r>=0.9?"ok":"bad","Sin calibrar ve "+fm(tail(sdS),1)+" % frente a "+fm(tail(sd),1)+" % humano"],["neu","Error del desvío con n = "+n+": ±"+fm(1.96*se,1)]]);
+  // Ejemplo 4: error diario, por bloques y acumulado
+  const ls=document.getElementById("l-s"),ll=document.getElementById("l-l"),lb=document.getElementById("l-body"),lo=document.getElementById("l-out");
+  function lRender(){
+    const sh=+ls.value,L=+ll.value;
+    document.getElementById("l-sv").textContent=sh;document.getElementById("l-lv").textContent=L;
+    const T=30,y=new Array(T+1).fill(0),p=new Array(T+1).fill(0);
+    y[7]=50;y[19]=30;p[Math.min(T,7+sh)]+=50;p[Math.min(T,19+sh)]+=30;
+    let daily=0;for(let t=1;t<=T;t++)daily+=Math.abs(y[t]-p[t]);
+    let block=0;for(let b=1;b<=T;b+=L){let sy=0,sp=0;for(let t=b;t<Math.min(T+1,b+L);t++){sy+=y[t];sp+=p[t];}block+=Math.abs(sy-sp);}
+    const cum=H=>{let a=0,b=0;for(let t=1;t<=H;t++){a+=y[t];b+=p[t];}return Math.abs(a-b);};
+    lb.innerHTML=[["Suma de errores diarios",daily],["Suma de errores por bloques de "+L+" días",block],["LTV a 7 días",cum(7)],["LTV a 14 días",cum(14)],["LTV a 30 días",cum(30)]].map(r=>'<tr><td>'+r[0]+'</td><td class="num">'+r[1]+'</td></tr>').join("");
+    pills(lo,[[block<daily?"ok":"neu","Bloques reducen el castigo en "+(daily-block)],["neu","Error del LTV a 30 días: "+cum(30)]]);
   }
-  sr.addEventListener("input",sRender);sn.addEventListener("change",sRender);sRender();
+  ls.addEventListener("input",lRender);ll.addEventListener("change",lRender);lRender();
 })();
 </script>
 
