@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Tópicos Riesgo de Crédito</title>
+<meta name="claude:search" content="Boletín semanal en español sobre investigación en riesgo de crédito. Tiene tres pestañas: informe con fichas de papers y desplegables, quices con explicación y simulaciones interactivas con datos inventados. Color vino tinto sobre fondo claro u oscuro. También: newsletter, resumen de papers, credit risk digest.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -152,7 +153,7 @@ tr.best td{font-weight:600}
 <body>
 <header class="top">
   <div class="wrap">
-    <div class="brand">Tópicos Riesgo de Crédito<small>edición 15 dic 2026</small></div>
+    <div class="brand">Tópicos Riesgo de Crédito<small>edición 22 dic 2026</small></div>
     <nav class="tabs" aria-label="Secciones">
       <a href="#informe" data-view="informe">Informe</a>
       <a href="#quices" data-view="quices">Quices</a>
@@ -165,11 +166,11 @@ tr.best td{font-weight:600}
 
 <!-- ============ INFORME ============ -->
 <section data-panel="informe">
-  <span class="eyebrow">Edición 7 · 8 al 15 de diciembre de 2026</span>
-  <h1>Cupos que aguantan el cambio, PD que no se contradice y modelos que se gobiernan</h1>
-  <p class="lede">Cuatro piezas sobre decidir y vigilar: una política de cupos robusta al cambio de cartera, una PD a 6 meses construida como la de 3 meses más un incremento positivo, preguntas en lenguaje natural como variables de fraude de originación y un tablero calibrado con la historia de cada modelo antes de pedirle opinión a un LLM.</p>
-  <div class="meta"><span>10 listados y 14 consultas en arXiv</span><span>14 candidatos</span><span>4 textos completos</span><span>Las 4 piezas son v1 de la ventana</span></div>
-  <p class="method">Excluí las piezas y las de "En seguimiento" de las cinco ediciones anteriores (entre ellas arXiv 2612.07865, 2612.05081, 2612.04292, 2612.11676, 2612.04195, 2612.06331, 2612.06476 y 2612.04538). Revisé los listados de la última semana de q-fin.RM, q-fin.ST, q-fin.GN, q-fin.CP, q-fin.PM, stat.AP, stat.ML, econ.EM, econ.GN y cs.LG (esta semana cs.LG sí cargó; en total, 1.726 títulos), y corrí 14 consultas en la API de arXiv (<code>export.arxiv.org</code>) filtradas por fecha de envío entre el 7 y el 15 de diciembre (<i>credit</i>, <i>loan</i>, <i>lending</i>, <i>default</i>, <i>fraud</i>, <i>borrower</i>, <i>bank</i>, <i>mortgage</i>, <i>scorecard</i>, <i>IFRS</i>, <i>reject</i>, <i>delinquen</i>, <i>underwriting</i> y <i>money laundering</i>). Con la API verifiqué que las cuatro piezas elegidas son v1 enviadas dentro de la ventana. Revisé los feeds de working papers del BIS (1405 a 1407: desalineación de IA y disciplina de mercado, aranceles y tipo de cambio, inflación y hogares), FEDS y FEDS Notes de la Fed (requisitos de liquidez, tasa neutral, fondeo mayorista de los GSIB) y working papers del BCE (3316 a 3318): ninguno trata crédito minorista. El feed del BCBS no devolvió entradas. No revisé SSRN, NBER, la EBA, el Banco de Inglaterra ni el Banco de la República esta semana. Leí el abstract de 14 candidatos y el texto completo de 4: dos en HTML de arXiv y dos en PDF, porque no tenían versión HTML. Algunas cifras del HTML venían en fórmulas; las recuperé de su texto alternativo, y las que solo están en figuras no las reporto. Los tres repositorios de GitHub citados respondieron 403 desde mi entorno y no están verificados; los datos públicos que sugiero (Lending Club en Kaggle y Hillstrom en MineThatData) respondieron 200. Elegí 4 piezas.</p>
+  <span class="eyebrow">Edición 8 · 15 al 22 de diciembre de 2026</span>
+  <h1>A quién revisas, cuánto agrega la secuencia y qué esconde un PSI</h1>
+  <p class="lede">Semana floja en crédito de consumo: ningún paper nuevo de scoring, NIIF 9 o inferencia de rechazados pasó el filtro. Las cuatro piezas elegidas tratan de cambiar un modelo sin cambiar a quién revisas, del modelo de secuencias de Nubank, de por qué dos librerías dan PSI distintos y de cuándo un segmento necesita su propia PD.</p>
+  <div class="meta"><span>12 listados y 27 consultas en arXiv</span><span>13 candidatos</span><span>4 piezas leídas en PDF</span><span>3 de arXiv (v1) y 1 del Banco de Inglaterra</span></div>
+  <p class="method">Excluí las piezas ya cubiertas y las de "En seguimiento" de las ediciones anteriores. Revisé los listados de la última semana de q-fin.RM, q-fin.ST, q-fin.GN, q-fin.CP, q-fin.PM, stat.AP, stat.ML, stat.ME, econ.EM, econ.GN, cs.LG y cs.CE, y corrí 27 consultas por palabra en la API de arXiv (<code>export.arxiv.org</code>) filtradas por fecha de envío entre el 14 y el 22 de diciembre. Fue una semana floja en crédito de consumo: q-fin.RM tuvo 18 entradas y ninguna es de scoring, NIIF 9 o inferencia de rechazados. Dos piezas (01 y 03) se enviaron el lunes 14 y arXiv las anunció en el listado del 16; la edición anterior no las recogió. Revisé también los feeds de working papers del BIS, el BCE, el Banco de Inglaterra, NBER, FEDS y FEDS Notes, y los comunicados de la EBA. SSRN respondió 403; el feed del BCBS y las páginas del Banco de la República respondieron 404, así que no los revisé, y no revisé en detalle la Superintendencia Financiera. De 13 candidatos con abstract leído, elegí 4 y trabajé sobre su texto en PDF; de los apéndices solo revisé las partes que cito. Las cifras que solo aparecen en figuras no las reporto. GitHub respondió 403 desde mi entorno, así que el repositorio de la pieza 03 no está verificado; las páginas de datos públicos que enlazo respondieron 200.</p>
   <div class="legend">Cómo leer la evidencia:
     <span class="tag t-med">MEDIDO</span> resultado reportado
     <span class="tag t-aut">AUTORES</span> afirmación de los autores
@@ -180,156 +181,154 @@ tr.best td{font-weight:600}
   <div class="stack">
     <article class="piece">
       <div class="piece-head"><span class="rank">1</span>
-        <h2><a href="https://arxiv.org/abs/2612.14820" target="_blank" rel="noopener">Policy Learning under Distribution Shift with Infinite-Dimensional Policy Classes: An Application to Consumer Credit Allocation</a></h2>
-        <div class="byline">Cheuk Hang Leung, Yiyan Huang, Yijun Li y Qi Wu. arXiv v1, 9 dic 2026</div>
+        <h2><a href="https://arxiv.org/abs/2612.23208" target="_blank" rel="noopener">Global Fidelity Hides Queue Churn: Evaluating Compressed Tree Ensembles for Retrospective Fraud Review</a></h2>
+        <div class="byline">Zhaoyi Li, Chuhong Xu, Hang Xiao, Kainan Zhou, Lu Yi, Janet Sung y Gangzhen Qian. arXiv v1, 14 dic 2026</div>
       </div>
-      <div class="chips"><span class="chip topic">Cupos y política causal</span><span class="chip">Datos privados (BNPL)</span><span class="chip">Pruebas en GitHub</span></div>
-      <details class="more ctx"><summary>Contexto previo: aprender una política de cupos con datos históricos</summary><div class="body">
-<p><b>Qué es:</b> el aprendizaje de políticas fuera de línea (<i>offline policy learning</i>) busca una regla que asigne a cada cliente una acción (subir, mantener o bajar el cupo) para maximizar un resultado (utilidad neta de pérdidas), usando solo datos históricos en los que cada cliente recibió una sola acción. La robustez distribucional (<i>distributionally robust optimization</i>, DRO) evalúa esa regla no solo en la distribución histórica, sino en la peor distribución cercana.</p>
-<p><b>De qué se compone:</b> (1) las variables del cliente X; (2) la acción A, elegida por la política vieja con una probabilidad llamada propensión (<i>propensity score</i>); (3) el resultado Y, que solo se observa para la acción recibida; (4) la clase de políticas: desde reglas lineales hasta redes o árboles profundos; (5) el valor de la política, que se estima reponderando por el inverso de la propensión (<i>inverse propensity weighting</i>, IPW): se promedian los Y de los clientes cuya acción coincide con la que la política nueva habría elegido, con peso 1 / propensión; (6) en DRO, un radio η que define cuánto puede alejarse la distribución futura de la histórica.</p>
-<p><b>Cómo se ha trabajado:</b> el estimador de Horvitz–Thompson (1952) está detrás de IPW. En economía, la maximización empírica del bienestar (Kitagawa y Tetenov, 2018, <i>Econometrica</i>) y el aprendizaje de políticas con datos observacionales (Athey y Wager, 2021, <i>Econometrica</i>) dieron garantías para clases de políticas de complejidad fija. En aprendizaje automático, Swaminathan y Joachims (2015) formularon la minimización de riesgo contrafactual. En crédito, la práctica común es más simple: una matriz de cupo por banda de score y comportamiento, ajustada por comité, o un modelo de respuesta por acción.</p>
-<p><b>Dónde está la dificultad:</b> dos tensiones. Una clase de políticas pobre no distingue a los clientes que vale la pena tratar distinto; una muy rica sobreajusta, porque el valor estimado en entrenamiento es optimista. Y la cartera cambia: lo que fue rentable en el trimestre de entrenamiento puede no serlo cuando la política se despliega, uno o dos trimestres después.</p>
-<p><b>Ejemplo intuitivo (números ilustrativos):</b> 100 clientes recibieron +10 % de cupo y 100 no. Entre los que lo recibieron hay 5 con alto gasto que luego caen y generan una pérdida grande. En promedio, subir el cupo parece rentable. Una evaluación robusta pesa más esos 5 casos malos; una política un poco más rica los separa y les mantiene el cupo, sin quitárselo a los otros 95.</p>
-<p><b>Conexión:</b> el paper propone cómo elegir la complejidad de la política cuando el objetivo es robusto, y lo prueba en cupos de un servicio de "compra ahora, paga después". Para el lector, son cupos de renovación con inferencia causal.</p>
+      <div class="chips"><span class="chip topic">Fraude y cambio de modelo</span><span class="chip">Datos públicos</span><span class="chip">Laptop</span></div>
+      <details class="more ctx"><summary>Contexto previo: cambiar un modelo sin cambiar a quién revisas</summary><div class="body">
+<p><b>Qué es:</b> en fraude, el modelo puntúa todas las transacciones, pero los analistas solo revisan una fracción fija, por ejemplo el 1 % con mayor puntaje. Esa lista es la cola de revisión (<i>review queue</i>). La rotación de la cola (<i>queue churn</i>) es el porcentaje de casos que cambia cuando se reemplaza el modelo, aunque la capacidad siga igual.</p>
+<p><b>De qué se compone:</b> (1) un modelo de referencia o maestro (<i>teacher</i>); (2) un modelo nuevo, más pequeño o reentrenado; (3) la capacidad q, que fija cuántos casos caben; (4) la frontera de la cola, es decir, el puntaje del último caso que entra; (5) las métricas de comparación: acuerdo de etiquetas, AUC y captura de fraude (<i>recall</i>) en la cola.</p>
+<p><b>Cómo se ha trabajado:</b> la compresión de modelos reduce el costo de puntuar. Las vías comunes son truncar el <i>boosting</i> (quedarse con los primeros árboles), podar árboles, entrenar uno pequeño desde cero o destilar (<i>distillation</i>; Hinton, Vinyals y Dean, 2015): entrenar un modelo pequeño para imitar el puntaje del grande. El cambio se aprueba si el AUC casi no baja y las etiquetas coinciden. En crédito ocurre lo mismo al pasar de un scorecard campeón a un retador: se comparan Gini, KS y PSI del puntaje.</p>
+<p><b>Dónde está la dificultad:</b> el AUC promedia sobre todos los pares de buenos y malos, y la mayoría está lejos de la frontera. El acuerdo de etiquetas usa el corte de 0,5, que casi nunca coincide con el de la cola. Un modelo puede verse idéntico en ambas métricas y mandar a revisión a otras personas. Además, falta una referencia: reentrenar el mismo modelo con otra semilla ya mueve casos.</p>
+<p><b>Ejemplo intuitivo (números ilustrativos):</b> hay 10.000 solicitudes y se revisan 100. El modelo nuevo saca 30 de esas 100 y mete otras 30 que estaban en los puestos 101 a 140. Ninguna de las 60 cruza una probabilidad de 0,5, así que el acuerdo de etiquetas es 100 %. La cola, en cambio, cambió 30 %.</p>
+<p><b>Conexión:</b> el paper mide esa rotación con siete formas de comprimir un LightGBM. Para el lector, aplica a cualquier corte por capacidad: revisión manual, cobranza o aprobación.</p>
       </div></details>
-      <dl class="facts"><div><dt>Qué cambia</dt><dd>Propone PDRP: valor de política en el peor caso dentro de un conjunto de divergencia de Kullback–Leibler, estimado con IPW autonormalizado, sobre una secuencia de redes cada vez más anchas (<i>sieves</i>), y elige el ancho con un puntaje de validación castigado por complejidad. Demuestra una cota de oráculo y consistencia.</dd></div><div><dt>Por qué importa</dt><dd>Da una receta para aprender cupos personalizados que no se desplomen cuando la cartera cambia entre el entrenamiento y el despliegue.</dd></div><div><dt>Evidencia y limitaciones</dt><dd><span class="tag t-med">MEDIDO</span> En unos 70.000 clientes de una plataforma china, entrenando una vez, PDRP promedia 0,4820 de valor estimado (escala 0 a 1) en tres trimestres de despliegue, frente a 0,4525 del mejor rival (+6,54 %). <span class="tag t-med">MEDIDO</span> La política robusta pierde 9,24 % de valor entre el primer y el tercer trimestre; una lineal no robusta, 29,42 %. <span class="tag t-inf">INFERENCIA</span> Todo se mide con IPW y propensiones estimadas, no con despliegues reales.</dd></div><div><dt>Experimento sugerido</dt><dd>En Hillstrom (asignación aleatoria, propensión conocida de 1/3), aprende qué campaña enviar con árboles de profundidad 1 a 4, con objetivo nominal y con objetivo KL robusto, y elige la profundidad con castigo C·√(k/N). Baseline: IPW nominal con validación simple. Métrica: valor IPW en una muestra de prueba reponderada para simular cambio de cartera.</dd></div></dl>
-      <div class="res"><b>Código y datos:</b> Pruebas en <a href="https://github.com/lyjsilence/Robust-credit-allocation" target="_blank" rel="noopener">https://github.com/lyjsilence/Robust-credit-allocation</a> (403 desde mi entorno; no verificado). Datos privados. Hillstrom: <a href="https://blog.minethatdata.com/2008/03/minethatdata-e-mail-analytics-and-data.html" target="_blank" rel="noopener">https://blog.minethatdata.com/2008/03/minethatdata-e-mail-analytics-and-data.html</a> (respondió 200).</div>
-      <section class="aplica" aria-label="Cómo lo aplicas tú"><h4>Cómo lo aplicas tú <span class="ver">Probar en el lab</span></h4><p>Conecta cupos con lo que estás aprendiendo de causalidad, pero necesitas datos con acciones variadas y propensiones creíbles.</p><ul><li><b>Lo que ya sabes que te sirve:</b> gestión de cupos en renovación, P&amp;L de cartera y rentabilidad por cliente, pricing, validación fuera de tiempo y monitoreo de cambio de cartera con PSI. En <code>credit-risk-agent-lab</code> ya decides por utilidad esperada y tienes un análisis causal y un módulo de monto óptimo.</li><li><b>Lo nuevo para ti:</b> la evaluación de políticas con IPW, la forma dual del peor caso KL (una sola variable α que se optimiza) y la selección de complejidad con castigo. Está en lo que estás aprendiendo (inferencia causal aplicada y uplift); la parte de IPW y del dual sale en una tarde, y las pruebas de la cota no hacen falta para usarlo <span class="tag t-inf">INFERENCIA</span>.</li><li><b>Dónde lo aplicas:</b><ul><li>En tu trabajo: en aumentos y reducciones de cupo de clientes vigentes, siempre que haya variación histórica en la acción (pilotos, campañas o reglas que cambiaron) y puedas estimar la propensión. Sin esa variación, IPW no identifica nada <span class="tag t-inf">INFERENCIA</span>.</li><li>En tus repos: en <code>growth-marketing-agent</code> tienes Hillstrom, un experimento con propensión conocida, ideal para probar el método antes de crédito; en <code>credit-risk-agent-lab</code>, el módulo de monto óptimo es el candidato natural, aunque Lending Club no tiene variación aleatoria de monto.</li></ul></li><li><b>Primer paso (≤ 2 horas):</b> en Hillstrom, calcula el valor IPW de tres políticas simples (siempre email de hombres, siempre de mujeres, según el historial de compra) y su valor robusto con el dual KL para η = 0,05, 0,1 y 0,2; mira si el orden entre políticas cambia al pasar al peor caso.</li></ul></section>
+      <dl class="facts"><div><dt>Qué cambia</dt><dd>Propone reportar la fidelidad de cola (<i>queue fidelity</i>, QF): la fracción de la cola original que se conserva a capacidad fija. Compara siete estrategias de compresión y agrega una referencia que casi nadie mide: cuánto rota la cola al reentrenar el modelo completo con otra semilla.</dd></div><div><dt>Por qué importa</dt><dd>Cada cambio de modelo altera a quién se revisa, y ni el AUC ni el acuerdo de etiquetas lo muestran. La QF no necesita etiquetas y cuesta un ordenamiento.</dd></div><div><dt>Evidencia y limitaciones</dt><dd><span class="tag t-med">MEDIDO</span> En tarjetas, truncar a 10 árboles conserva 99,9 % de las etiquetas y pierde 0,004 de AUC, pero solo queda 51,5 % de la cola. <span class="tag t-med">MEDIDO</span> Sin comprimir, otra semilla cambia cerca de 3 % de la cola en comercio electrónico y 13 % en tarjetas. <span class="tag t-aut">AUTORES</span> La selección con QF es exploratoria. <span class="tag t-inf">INFERENCIA</span> Rotar no siempre daña: en tarjetas la captura de fraude no cambió con truncación.</dd></div><div><dt>Experimento sugerido</dt><dd>En IEEE-CIS, LightGBM de 1.000 árboles contra truncado y destilado a 100, más cinco semillas. Baseline: elegir por AUC. Métrica: QF al 1 % y captura de fraude, comparadas con el rango entre semillas.</dd></div></dl>
+      <div class="res"><b>Código y datos:</b> El paper menciona un paquete público de reproducción, pero no encontré su enlace en el texto. Datos: <a href="https://www.kaggle.com/c/ieee-fraud-detection" target="_blank" rel="noopener">IEEE-CIS en Kaggle</a> y <a href="https://www.openml.org/d/1597" target="_blank" rel="noopener">OpenML 1597</a> (ambos respondieron 200).</div>
+      <section class="aplica" aria-label="Cómo lo aplicas tú"><h4>Cómo lo aplicas tú <span class="ver">Adoptar ya</span></h4><p>Es una métrica de tres líneas, sin etiquetas, que cubre un hueco real en la aprobación de cambios de modelo.</p><ul><li><b>Lo que ya sabes que te sirve:</b> cortes de aprobación, monitoreo con PSI, LightGBM, AUC, KS, validación fuera de tiempo y fraude de originación. Ya sabes que el PSI del puntaje compara distribuciones; la QF responde otra cosa: si son las mismas personas.</li><li><b>Lo nuevo para ti:</b> medir la rotación en el corte y tener la referencia entre semillas. La destilación de árboles también es nueva, aunque aquí es solo una regresión de LightGBM sobre el margen del modelo grande; se aprende en una hora <span class="tag t-inf">INFERENCIA</span>.</li><li><b>Dónde lo aplicas:</b><ul><li>En tu trabajo: en cada cambio de campeón a retador, en originación, renovación o fraude, agrega una línea al documento de validación con el porcentaje de decisiones que cambia en el corte y cuánto cambiaría solo por reentrenar <span class="tag t-inf">INFERENCIA</span>.</li><li>En tus repos: en <code>credit-risk-agent-lab</code> comparaste 6 modelos y el campeón es un LightGBM recalibrado; mide qué parte de los aprobados cambia entre el campeón y el segundo.</li></ul></li><li><b>Primer paso (≤ 2 horas):</b> reentrena el campeón del lab con cinco semillas, fija el corte de aprobación actual y calcula el solapamiento de aprobados entre cada par. Ese rango será tu referencia para juzgar al próximo retador.</li></ul></section>
       <details class="more"><summary>Resumen ampliado en español</summary><div class="body">
-<p>Leí el texto completo en HTML de arXiv, con los apéndices D y E. Las pruebas están en GitHub y no las revisé.</p>
-<p><b>Problema y motivación.</b> <span class="tag t-aut">AUTORES</span> Las plataformas usan el cupo como palanca para estimular gasto controlando el <i>default</i>. Las políticas aprendidas con historia sufren cambios de distribución (<i>distribution shift</i>): cambio en las variables de los clientes (<i>covariate shift</i>) o en la relación entre variables y resultado (<i>concept drift</i>). Además, no se sabe de antemano qué tan compleja debe ser la regla: una simple pierde distinciones valiosas y una muy flexible es inestable con datos finitos. La pregunta: ¿cómo elegir la complejidad cuando el objetivo es robusto?</p>
+<p>Leí el texto completo en PDF.</p>
+<p><b>Problema y motivación.</b> <span class="tag t-aut">AUTORES</span> Comprimir un <i>boosting</i> abarata la puntuación, pero no aumenta cuántos casos puede revisar un analista. Se suele validar con acuerdo de etiquetas o AUC, y ninguna de las dos mide si cambian los casos enviados a revisión. La pregunta: ¿qué casos sobreviven cuando el cómputo y la revisión son limitados?</p>
 <p><b>Conceptos clave.</b></p>
-<ul><li>Conjunto de ambigüedad KL (<i>KL ambiguity set</i>): distribuciones a divergencia de Kullback–Leibler menor o igual que η de la histórica; incluye cambios de covariables y de concepto.</li><li>Dual del peor caso: V(π) = máximo sobre α ≥ 0 de { −α · ln E[exp(−Y(π(X)) / α)] − α·η }. En palabras: una media exponencial que pesa más los resultados malos, menos un castigo por el radio.</li><li>Tamiz (<i>sieve</i>): secuencia anidada de clases de políticas cada vez más ricas; aquí, redes de dos capas con ancho k.</li><li>IPW autonormalizado (<i>self-normalized IPW</i>): IPW dividido entre la suma de los pesos, más estable.</li><li>Desacuerdo de políticas: probabilidad de que la política aprendida elija otra acción que la óptima robusta.</li></ul>
-<p><b>Datos.</b> Unos 70.000 clientes de una plataforma de comercio electrónico china con crédito "compra ahora, paga después", durante dos años divididos en siete trimestres. Acción: cinco niveles de ajuste de cupo (−10 %, −5 %, sin cambio, +5 % y +10 %). Resultado: utilidad por cliente (ganancia por gasto menos pérdidas por <i>default</i>), reescalada a [0, 1]. Variables: demografía, navegación, compras y crédito (uso de cuotas, pagos, devoluciones y tasas). Datos privados.</p>
+<ul><li>Fidelidad de cola (<i>queue fidelity</i>, QF): casos compartidos entre las dos colas, dividido por el tamaño de la cola. QF de 1 significa la misma cola.</li><li>Truncación (<i>truncation</i>): conservar los primeros k árboles.</li><li>Destilación (<i>plain distillation</i>): un modelo de k árboles que ajusta el margen del maestro. La variante QWD pesa más las filas cercanas a la cola.</li><li>CLEaVER: poda y reponderación de árboles guiada por una métrica de ranking; los autores la reimplementan con NDCG y con QF.</li><li>No inferioridad (<i>non-inferiority</i>): mostrar que la pérdida, con su intervalo, no supera un margen fijado.</li></ul>
+<p><b>Datos.</b> Dos bases públicas. IEEE-CIS: 590.540 transacciones de comercio electrónico en 182 días, 3,50 % de fraude y 391 variables. ULB: 284.807 transacciones de tarjeta en dos días, 0,173 % de fraude. Particiones cronológicas y un segundo origen temporal que se traslapa con el primero.</p>
 <p><b>Método paso a paso.</b></p>
-<ol><li>Estima la propensión de cada acción con la muestra de entrenamiento y la recorta por debajo en 0,01.</li><li>Para cada ancho k, aprende una política maximizando el valor robusto: alterna gradiente sobre la red (con relajación Gumbel–Softmax de la acción) y optimización de α.</li><li>Evalúa cada candidata en validación y resta un castigo C·√(k/N); elige la de mayor puntaje.</li><li>Teoría: una cota que separa errores de aproximación, estimación, propensión, optimización y selección, y condiciones de consistencia.</li><li>Simulaciones: 4 variables uniformes, acción binaria aleatoria, 5.000 observaciones para aprender y 2.500 de prueba, 100 réplicas y 64 anchos (2 a 128).</li><li>Caso real: el radio η se busca en los trimestres 2 y 3; la política inicial se entrena con el trimestre 3 y se despliega en los trimestres 5 a 7 (entrenar una vez) o se reentrena cada trimestre con un trimestre de rezago. El valor de prueba se estima con IPW.</li></ol>
-<p><b>Resultados.</b></p>
-<div class="tbl"><table><thead><tr><th>Método</th><th>T5</th><th>T6</th><th>T7</th><th>Promedio (entrenar una vez)</th><th>Promedio (reentrenar)</th></tr></thead><tbody><tr><td>EWM (lineal, no robusto)</td><td>0,4729</td><td>0,4116</td><td>0,3338</td><td>0,4061</td><td>0,4147</td></tr><tr><td>SNIPS (lineal, robusto)</td><td>0,4750</td><td>0,4514</td><td>0,4309</td><td>0,4525</td><td>0,4517</td></tr><tr><td>CTPL (no lineal, no robusto)</td><td>0,4762</td><td>0,4123</td><td>0,3324</td><td>0,4070</td><td>0,4340</td></tr><tr><td>PDRP</td><td>0,5054</td><td>0,4819</td><td>0,4587</td><td>0,4820</td><td>0,4833</td></tr></tbody></table></div>
-<ul><li><span class="tag t-med">MEDIDO</span> Mejora frente a SNIPS: 6,54 % entrenando una vez y 6,99 % reentrenando. Caída del T5 al T7 entrenando una vez: EWM 29,42 %, CTPL 30,21 %, SNIPS 9,29 % y PDRP 9,24 %. Medias sobre 100 semillas de entrenamiento.</li><li><span class="tag t-med">MEDIDO</span> Ablación (entrenar una vez): con objetivo nominal, ancho fijo 32, validación simple y castigo dan 0,4134, 0,4242 y 0,4324; con objetivo robusto, 0,4437, 0,4621 y 0,4820. Robusto frente a nominal con castigo: +11,47 % (+7,11 % reentrenando).</li><li><span class="tag t-med">MEDIDO</span> Simulación: el ancho mediano elegido por PDRP crece con la complejidad real (4, 8 y 27); la validación simple elige 24, 12 y 81. Bajo el mayor cambio de concepto, la política no robusta pasa de 0,8285 a 0,4299.</li><li><span class="tag t-med">MEDIDO</span> En el peor caso, la probabilidad de los puntos de desacuerdo sube de 12,4 % a 22,3 %: por eso una política más rica vale más bajo el objetivo robusto.</li><li><span class="tag t-med">MEDIDO</span> Cambio de cartera: 12 de 20 comparaciones entre meses consecutivos superan la referencia de remuestreo, y los cambios no siguen una dirección constante.</li></ul>
-<p><b>Robustez y limitaciones.</b> <span class="tag t-aut">AUTORES</span> El diagnóstico de cambio solo mide covariables, no el cambio de concepto, y no demuestra por sí solo que la política se deteriore. <span class="tag t-inf">INFERENCIA</span> El valor de prueba es una estimación IPW con propensiones estimadas, no el resultado de desplegar la política; si la asignación histórica dependió de algo no observado, el sesgo no se corrige. La dispersión reportada solo refleja semillas de entrenamiento, no la incertidumbre de la muestra de prueba. Un 6,5 % en una escala reescalada no se traduce directamente a dinero.</p>
-<p><b>Aporte frente a trabajos previos.</b> Frente a EWM y al aprendizaje de políticas con complejidad fija, y frente a los trabajos robustos con clases lineales (Si et al., 2023), combina robustez KL con selección de complejidad y muestra que la incertidumbre distribucional aumenta el valor de la flexibilidad.</p>
-<p><b>Cómo aplicarlo.</b> Evalúa tus políticas de cupo en el peor caso, no solo en promedio, y castiga la complejidad al elegir entre reglas.</p>
-<p><b>Glosario breve.</b> Propensión: probabilidad de recibir la acción. IPW: reponderar por 1 / propensión. KL: medida de distancia entre distribuciones. Tamiz: clases de políticas anidadas. Peor caso: la distribución cercana más desfavorable.</p>
-<p><b>Frase para recordar:</b> la regla de cupos que vale es la que sigue siendo rentable cuando la cartera cambia.</p>
+<ol><li>Maestro: LightGBM de 1.000 árboles, 31 hojas y tasa de aprendizaje 0,02.</li><li>Siete estrategias con 10 a 400 árboles y tres semillas en las que son aleatorias.</li><li>Capacidad principal: 1 % en IEEE-CIS y 0,5 % en ULB.</li><li>Nueve maestros adicionales que solo cambian la semilla, como referencia.</li><li>Intervalos por remuestreo de bloques de tiempo y latencia en un portátil.</li><li>Análisis exploratorio: elegir modelo por captura de fraude o AUC, frente a elegir por QF entre los que no pierden más de un punto de captura.</li></ol>
+<p><b>Resultados.</b> QF en la prueba del primer origen (en %):</p>
+<div class="tbl"><table><thead><tr><th>Modelo</th><th>IEEE-CIS, 25 árboles</th><th>IEEE-CIS, 100</th><th>IEEE-CIS, 400</th><th>ULB, 100</th><th>ULB, 400</th></tr></thead><tbody><tr><td>Truncación</td><td class="num">84,0</td><td class="num">89,4</td><td class="num">95,7</td><td class="num">76,5</td><td class="num">90,8</td></tr><tr><td>Destilación simple</td><td class="num">85,7</td><td class="num">89,8</td><td class="num">90,7</td><td class="num">79,5</td><td class="num">82,7</td></tr><tr><td>Destilación ponderada (QWD)</td><td class="num">88,2</td><td class="num">90,7</td><td class="num">92,6</td><td class="num">75,4</td><td class="num">82,0</td></tr><tr><td>Selección por AUC</td><td class="num">73,6</td><td class="num">80,8</td><td class="num">92,6</td><td class="num">67,0</td><td class="num">64,8</td></tr><tr><td>Maestro con otra semilla</td><td class="num">96,8</td><td class="num">96,8</td><td class="num">96,8</td><td class="num">87,1</td><td class="num">87,1</td></tr></tbody></table></div>
+<ul><li><span class="tag t-med">MEDIDO</span> La última fila siempre tiene 1.000 árboles. El rango entre semillas es 2,8–3,6 % de rotación en IEEE-CIS y 11,2–14,8 % en ULB.</li><li><span class="tag t-med">MEDIDO</span> En ULB la cola del 0,5 % termina en una probabilidad de 0,0005, muy lejos del 0,5 que usa el acuerdo de etiquetas.</li><li><span class="tag t-med">MEDIDO</span> Los casos que salen estaban cerca de la frontera: su puesto mediano es 0,72 a 0,91 del tamaño de la cola.</li><li><span class="tag t-med">MEDIDO</span> En IEEE-CIS, truncar a 100 árboles cuesta 0,9 puntos de captura de fraude (intervalo de 0,5 a 1,5) con capacidad de 1 %, y 6,2 puntos con capacidad de 5 %.</li><li><span class="tag t-med">MEDIDO</span> Un modelo de 25 árboles baja la latencia p99 de 117–130 a 2,0–3,4 microsegundos.</li><li><span class="tag t-med">MEDIDO</span> Elegir con QF cambió el modelo en 39 de 48 comparaciones; la QF posterior subió de forma significativa en 22. La no inferioridad en captura se cumplió en 17 de 17 cambios de IEEE-CIS y solo en 7 de 22 de ULB.</li></ul>
+<p><b>Robustez y limitaciones.</b> <span class="tag t-aut">AUTORES</span> Una sola configuración de maestro; ULB tiene 94 y 38 fraudes en las pruebas, así que un caso mueve la captura entre 1,1 y 2,6 puntos; los orígenes se traslapan; los intervalos no corrigen por comparaciones múltiples; las ventanas de prueba ya se habían inspeccionado. <span class="tag t-inf">INFERENCIA</span> La cola se forma con ventanas completas (62 días en IEEE-CIS), no por día; en la vista diaria la rotación es mayor (23 % promedio con 25 árboles truncados). Además, la QF trata igual perder un fraude que cambiar un legítimo por otro.</p>
+<p><b>Aporte frente a trabajos previos.</b> El solapamiento top-k y la rotación predictiva (<i>predictive churn</i>) ya existían. Lo nuevo es aplicarlos a la compresión de modelos de fraude, con costo medido y referencia entre semillas.</p>
+<p><b>Cómo aplicarlo.</b> Reporta juntas cuatro cosas al cambiar de modelo: casos conservados, captura, costo y rotación entre semillas.</p>
+<p><b>Glosario breve.</b> Maestro: modelo grande de referencia. QF: parte de la cola que se conserva. Frontera: puntaje del último caso que entra. Captura (<i>recall</i>): fraudes que quedan en la cola. p99: latencia que solo supera el 1 % de las llamadas.</p>
+<p><b>Frase para recordar:</b> dos modelos con el mismo AUC pueden mandarte a revisar a personas distintas.</p>
       </div></details>
     </article>
     <article class="piece">
       <div class="piece-head"><span class="rank">2</span>
-        <h2><a href="https://arxiv.org/abs/2612.19173" target="_blank" rel="noopener">HardMonotonicRiskNet: A Cross-Horizon Monotonically Constrained Expert System for Credit Risk Assessment</a></h2>
-        <div class="byline">Shuguang Xing (Renmin University of China). arXiv v1, 9 dic 2026</div>
+        <h2><a href="https://arxiv.org/abs/2612.30145" target="_blank" rel="noopener">NuFormer 2.0: The next generation of finance foundation models</a></h2>
+        <div class="byline">Nubank (autoría colectiva). arXiv v1, 18 dic 2026</div>
       </div>
-      <div class="chips"><span class="chip topic">PD a varios horizontes</span><span class="chip">Lending Club y base privada</span><span class="chip">Con repositorio</span></div>
-      <details class="more ctx"><summary>Contexto previo: PD a varios horizontes y coherencia entre ellos</summary><div class="body">
-<p><b>Qué es:</b> muchas carteras de consumo miden el <i>default</i> en dos o más ventanas desde el desembolso, por ejemplo la mora 30+ en los primeros 3 meses en libros (<i>month on book</i>, MOB3) y en los primeros 6 (MOB6). Como la ventana corta está dentro de la larga, la probabilidad acumulada a 6 meses nunca puede ser menor que la de 3 meses. A eso se le llama monotonía entre horizontes.</p>
-<p><b>De qué se compone:</b> (1) las etiquetas anidadas: quien cae en MOB3 también está caído en MOB6; (2) un modelo por horizonte o un modelo conjunto; (3) la tasa de violación: el porcentaje de clientes con PD a 3 meses mayor que la PD a 6; (4) las métricas de siempre: AUC, KS y pérdida logarítmica (<i>log loss</i>) por horizonte.</p>
-<p><b>Cómo se ha trabajado:</b> en la práctica, con dos modelos independientes, uno por ventana. En la academia, con modelos de riesgo en tiempo discreto (<i>discrete-time hazard</i>), donde la probabilidad acumulada es 1 − Π(1 − h_t) y por construcción es monótona; en crédito, Shumway (2001) popularizó el modelo de riesgo en tiempo discreto con una logística por periodo. Más tarde llegaron las redes multitarea (<i>multi-task learning</i>), que comparten representación entre horizontes, y las correcciones posteriores, como recortar o aplicar regresión isotónica.</p>
-<p><b>Dónde está la dificultad:</b> dos modelos independientes pueden contradecirse en una parte de la cartera, y eso confunde precios, cupos y provisiones. Los castigos suaves en la pérdida reducen las violaciones en entrenamiento pero no garantizan cero fuera de muestra. El modelo de riesgo en tiempo discreto exige etiquetas en todos los periodos intermedios, y la multiplicación propaga errores tempranos.</p>
-<p><b>Ejemplo intuitivo (números ilustrativos):</b> un cliente tiene PD a 3 meses de 4 % según un modelo y PD a 6 meses de 3,5 % según otro. Si el precio se fija con la PD a 6 meses y la provisión inicial con la de 3, el mismo cliente parece más riesgoso a corto plazo que a largo plazo. Un modelo que escriba la PD a 6 meses como "la de 3 meses más un incremento positivo" nunca produce ese caso.</p>
-<p><b>Conexión:</b> el paper construye la PD a 6 meses como la de 3 meses más un incremento siempre positivo en la escala logit, dentro de una red para datos tabulares. Para el lector, es la base de la PD de vida completa que está aprendiendo.</p>
+      <div class="chips"><span class="chip topic">Secuencias y scoring</span><span class="chip">Brasil, México y Colombia</span><span class="chip">Datos privados</span></div>
+      <details class="more ctx"><summary>Contexto previo: de variables agregadas a secuencias de eventos</summary><div class="body">
+<p><b>Qué es:</b> un modelo fundacional financiero (<i>financial foundation model</i>) es una red grande que se preentrena con historias de eventos de muchos clientes (compras, pagos, transferencias, moras) y luego se usa para varias predicciones. Es la misma receta de los modelos de lenguaje, con eventos en lugar de palabras.</p>
+<p><b>De qué se compone:</b> (1) un lenguaje de eventos, que convierte cada registro en fichas (<i>tokens</i>): tipo, rango de monto, antigüedad y texto del comercio; (2) el preentrenamiento, que aprende a predecir la siguiente ficha sin etiquetas de mora; (3) el ajuste fino (<i>fine-tuning</i>) con el <i>default</i> observado; (4) la salida, que puede ser un puntaje o un vector de representación (<i>embedding</i>); (5) la fusión con las variables tabulares de siempre.</p>
+<p><b>Cómo se ha trabajado:</b> el estándar en crédito es la ingeniería de variables: agregados por ventana (pagos atrasados en 6 meses, uso del cupo en 3) que entran a una logística o a un <i>boosting</i>. Funciona muy bien, es auditable y barato. Los modelos de secuencia para transacciones aparecieron con variantes como TabBERT y CoLES. La edición del 17 de noviembre cubrió un estudio que mide cuánto agregan esos modelos al <i>boosting</i> cuando la comparación es pareada.</p>
+<p><b>Dónde está la dificultad:</b> los agregados pierden el orden y el ritmo de los eventos, y alguien tiene que inventarlos. Las redes, en cambio, piden muchos datos y cómputo, cuestan más por cliente puntuado y son difíciles de explicar. Y falta evidencia pública: casi todo lo publicado viene de la empresa que construyó el modelo, con datos privados, y el tamaño de la mejora depende de contra qué se compara.</p>
+<p><b>Ejemplo intuitivo (números ilustrativos):</b> dos clientes tienen "2 atrasos en 6 meses". Uno se atrasó hace cinco meses y desde entonces paga antes; el otro se atrasó las dos últimas veces y acaba de refinanciar. El agregado los iguala. La secuencia los separa, salvo que alguien ya haya creado una variable de tendencia.</p>
+<p><b>Conexión:</b> el paper reporta la segunda generación del modelo de Nubank, con resultados en Brasil, México y Colombia. Para el lector, es una referencia directa de su mercado y de su tipo de producto.</p>
       </div></details>
-      <dl class="facts"><div><dt>Qué cambia</dt><dd>Propone una red de tres ramas (riesgo común, de corto y de largo plazo), con codificación lineal por tramos de cada variable y una salida aditiva: logit a 6 meses = logit a 3 meses + softplus(δ), lo que garantiza cero violaciones en cualquier entrada.</dd></div><div><dt>Por qué importa</dt><dd>Resuelve con una línea de diseño un problema real de dos modelos independientes: PD de corto plazo mayor que la de largo plazo para el mismo cliente.</dd></div><div><dt>Evidencia y limitaciones</dt><dd><span class="tag t-med">MEDIDO</span> En la base privada (299.998 créditos), dos LightGBM independientes tienen 7,15 % de violaciones; la red, 0 %, con AUC de 0,8593 y 0,7882 frente a 0,8572 y 0,7852. <span class="tag t-med">MEDIDO</span> En Lending Club gana a LightGBM a 3 meses (0,7360 frente a 0,7313) y pierde a 6 (0,7226 frente a 0,7276). <span class="tag t-inf">INFERENCIA</span> Un solo autor y una sola base privada.</dd></div><div><dt>Experimento sugerido</dt><dd>En Lending Club, PD a 12 y 24 meses: logística a 12 meses y, encima, la de 24 como logit12 + softplus(lineal), ajustada con <code>scipy.optimize</code>. Baseline: dos LightGBM independientes. Métrica: tasa de violación, AUC y <i>log loss</i> fuera de tiempo por horizonte.</dd></div></dl>
-      <div class="res"><b>Código y datos:</b> <a href="https://github.com/sgxing/HardMonotonicRiskNet" target="_blank" rel="noopener">https://github.com/sgxing/HardMonotonicRiskNet</a> (403 desde mi entorno; no verificado). Lending Club: <a href="https://www.kaggle.com/datasets/wordsforthewise/lending-club" target="_blank" rel="noopener">https://www.kaggle.com/datasets/wordsforthewise/lending-club</a> (respondió 200).</div>
-      <section class="aplica" aria-label="Cómo lo aplicas tú"><h4>Cómo lo aplicas tú <span class="ver">Probar en el lab</span></h4><p>La salida aditiva es barata y útil; la red completa no hace falta para quedarte con la idea.</p><ul><li><b>Lo que ya sabes que te sirve:</b> definición de la variable de <i>default</i>, ventanas de desempeño y cosechas, LightGBM, AUC, KS, calibración y validación fuera de tiempo. Ya trabajas con varias ventanas de mora y con pricing que depende de la PD.</li><li><b>Lo nuevo para ti:</b> la red y la codificación por tramos son deep learning, que no has trabajado; replicarla completa toma días <span class="tag t-inf">INFERENCIA</span>. Pero la idea clave, la salida aditiva con softplus, no necesita la red: sirve con una logística o un modelo lineal sobre el logit de corto plazo.</li><li><b>Dónde lo aplicas:</b><ul><li>En tu trabajo: donde conviven modelos de mora temprana (primer pago, MOB3) y de más largo plazo; un chequeo de la tasa de violación entre ellos es un control de calidad barato para el monitoreo <span class="tag t-inf">INFERENCIA</span>.</li><li>En tus repos: en <code>credit-risk-agent-lab</code>, para dar PD a 12 y 24 meses coherentes al pricing y al análisis de prepago; y en la ruta de Riesgo de Crédito, como paso previo a la PD de vida completa de NIIF 9.</li></ul></li><li><b>Primer paso (≤ 2 horas):</b> entrena dos LightGBM independientes para <i>charge-off</i> a 12 y a 24 meses en Lending Club y mide en la partición fuera de tiempo qué porcentaje de créditos tiene PD a 12 mayor que PD a 24, y en qué bandas de score se concentra.</li></ul></section>
+      <dl class="facts"><div><dt>Qué cambia</dt><dd>Un solo decodificador atiende 40 objetivos (<i>default</i>, mora, gasto, saldos y severidad), indicados con una instrucción de tarea. Crece a 2.000 millones de parámetros y 32.000 fichas de historia. Se congela y se combina después con variables tabulares (<i>late fusion</i>), en vez de entrenar todo junto por tarea.</dd></div><div><dt>Por qué importa</dt><dd>Es evidencia, con <i>default</i> real, de un competidor que opera en Colombia, y muestra una arquitectura donde el modelo tabular sigue vivo.</dd></div><div><dt>Evidencia y limitaciones</dt><dd><span class="tag t-med">MEDIDO</span> Las mejoras entre generaciones en tarjetas de Brasil suman 3,4 puntos de AUC; en Colombia, +1,03 frente al modelo tabular anterior en producción. <span class="tag t-med">MEDIDO</span> Agregar NuFormer al predictor tabular de tarjeta personal da +0,65 y +0,85. <span class="tag t-inf">INFERENCIA</span> Esa última cifra es la más útil para decidir. No hay AUC absolutos ni intervalos, y los datos son privados.</dd></div><div><dt>Experimento sugerido</dt><dd>En Home Credit, convierte los pagos de cuotas en secuencias, entrena una logística sobre n-gramas de eventos y pasa su puntaje fuera de muestra a un LightGBM. Baseline: LightGBM con agregados. Métrica: diferencia de AUC con intervalo pareado; éxito si supera 0,3 puntos y excluye cero.</dd></div></dl>
+      <div class="res"><b>Código y datos:</b> No publica código, pesos ni datos. Predecesor: <a href="https://arxiv.org/abs/2507.23267" target="_blank" rel="noopener">NuFormer 1.0</a>. Datos para el experimento: <a href="https://www.kaggle.com/c/home-credit-default-risk" target="_blank" rel="noopener">Home Credit en Kaggle</a> (respondió 200).</div>
+      <section class="aplica" aria-label="Cómo lo aplicas tú"><h4>Cómo lo aplicas tú <span class="ver">Solo leer</span></h4><p>La escala no es replicable, pero el diseño y la forma de reportar ganancias por producto sí te sirven para discutir compra o construcción.</p><ul><li><b>Lo que ya sabes que te sirve:</b> definición de <i>default</i>, ventanas de desempeño, validación fuera de tiempo, LightGBM y AUC. Sabes cuánto cuesta ganar medio punto de AUC en un scorecard maduro, y eso te permite leer las cifras con escepticismo.</li><li><b>Lo nuevo para ti:</b> el preentrenamiento y la destilación de redes a gran escala están en "lo que todavía no has trabajado". Replicar esto no es realista con una laptop <span class="tag t-inf">INFERENCIA</span>. La fusión tardía sí es accesible: un puntaje de secuencia que entra como una columna más.</li><li><b>Dónde lo aplicas:</b><ul><li>En tu trabajo: en renovación, donde el cliente ya tiene historia. Antes de pensar en redes, prueba si el orden y la tendencia de los pagos agregan algo a tus variables. En originación de clientes nuevos casi no hay secuencia propia <span class="tag t-inf">INFERENCIA</span>.</li><li>En tus repos: <code>credit-risk-agent-lab</code> usa Lending Club, que no trae historial de eventos por cliente; para esto necesitas las tablas de cuotas de Home Credit, en un cuaderno aparte.</li></ul></li><li><b>Primer paso (≤ 2 horas):</b> lee las tablas 5 y 2 y la sección 8, y escribe en una página qué mejora de AUC necesitaría tu cartera para pagar un modelo de secuencia, usando tu P&amp;L por punto de AUC.</li></ul></section>
       <details class="more"><summary>Resumen ampliado en español</summary><div class="body">
-<p>Leí el texto completo en PDF (no había HTML), con los apéndices de hiperparámetros y la prueba del teorema 2. Las figuras de sensibilidad las reporto por el texto.</p>
-<p><b>Problema y motivación.</b> <span class="tag t-aut">AUTORES</span> La práctica de entrenar un modelo por horizonte produce inversiones: P(MOB6) &lt; P(MOB3) para algunos clientes. Las redes multitarea comparten representación, pero sus salidas independientes no garantizan el orden; los castigos suaves dependen del multiplicador y no dan garantía fuera de muestra. Además, las redes comunes rinden menos que los árboles en datos tabulares con colas pesadas y umbrales abruptos.</p>
+<p>Leí el cuerpo completo en PDF y la parte del apéndice B sobre el despliegue en tarjetas; los apéndices A y C (arquitectura y destilación) los revisé solo en parte.</p>
+<p><b>Problema y motivación.</b> <span class="tag t-aut">AUTORES</span> Los modelos fundacionales avanzaron en texto e imagen. Quedan dos preguntas en predicción financiera: qué tanto se puede reutilizar un modelo de eventos entre tareas, productos y países, y si la calidad mejora con más datos, modelos más grandes e historias más largas.</p>
 <p><b>Conceptos clave.</b></p>
-<ul><li>Contención temporal (<i>temporal containment</i>): caer en MOB3 implica caer en MOB6.</li><li>Tasa de violación (<i>violation rate</i>, VR): porcentaje de casos con PD corta mayor que PD larga.</li><li>Codificación lineal por tramos (<i>piecewise linear encoding</i>, PLE): cada variable se parte en cuantiles y se representa como una función lineal por tramos; la versión directa (<i>Direct PLE</i>) conserva una sola dimensión por variable y se extiende a todos los reales.</li><li>Alineación de kernels centrada (<i>centered kernel alignment</i>, CKA): mide la similitud entre representaciones; aquí se castiga para que las tres ramas aprendan cosas distintas.</li><li>Softplus: ln(1 + e^u), siempre positiva.</li></ul>
-<p><b>Datos.</b></p>
-<div class="tbl"><table><thead><tr><th>Base</th><th>Créditos</th><th>Variables</th><th>Mora MOB3</th><th>Mora MOB6</th><th>Entrenamiento / validación / prueba</th></tr></thead><tbody><tr><td>Lending Club (jun 2016 a jun 2018)</td><td>917.900</td><td>102</td><td>0,99 %</td><td>2,60 %</td><td>642.530 / 137.685 / 137.685</td></tr><tr><td>Privada (consumo, una institución)</td><td>299.998</td><td>215</td><td>8,07 %</td><td>12,25 %</td><td>199.063 / 54.715 / 46.220</td></tr></tbody></table></div>
-<p>Particiones cronológicas fuera de tiempo. En Lending Club, MOB3 es mora 30+ en 3 meses y MOB6 es mora 30+ o castigo en 6 meses, según el autor a partir de la fecha de emisión y los registros de pago mensuales.</p>
+<ul><li>Instrucción de tarea (<i>task prompt</i>): ficha que indica qué resultado y horizonte predecir.</li><li>Fusión tardía (<i>late fusion</i>): la red queda congelada y una red pequeña aprende a combinar su vector con las variables tabulares.</li><li>Atención lineal (<i>Gated DeltaNet</i>): variante cuyo costo crece en línea recta con la longitud de la historia, no al cuadrado.</li><li>Destilación (<i>distillation</i>): un modelo pequeño aprende a imitar los puntajes del grande.</li><li>Punto de AUC: 0,01 de AUC. Los autores usan 0,5 puntos como referencia de un buen año de mejora.</li></ul>
+<p><b>Datos.</b> Privados: más de una década de actividad en Nubank, 24 fuentes (eran 5), incluidos eventos de tarjeta, préstamos, transferencias, buró, inversiones y eventos de seguridad de la app. El entrenamiento de la versión 2.1 suma unos 9 billones de fichas (9 × 10¹²).</p>
 <p><b>Método paso a paso.</b></p>
-<ol><li>Cada variable pasa por Direct PLE con 20 cuantiles y una inicialización que arranca como identidad.</li><li>Tres codificadores generan representaciones común, de corto y de largo plazo; un castigo CKA las decorrelaciona.</li><li>Cabeza corta: logit3 = H3(común, corto).</li><li>Cabeza larga: logit6 = logit3 + softplus(H6(común, largo)). El teorema 1 garantiza P6 &gt; P3 en toda entrada; el teorema 2 muestra que equivale a un modelo de <i>odds</i> no proporcionales con razón de <i>odds</i> 1 + e^δ que cambia por cliente, y con un riesgo condicional entre MOB3 y MOB6 entre 0 y 1.</li><li>Pérdida: entropía cruzada de ambos horizontes más el castigo CKA; AdamW; 10 semillas; Wilcoxon pareado contra LightGBM.</li><li>Baselines: dos LightGBM ajustados con 100 rondas de búsqueda aleatoria, dos MLP, MTL compartido con y sin castigo suave, PLE-MTL, TabM-MTL y Nnet-survival.</li></ol>
-<p><b>Resultados.</b></p>
-<div class="tbl"><table><thead><tr><th>Base y modelo</th><th>AUC MOB3</th><th>KS MOB3</th><th>AUC MOB6</th><th>KS MOB6</th><th>VR</th></tr></thead><tbody><tr><td>Lending Club, LightGBM independientes</td><td>0,7313</td><td>0,3454</td><td>0,7276</td><td>0,3366</td><td>0,32 %</td></tr><tr><td>Lending Club, Nnet-survival</td><td>0,7226</td><td>0,3334</td><td>0,7183</td><td>0,3221</td><td>0 %</td></tr><tr><td>Lending Club, HardMonotonicRiskNet</td><td>0,7360</td><td>0,3478</td><td>0,7226</td><td>0,3257</td><td>0 %</td></tr><tr><td>Privada, LightGBM independientes</td><td>0,8572</td><td>0,5729</td><td>0,7852</td><td>0,4337</td><td>7,15 %</td></tr><tr><td>Privada, Nnet-survival</td><td>0,8516</td><td>0,5664</td><td>0,7777</td><td>0,4223</td><td>0 %</td></tr><tr><td>Privada, HardMonotonicRiskNet</td><td>0,8593</td><td>0,5783</td><td>0,7882</td><td>0,4423</td><td>0 %</td></tr></tbody></table></div>
-<ul><li><span class="tag t-med">MEDIDO</span> En la base privada, la red mejora a LightGBM de forma significativa en KS a 3 meses y en AUC, KS y <i>log loss</i> a 6 meses (0,3130 frente a 0,3269). El 7,15 % de violaciones de LightGBM equivale a unas 3.305 predicciones contradictorias.</li><li><span class="tag t-med">MEDIDO</span> El castigo suave necesita multiplicador 5 para llegar a 0 % de violaciones, y entonces baja el AUC.</li><li><span class="tag t-med">MEDIDO</span> Ablación en la base privada: Direct PLE es lo que más aporta (AUC 0,8577 y 0,7870); la decorrelación agrega poco (0,8593 y 0,7882). El AUC promedio se mueve entre 0,7941 y 0,7950 para castigos CKA entre 0 y 5.</li><li><span class="tag t-med">MEDIDO</span> Latencia p99 por solicitud en CPU: 1,27 ms frente a 0,40 ms de los dos LightGBM; 128.869 parámetros.</li></ul>
-<p><b>Robustez y limitaciones.</b> <span class="tag t-aut">AUTORES</span> Una sola institución privada, solo variables de originación, sin variables macro; con desbalance extremo (0,99 % en MOB3) la cabeza corta es ruidosa y frena a la larga; el softplus estrictamente positivo puede dejar un pequeño sesgo de calibración en clientes de muy bajo riesgo; los cortes de cuantiles no se actualizan con el <i>drift</i>. <span class="tag t-inf">INFERENCIA</span> No reporta calibración por bandas ni tiempos de entrenamiento comparables con un ajuste igual de cuidadoso para cada baseline. La base pública de Kaggle trae sobre todo campos resumen por crédito; no pude verificar cómo se reconstruye la mora a 3 meses, así que conviene revisar el código antes de replicar. El resumen describe la base privada como comercial y el texto como de consumo.</p>
-<p><b>Aporte frente a trabajos previos.</b> Frente a las redes monótonas entrada-salida (Deep Lattice Networks, redes monótonas restringidas), impone monotonía entre salidas; frente a Nnet-survival, evita el producto de riesgos y su pérdida de gradiente; frente a PLE de Gorishniy et al., reduce parámetros.</p>
-<p><b>Cómo aplicarlo.</b> Escribe la PD larga como la corta más un incremento positivo en logit; así ningún cliente queda con PD corta mayor que la larga.</p>
-<p><b>Glosario breve.</b> MOB: meses en libros desde el desembolso. VR: tasa de violación de la monotonía. PLE: codificación lineal por tramos. CKA: similitud entre representaciones. Softplus: función suave siempre positiva.</p>
-<p><b>Frase para recordar:</b> la PD a 6 meses es la de 3 meses más algo, nunca menos.</p>
+<ol><li>Reparte el cupo de fichas entre fuentes, para que las compras frecuentes no desplacen un pago de préstamo antiguo, y ordena los eventos en el tiempo.</li><li>Preentrena prediciendo la siguiente ficha.</li><li>Ajusta con historias más largas y etiquetas; los montos se predicen dígito por dígito, en paralelo.</li><li>Congela la red y entrena la fusión con las variables de cada aplicación.</li><li>Destila el modelo 2.0 (508 millones de parámetros) en Mini (134 millones), que es el que puntúa en producción.</li><li>Para otros países parte de los pesos de Brasil y sigue entrenando solo con datos locales.</li></ol>
+<p><b>Resultados.</b> Ganancias en puntos porcentuales de AUC:</p>
+<div class="tbl"><table><thead><tr><th>Producto</th><th>Comparado contra</th><th>Horizonte</th><th>Ganancia</th></tr></thead><tbody><tr><td>Tarjeta personal Brasil, 1.0</td><td>Modelo previo sin red</td><td>Largo</td><td class="num">+0,90</td></tr><tr><td>Tarjeta personal Brasil, 2.0</td><td>NuFormer 1.1</td><td>Largo</td><td class="num">+1,35</td></tr><tr><td>Tarjeta personal Brasil, 2.1</td><td>NuFormer 2.0</td><td>Largo</td><td class="num">+0,63</td></tr><tr><td>Tarjeta personal Brasil, con variables de NuFormer</td><td>Predictor tabular del producto</td><td>Largo</td><td class="num">+0,85</td></tr><tr><td>Tarjeta reactivada Brasil</td><td>Predictor tabular del producto</td><td>Medio</td><td class="num">+4,36</td></tr><tr><td>Préstamo personal Brasil</td><td>Predictor tabular del producto</td><td>Corto</td><td class="num">+3,78</td></tr><tr><td>Tarjeta Colombia, revisión de cupo</td><td>Modelo tabular anterior en producción</td><td>Largo</td><td class="num">+1,03</td></tr><tr><td>Tarjeta México, revisión de cupo</td><td>Modelo tabular local</td><td>Largo</td><td class="num">+1,52</td></tr></tbody></table></div>
+<ul><li><span class="tag t-med">MEDIDO</span> La versión 1.1 agregó +0,50; las cuatro ganancias suman 3,38. Largo equivale a unos seis meses, medio a tres o cuatro y corto a uno.</li><li><span class="tag t-med">MEDIDO</span> En Colombia, partir de los pesos de Brasil da +0,46 en validación frente a empezar con pesos aleatorios.</li><li><span class="tag t-med">MEDIDO</span> Mini pierde 0,03 % relativo de AUC frente a su maestro en 7,65 millones de decisiones posteriores al entrenamiento, y procesa 928 filas por segundo frente a 211.</li><li><span class="tag t-med">MEDIDO</span> En el 50 % de menor riesgo, el grupo elegido por Mini tiene 19,5 % menos riesgo que el elegido por el modelo anterior. Es retrospectivo.</li><li><span class="tag t-med">MEDIDO</span> Maestro y Mini asignan el mismo decil de riesgo entre 63,6 % y 90,1 % de las veces, según el decil.</li></ul>
+<p><b>Robustez y limitaciones.</b> <span class="tag t-aut">AUTORES</span> Las comparaciones de despliegue son retrospectivas, sin intervalos, y no prueban el efecto de un cambio de política. La coincidencia de deciles no implica decisiones iguales con un corte fijo. <span class="tag t-inf">INFERENCIA</span> Los 3,4 puntos suman mejoras medidas en comparaciones sucesivas, y no equivalen a la ganancia sobre un buen modelo tabular actual, que en el mismo producto es de 0,65 a 0,85. Se omiten los AUC absolutos. No encontré análisis de equidad ni códigos de razón. El costo total de cómputo no se compara con el beneficio.</p>
+<p><b>Aporte frente a trabajos previos.</b> Frente a NuFormer 1.0, que entrenaba un sistema por tarea, comparte un decodificador. Frente a los modelos de Visa, Stripe, Mastercard, Revolut o JPMorgan, reporta <i>default</i> en varios países.</p>
+<p><b>Cómo aplicarlo.</b> Trata el puntaje de secuencia como una variable candidata más y exige la misma prueba pareada que a cualquier otra.</p>
+<p><b>Glosario breve.</b> Ficha: unidad mínima que lee la red. <i>Embedding</i>: vector que resume la historia. Fusión tardía: combinar al final. Maestro y estudiante: modelo grande y el pequeño que lo imita. Brier: error cuadrático de la probabilidad.</p>
+<p><b>Frase para recordar:</b> la secuencia agrega, pero pregunta siempre cuánto agrega sobre tu mejor modelo tabular de hoy.</p>
       </div></details>
     </article>
     <article class="piece">
       <div class="piece-head"><span class="rank">3</span>
-        <h2><a href="https://arxiv.org/abs/2612.15884" target="_blank" rel="noopener">Question-Bottleneck Scoring: Decomposing Expert Judgment into Questions for Decision Models</a></h2>
-        <div class="byline">Jason Fan, Ayan Bandyopadhyay y Toby Oyetoke (Finic Technologies). arXiv v1, 9 dic 2026</div>
+        <h2><a href="https://arxiv.org/abs/2612.23108" target="_blank" rel="noopener">A Unified Taxonomy and Systematic Analysis of Drift Detection Tools</a></h2>
+        <div class="byline">Lisana Berberi, Borja Esteban Sanchis, Valentin Kozlov, Khadijeh Alibabaei, Leonhard Duda, Giang Nguyen, Judith Sáinz-Pardo Díaz, Ignacio Heredia Cachá, Germán Moltó, Amanda Calatrava, Viet Tran y Álvaro López García. arXiv v1, 14 dic 2026</div>
       </div>
-      <div class="chips"><span class="chip topic">Fraude de originación con LLM</span><span class="chip">Una empresa</span><span class="chip">Implementación MIT</span></div>
-      <details class="more ctx"><summary>Contexto previo: convertir el juicio del analista de fraude en variables</summary><div class="body">
-<p><b>Qué es:</b> en fraude de originación, un analista revisa una solicitud y juzga si "cuadra": si el nombre, el correo, el teléfono y la dirección parecen de una misma persona real. Ese juicio usa significado (formatos locales, nombres, texto libre), y es difícil convertirlo en columnas numéricas para un modelo. Un cuello de botella de conceptos (<i>concept bottleneck</i>) obliga al modelo a predecir solo a través de unos pocos conceptos legibles.</p>
-<p><b>De qué se compone:</b> (1) el registro de la solicitud, escrito como texto; (2) preguntas de sí o no en lenguaje natural; (3) un modelo de lenguaje que, en lugar de generar texto, devuelve la probabilidad de cada respuesta (un modelo de decisión, <i>decision model</i>); (4) un modelo simple, como una logística, que pondera las respuestas con etiquetas reales; (5) la identidad sintética (<i>synthetic identity</i>): piezas reales de distintas personas combinadas en una identidad falsa.</p>
-<p><b>Cómo se ha trabajado:</b> con reglas expertas (país del teléfono distinto al de residencia, dominio de correo desechable), con modelos de <i>boosting</i> sobre cientos de variables de dispositivo, red y velocidad, y con revisión manual de los casos dudosos. Los cuellos de botella de conceptos vienen de Koh et al. (2020); usar respuestas de un LLM como variables de una logística ya se probó en notas clínicas (CHiLL, 2023).</p>
-<p><b>Dónde está la dificultad:</b> el <i>boosting</i> cuenta muy bien (cuántos intentos, cuántos dispositivos) pero no lee: no sabe si una dirección está escrita como se escribe en ese país. Preguntarle al LLM directamente "¿es fraude?" no se puede auditar ni se ajusta a la definición de fraude de la empresa. Y la revisión manual cuesta minutos por caso.</p>
-<p><b>Ejemplo intuitivo (números ilustrativos):</b> 1.000 solicitudes en la cola de revisión, 30 % terminan siendo malas. Si una pregunta como "¿el correo encaja con el nombre?" responde "no" en el 20 % de los casos, y en ese grupo la tasa de malos es 60 %, esa respuesta vale como variable aunque el <i>boosting</i> no la tenga.</p>
-<p><b>Conexión:</b> el paper prueba esta idea en cuentas retenidas por sospecha de fraude en una empresa de servicios financieros. Para el lector, toca su trabajo de fraude de originación y la revisión manual.</p>
+      <div class="chips"><span class="chip topic">Monitoreo y PSI</span><span class="chip">Siete librerías</span><span class="chip">Inventario en GitHub</span></div>
+      <details class="more ctx"><summary>Contexto previo: qué detecta el PSI y qué no</summary><div class="body">
+<p><b>Qué es:</b> la deriva (<i>drift</i>) es un cambio entre los datos con que se entrenó un modelo y los que recibe hoy. El monitoreo intenta detectarla antes de que se note en la pérdida.</p>
+<p><b>De qué se compone:</b> hay tres tipos, según qué distribución cambia. (1) Deriva de covariables: cambia P(X), quiénes solicitan. (2) Deriva de la etiqueta (<i>prior drift</i>): cambia P(y), la tasa de mora. (3) Deriva de concepto (<i>concept drift</i>): cambia P(y | X), es decir, el mismo perfil ahora paga distinto. Un detector necesita además una muestra de referencia, una actual, un estadístico y una regla de alerta.</p>
+<p><b>Cómo se ha trabajado:</b> en crédito domina el índice de estabilidad poblacional (<i>population stability index</i>, PSI). Se parte la variable en tramos y se suma (actual − referencia) × ln(actual / referencia) sobre los tramos. La regla práctica más repetida marca atención desde 0,10 y alerta desde 0,25; es una convención de la industria, no una prueba estadística. En aprendizaje automático se usan también Kolmogorov–Smirnov, chi-cuadrado, la distancia de Wasserstein y detectores secuenciales sobre el error, como DDM o ADWIN.</p>
+<p><b>Dónde está la dificultad:</b> el PSI depende de decisiones que casi nunca se escriben: cuántos tramos, cortes por cuantiles o por ancho fijo y qué hacer con un tramo vacío, donde el logaritmo no existe. Además, el PSI de las variables solo ve P(X). Para ver la deriva de concepto se necesitan etiquetas, y en crédito tardan meses. Un tablero con todo en verde puede convivir con un modelo que ya no ordena bien.</p>
+<p><b>Ejemplo intuitivo (números ilustrativos):</b> una categoría tenía 5 % de los solicitantes y hoy tiene 0. Si el 0 se reemplaza por 1 %, esa categoría aporta (0,01 − 0,05) × ln(0,01 / 0,05) ≈ 0,064. Si se reemplaza por 0,01 %, aporta cerca de 0,31. Los mismos datos pasan de verde a rojo.</p>
+<p><b>Conexión:</b> el paper revisa cómo implementan estas ideas siete librerías de Python. Para el lector, es una auditoría de la herramienta con la que calcula o calcularía su PSI.</p>
       </div></details>
-      <dl class="facts"><div><dt>Qué cambia</dt><dd>Propone QBS: preguntas de sí o no que responde un modelo de decisión con probabilidades, cuyas log-<i>odds</i> pondera una logística ajustada con etiquetas. Elige 6 de 88 preguntas por selección hacia adelante con unas 2.000 cuentas y lo compara con el <i>boosting</i> de producción.</dd></div><div><dt>Por qué importa</dt><dd>Da una forma auditable de agregar juicio semántico al modelo de fraude justo en la zona donde el <i>boosting</i> casi no discrimina: la cola de revisión manual.</dd></div><div><dt>Evidencia y limitaciones</dt><dd><span class="tag t-med">MEDIDO</span> En unas 16.000 cuentas de prueba, AUC 0,797 de QBS, 0,814 del <i>boosting</i> de producción y 0,819 combinados. Bajo el umbral de revisión, QBS supera al <i>boosting</i> (0,689 frente a 0,647). <span class="tag t-aut">AUTORES</span> Retrospectivo, una empresa y sin ablaciones. <span class="tag t-inf">INFERENCIA</span> Los autores venden el modelo de decisión que usan.</dd></div><div><dt>Experimento sugerido</dt><dd>En Lending Club, cinco preguntas sobre <code>emp_title</code> y <code>title</code> (por ejemplo, "¿el cargo es coherente con el ingreso declarado?") respondidas por un modelo abierto local, como variables de una logística en 2.000 créditos. Baseline: LightGBM tabular. Métrica: AUC fuera de tiempo del combinado frente al LightGBM.</dd></div></dl>
-      <div class="res"><b>Código y datos:</b> Implementación de referencia, MIT: <a href="https://github.com/finic-ai/question-bottleneck-scoring" target="_blank" rel="noopener">https://github.com/finic-ai/question-bottleneck-scoring</a> (403 desde mi entorno; no verificado). Datos privados.</div>
-      <section class="aplica" aria-label="Cómo lo aplicas tú"><h4>Cómo lo aplicas tú <span class="ver">Solo leer</span></h4><p>La idea es buena, pero la evidencia viene de quien vende el modelo, depende de campos de texto que tus datos públicos casi no tienen, y te costaría llamadas o montar un modelo local.</p><ul><li><b>Lo que ya sabes que te sirve:</b> fraude de originación, cortes y colas de revisión, LightGBM, regresión logística, AUC y explicabilidad con SHAP. Ya sabes que el modelo flojea justo donde mandas casos a revisión.</li><li><b>Lo nuevo para ti:</b> usar un modelo de lenguaje como extractor de variables con probabilidades, la selección hacia adelante de preguntas y el costo por llamada. Con tu presupuesto de API pequeño, la vía realista es un modelo abierto local en tu GPU de 8 GB, que el paper no probó <span class="tag t-inf">INFERENCIA</span>.</li><li><b>Dónde lo aplicas:</b><ul><li>En tu trabajo: en la cola de revisión de fraude de originación, como puntaje adicional para priorizar casos o para aprobar automáticamente la mitad más segura, siempre medido contra lo que deciden los analistas <span class="tag t-inf">INFERENCIA</span>.</li><li>En tus repos: en <code>credit-risk-agent-lab</code>, como un especialista más del agente que responde preguntas fijas con probabilidad y deja registro de cada respuesta para el auditor; tus evals con juez LLM sirven para revisar si las respuestas son estables.</li></ul></li><li><b>Primer paso (≤ 2 horas):</b> escribe con un analista las 10 preguntas que se hace al revisar una solicitud, marca cuáles ya son variables de tu modelo y cuáles no se pueden calcular sin leer el registro; esas últimas son las candidatas.</li></ul></section>
+      <dl class="facts"><div><dt>Qué cambia</dt><dd>Clasifica 105 detectores de siete librerías (River, Frouros, Alibi Detect, Evidently, NannyML, Deepchecks y popmon) por lo que detectan, lo que exigen, su familia, sus datos y su ejecución, y documenta que métodos con el mismo nombre no calculan lo mismo.</dd></div><div><dt>Por qué importa</dt><dd>Un PSI de 0,2 no significa nada sin saber cómo se armaron los tramos y qué se hizo con los vacíos. Y ninguna de las siete librerías mide bien lo que más preocupa en crédito: que el mismo perfil pague distinto.</dd></div><div><dt>Evidencia y limitaciones</dt><dd><span class="tag t-med">MEDIDO</span> 79 de 105 detectores miran P(X) sin etiquetas; 81 analizan una variable a la vez. <span class="tag t-med">MEDIDO</span> Cuatro librerías implementan PSI con convenciones distintas. <span class="tag t-aut">AUTORES</span> El estudio compara capacidades, no desempeño. <span class="tag t-inf">INFERENCIA</span> No demuestra que esas diferencias cambien los veredictos; eso queda por probar, y es fácil.</dd></div><div><dt>Experimento sugerido</dt><dd>En Lending Club, calcula el PSI mensual de 20 variables con cuatro convenciones (10 cuantiles o 10 tramos iguales; piso de 1 % o de 0,01 %). Baseline: tu fórmula actual. Métrica: porcentaje de pares variable-mes cuyo semáforo cambia.</dd></div></dl>
+      <div class="res"><b>Código y datos:</b> <a href="https://github.com/lisanaberberi/driftdetection-taxonomy" target="_blank" rel="noopener">Inventario de detectores</a> (403 desde mi entorno; no verificado). <a href="https://www.kaggle.com/datasets/wordsforthewise/lending-club" target="_blank" rel="noopener">Lending Club en Kaggle</a> (respondió 200).</div>
+      <section class="aplica" aria-label="Cómo lo aplicas tú"><h4>Cómo lo aplicas tú <span class="ver">Adoptar ya</span></h4><p>Solo la parte de documentar la convención; no hace falta cambiar de librería.</p><ul><li><b>Lo que ya sabes que te sirve:</b> el PSI y sus semáforos, cosechas, ventanas de desempeño y calibración. Ya convives con el retraso de las etiquetas, que es la restricción central del paper.</li><li><b>Lo nuevo para ti:</b> separar por escrito deriva de covariables, de etiqueta y de concepto, y la estimación de desempeño sin etiquetas que ofrece NannyML. Esta última supone que no hay deriva de concepto, así que no reemplaza a las cosechas. Entra en tu aprendizaje de riesgo de modelo y toma una tarde <span class="tag t-inf">INFERENCIA</span>.</li><li><b>Dónde lo aplicas:</b><ul><li>En tu trabajo: en la ficha técnica del monitoreo. Junto a cada PSI escribe referencia, número y tipo de tramos, tratamiento de vacíos, umbral y versión de la librería. Si dos equipos reportan PSI distinto, empieza por ahí.</li><li>En tus repos: en <code>credit-risk-agent-lab</code>, como prueba automática en CI que falle si cambia la convención del PSI; y en la ruta de Riesgo de Crédito, en validación y riesgo de modelo.</li></ul></li><li><b>Primer paso (≤ 2 horas):</b> toma tres variables de Lending Club, una con categorías raras, y calcula su PSI con piso de 1 % y de 0,01 %. Si algún semáforo cambia, fija la convención por escrito.</li></ul></section>
       <details class="more"><summary>Resumen ampliado en español</summary><div class="body">
-<p>Leí el texto completo en PDF (no había HTML). Las cifras de las figuras 2 y 3 las tomo de sus etiquetas y del texto.</p>
-<p><b>Problema y motivación.</b> <span class="tag t-aut">AUTORES</span> Parte del juicio experto es leer si los detalles de un registro encajan, y eso no se convierte fácil en variables para un <i>boosting</i>. Preguntar al LLM la pregunta final no es auditable ni está ajustado al resultado de interés. QBS descompone el juicio en preguntas pequeñas y deja que una logística aprenda cuánto vale cada una.</p>
+<p>Leí en PDF la introducción, la taxonomía en parte, los resultados por herramienta, la discusión y las conclusiones; del apéndice A solo consulté las filas que cito.</p>
+<p><b>Problema y motivación.</b> <span class="tag t-aut">AUTORES</span> Hay muchas herramientas abiertas para detectar deriva, pero usan términos distintos y métodos distintos. Las revisiones previas clasifican algoritmos, no el software con el que la gente trabaja. La pregunta: ¿qué ofrece cada herramienta y en qué se diferencian sus implementaciones?</p>
 <p><b>Conceptos clave.</b></p>
-<ul><li>Modelo de decisión (<i>decision model</i>): modelo de lenguaje que devuelve probabilidades para un conjunto fijo de respuestas.</li><li>Cuello de botella de preguntas (<i>question bottleneck</i>): el puntaje solo ve el registro a través de las respuestas.</li><li>Log-<i>odds</i>: ln(p / (1 − p)) de la probabilidad de "sí"; se estandarizan antes de la logística.</li><li>Ajuste cruzado (<i>cross-fitting</i>): cada cuenta se puntúa con un modelo ajustado sin ella.</li><li>Precisión promedio (<i>average precision</i>, AP): resumen de la curva precisión-recall.</li></ul>
-<p><b>Datos.</b> Una empresa de servicios financieros cotizada. Tarea 1: unas 18.000 cuentas retenidas al registrarse por sospecha de fraude y luego liberadas, con etiqueta buena o mala (fraude, lavado o abuso) asignada en unos 90 días; 2.000 para ajustar y 16.000 de prueba. Tarea 2: 10.000 cuentas abiertas en junio de 2026, con su primera semana de actividad, para predecir usuarios regulares e intensivos. Datos privados; conteos redondeados.</p>
+<ul><li>Deriva de covariables, de etiqueta y de concepto: cambios en P(X), P(y) y P(y | X).</li><li>Detector sin etiquetas (<i>label-agnostic</i>): no necesita el resultado observado.</li><li>Detector dependiente del error (<i>error stream</i>): recibe aciertos y errores del modelo, así que necesita etiquetas.</li><li>Por lotes o en flujo (<i>batch</i>, <i>streaming</i>): compara dos muestras, o actualiza con cada observación.</li><li>Estimación de desempeño sin etiquetas (<i>label-free performance estimation</i>): infiere el desempeño a partir de los puntajes, bajo supuestos.</li></ul>
+<p><b>Datos.</b> No usa datos de desempeño. La unidad de análisis es el código, la documentación y los repositorios de siete librerías, observados en octubre de 2026. El ejemplo guía es de crédito: solicitudes de préstamo de 2024 frente a 2026.</p>
 <p><b>Método paso a paso.</b></p>
-<ol><li>Arma registros en texto con lo disponible al momento de la decisión: datos de registro, chequeos de identidad, dispositivo, red, inicios de sesión y vínculos con otras cuentas.</li><li>Escribe 88 preguntas candidatas, algunas propuestas por un asistente de código.</li><li>El modelo de decisión responde todas las preguntas de un registro en una sola llamada, sin ver la etiqueta.</li><li>Logística con regularización L2 sobre las log-<i>odds</i> estandarizadas; selección hacia adelante por AUC con validación cruzada de 5 particiones; se queda con 6 preguntas más la regla interna que marcó la cuenta, y se congela.</li><li>Compara con el <i>boosting</i> de producción (más de 300 variables) y con su combinación; intervalos por <i>bootstrap</i> pareado de 2.000 muestras.</li></ol>
-<p>Las seis preguntas: ¿una persona cuidadosa creería que correo, teléfono y dirección son de un mismo individuo?; ¿la dirección está escrita como se escribe en ese país?; ¿el correo encaja con alguien de ese país?; ¿la cuenta parece montada para recibir pagos de víctimas de estafas?; ¿el código de país del teléfono coincide con el de residencia?; ¿la identidad parece sintética?</p>
+<ol><li>Busca candidatas en GitHub, GitLab, el índice de paquetes de Python y la literatura; quedan 19.</li><li>Aplica criterios de inclusión, entre ellos código disponible e implementación en Python, y conserva siete.</li><li>Construye una taxonomía de cinco dimensiones: qué detecta, qué exige, familia algorítmica, datos y ejecución.</li><li>Asigna cada detector a la taxonomía leyendo código y documentación.</li><li>Compara interfaces, integración, licencias y mantenimiento.</li></ol>
 <p><b>Resultados.</b></p>
-<div class="tbl"><table><thead><tr><th>Segmento (prueba)</th><th>AUC <i>boosting</i></th><th>AUC QBS</th><th>AUC combinado</th></tr></thead><tbody><tr><td>28 % de menor puntaje del <i>boosting</i> (28 % malos)</td><td>0,595</td><td>0,673</td><td>n. d.</td></tr><tr><td>Percentil 28 a 43 (50 % malos)</td><td>0,546</td><td>0,653</td><td>n. d.</td></tr><tr><td>57 % superior (82 % malos)</td><td>0,734</td><td>0,709</td><td>n. d.</td></tr><tr><td>Bajo el umbral de revisión (unas 7.000, 35,7 % malos)</td><td>0,647</td><td>0,689</td><td>0,699</td></tr><tr><td>Toda la prueba (unas 16.000)</td><td>0,814</td><td>0,797</td><td>0,819</td></tr></tbody></table></div>
-<ul><li><span class="tag t-med">MEDIDO</span> Bajo el umbral, la diferencia de AUC QBS menos <i>boosting</i> es +0,042 (IC 95 %: 0,025 a 0,059); AP 0,483 frente a 0,571.</li><li><span class="tag t-med">MEDIDO</span> Tasa de malos si se aprueba automáticamente lo más seguro: al 50 %, 25,5 % (<i>boosting</i>), 23,4 % (QBS) y 22,8 % (combinado); al 90 %, 33,7 %, 31,9 % y 32,2 %; QBS deja pasar unas 110 cuentas malas menos que el <i>boosting</i> (IC 80 a 142).</li><li><span class="tag t-med">MEDIDO</span> En unas 1.000 cuentas aprobadas por analistas (29,5 % malas), la mitad más segura según QBS tuvo 18,6 % de malas y la otra mitad 40,3 %.</li><li><span class="tag t-med">MEDIDO</span> Latencia mediana 0,48 s y p95 0,79 s; unos 2.400 <i>tokens</i> por cuenta y unos 0,08 USD por 1.000 cuentas, frente a 7 minutos de revisión manual.</li><li><span class="tag t-med">MEDIDO</span> Tarea 2: AUC 0,796 (QBS con 63 preguntas), 0,790 (<i>boosting</i> con 293 variables entrenado en los mismos registros) y 0,805 combinados.</li></ul>
-<p><b>Robustez y limitaciones.</b> <span class="tag t-aut">AUTORES</span> El segmento bajo el umbral está definido por el propio puntaje del <i>boosting</i>, lo que reduce su AUC dentro del segmento; QBS pudo ver información un poco posterior; un solo modelo de decisión, una empresa y un periodo; el análisis de analistas solo incluye cuentas aprobadas; sin ablaciones, así que parte del desempeño puede venir de la regla que marcó la cuenta. <span class="tag t-inf">INFERENCIA</span> Los autores pertenecen a la empresa que desarrolla el modelo de decisión. No se prueba la estabilidad de las respuestas en el tiempo ni frente a cambios de redacción.</p>
-<p><b>Aporte frente a trabajos previos.</b> Sus piezas no son nuevas (cuellos de botella de conceptos, CHiLL, Rule Forest); el aporte es la evaluación contra un <i>boosting</i> maduro de producción y dentro de las cuentas aprobadas por analistas.</p>
-<p><b>Cómo aplicarlo.</b> Usa preguntas de lenguaje natural como variables adicionales, no como reemplazo del modelo, y evalúalas donde tu modelo discrimina peor.</p>
-<p><b>Glosario breve.</b> Modelo de decisión: LLM que devuelve probabilidades por respuesta. Cuello de botella: predecir solo a través de conceptos legibles. Identidad sintética: piezas reales de varias personas combinadas. Ajuste cruzado: puntuar cada caso con un modelo que no lo vio. AP: resumen de precisión-recall.</p>
-<p><b>Frase para recordar:</b> el <i>boosting</i> cuenta; las preguntas leen.</p>
+<div class="tbl"><table><thead><tr><th>Librería</th><th>Detectores</th><th>Ejecución</th><th>Estado que reportan los autores (oct 2026)</th></tr></thead><tbody><tr><td>Frouros</td><td class="num">32</td><td>Lotes y flujo</td><td>Sin versión nueva desde septiembre de 2024</td></tr><tr><td>Evidently</td><td class="num">25</td><td>Lotes</td><td>Activa, comunidad grande</td></tr><tr><td>Alibi Detect</td><td class="num">17</td><td>Lotes y en línea</td><td>Licencia que restringe uso en producción</td></tr><tr><td>River</td><td class="num">8</td><td>Flujo</td><td>Activa, comunidad grande</td></tr><tr><td>NannyML</td><td class="num">8</td><td>Lotes por periodos</td><td>Sin cambios desde julio de 2025</td></tr><tr><td>Deepchecks</td><td class="num">8</td><td>Lotes</td><td>Sin versión nueva desde diciembre de 2024</td></tr><tr><td>popmon</td><td class="num">7</td><td>Lotes por periodo</td><td>Poca actividad</td></tr></tbody></table></div>
+<ul><li><span class="tag t-med">MEDIDO</span> Son 105 detectores y 59 métodos distintos; 36 métodos existen en una sola librería.</li><li><span class="tag t-med">MEDIDO</span> El PSI está en Frouros, Evidently, Deepchecks y popmon. Deepchecks lo aplica solo a variables categóricas y pone un piso de 1 % a cada proporción; popmon suma una constante pequeña a cada tramo.</li><li><span class="tag t-med">MEDIDO</span> Kolmogorov–Smirnov también cambia: Deepchecks compara el estadístico con un corte fijo de 0,2, Alibi Detect corrige por comparaciones múltiples y NannyML fija la alerta según la variación histórica de la referencia.</li><li><span class="tag t-med">MEDIDO</span> La deriva de concepto con etiquetas solo está bien cubierta en River y Frouros, y se limita a vigilar el flujo de errores.</li><li><span class="tag t-med">MEDIDO</span> Ninguna librería trae un método propio para P(y); Evidently y Deepchecks ofrecen una interfaz para la variable objetivo, con las mismas pruebas de siempre.</li><li><span class="tag t-med">MEDIDO</span> Solo NannyML estima el desempeño sin etiquetas.</li></ul>
+<p><b>Robustez y limitaciones.</b> <span class="tag t-aut">AUTORES</span> Es una foto de octubre de 2026; contar detectores exige juicio y los desarrolladores no confirmaron la clasificación; no se mide precisión, demora ni costo. <span class="tag t-inf">INFERENCIA</span> Las estrellas y los <i>commits</i> dicen poco sobre si el cálculo es correcto. Faltan las librerías propias del scoring, como optbinning, y el ejemplo de crédito es didáctico, sin datos.</p>
+<p><b>Aporte frente a trabajos previos.</b> Las revisiones de Gama et al. (2014) o Hinder et al. (2024) ordenan conceptos y algoritmos; esta conecta cada método con su implementación concreta.</p>
+<p><b>Cómo aplicarlo.</b> Acompaña cada alerta con la señal vigilada, la regla, la configuración y la versión de la herramienta.</p>
+<p><b>Glosario breve.</b> PSI: distancia entre dos distribuciones por tramos. Referencia: muestra contra la que se compara. Piso: valor mínimo para un tramo vacío. Error en flujo: secuencia de aciertos y fallos del modelo. Licencia BSL: código visible con uso en producción restringido.</p>
+<p><b>Frase para recordar:</b> un PSI sin su receta es un número sin unidad.</p>
       </div></details>
     </article>
     <article class="piece">
       <div class="piece-head"><span class="rank">4</span>
-        <h2><a href="https://arxiv.org/abs/2612.22542" target="_blank" rel="noopener">Hierarchical LLM-as-a-Judge for Enterprise Model Governance: Risk-Aware ML Release Decisions through Context Engineering</a></h2>
-        <div class="byline">Sumit Wadhwa, Victor Caetano, Ehsan Davani y Hemant Deshpande (Dell Technologies). arXiv v1, 14 dic 2026</div>
+        <h2><a href="https://www.bankofengland.co.uk/working-paper/2026/drivers-of-credit-risk-of-leveraged-corporates" target="_blank" rel="noopener">Drivers of credit risk of leveraged corporates</a></h2>
+        <div class="byline">Giovanni Covi y Tihana Škrinjarić. Banco de Inglaterra, Staff Working Paper 1.221, 18 dic 2026</div>
       </div>
-      <div class="chips"><span class="chip topic">Gobierno y riesgo de modelo</span><span class="chip">40 modelos en producción</span><span class="chip">Sin código</span></div>
-      <details class="more ctx"><summary>Contexto previo: gobierno de modelos y LLM como juez</summary><div class="body">
-<p><b>Qué es:</b> el gobierno de modelos (<i>model governance</i>) decide si un modelo reentrenado puede pasar a producción y vigila que siga sano. El riesgo de modelo (<i>model risk</i>) es la pérdida por usar un modelo equivocado o mal usado. Un LLM como juez (<i>LLM-as-a-judge</i>) usa un modelo de lenguaje para evaluar algo según una rúbrica.</p>
-<p><b>De qué se compone:</b> (1) las señales de salud: desempeño (AUC, KS, error), negocio (aprobación, pérdida), servicio (latencia, cobertura) y estabilidad (PSI por variable y por segmento); (2) los umbrales de aceptación; (3) la decisión: aprobar (Go), aprobar con condiciones o rechazar (No-Go); (4) el revisor humano, que firma; (5) la memoria: decisiones pasadas y sus razones.</p>
-<p><b>Cómo se ha trabajado:</b> en banca, con la guía SR 11-7 de la Reserva Federal y la OCC (2011), que pide validación independiente, monitoreo continuo y documentación; en la práctica, con tableros de PSI y umbrales fijos (el clásico 0,1 y 0,25) y comités mensuales. En ML, con rúbricas de preparación para producción y validadores automáticos que comparan con una línea base. El LLM como juez se popularizó para evaluar texto generado (Zheng et al., 2023).</p>
-<p><b>Dónde está la dificultad:</b> con muchos modelos y segmentos, las señales se cuentan por miles y siempre hay alguna fuera de rango por azar; los umbrales fijos dan falsas alarmas o se ignoran. Darle esas miles de señales a un LLM sin contexto produce aprobaciones o rechazos sin criterio. Y un resumen de cartera puede esconder una caída grave en un solo segmento.</p>
-<p><b>Ejemplo intuitivo (números ilustrativos):</b> un modelo con 10 métricas en 50 segmentos tiene 500 señales. Si cada una sale de su rango normal el 5 % de las veces por azar, cada mes aparecen unas 25 alertas aunque nada haya cambiado. Si en cambio se comparan con el rango histórico propio de cada señal y se ordenan por importancia, el revisor ve primero las 5 que importan.</p>
-<p><b>Conexión:</b> el paper construye primero un tablero determinista calibrado con la historia de cada modelo y solo después le pide al LLM que interprete y recomiende. Para el lector, conecta su monitoreo con PSI y el auditor de su agente.</p>
+      <div class="chips"><span class="chip topic">PD por segmento y estrés</span><span class="chip">Empresas</span><span class="chip">Datos comerciales</span></div>
+      <details class="more ctx"><summary>Contexto previo: un modelo para todos o uno por segmento</summary><div class="body">
+<p><b>Qué es:</b> segmentar un modelo de probabilidad de <i>default</i> (PD) es decidir si toda la cartera comparte los mismos coeficientes (modelo agrupado, <i>pooled</i>) o si cada grupo tiene los suyos. Una empresa apalancada (<i>leveraged corporate</i>) es la que carga mucha deuda frente a sus ganancias.</p>
+<p><b>De qué se compone:</b> (1) la definición de los segmentos; (2) las variables, que suelen mezclar razones financieras y macroeconomía; (3) los coeficientes, que miden sensibilidad; (4) el nivel base de riesgo de cada grupo. Dos segmentos pueden diferir solo en nivel, y entonces basta un intercepto; o en sensibilidad, y entonces hacen falta interacciones o modelos separados.</p>
+<p><b>Cómo se ha trabajado:</b> para PD de empresas, desde Altman (1968) con razones financieras hasta Shumway (2001) con modelos de riesgo en el tiempo. El modelo de Cox (1972) describe la tasa instantánea de <i>default</i> como h(t) = h₀(t) · exp(β · x): un riesgo base que cambia con el tiempo, multiplicado por el efecto de las variables. Al acumular esa tasa se obtiene la PD a cualquier plazo, también la de vida completa que pide NIIF 9. En scorecards de consumo la segmentación es rutina: nuevos y recurrentes, con historial y sin historial.</p>
+<p><b>Dónde está la dificultad:</b> separar reduce los eventos por modelo y vuelve inestables los coeficientes del grupo con pocos malos. No separar promedia sensibilidades y puede subestimar al grupo más riesgoso justo en una crisis. Además, un buen AUC global no revela el problema, porque ordenar bien no es lo mismo que acertar el nivel.</p>
+<p><b>Ejemplo intuitivo (números ilustrativos):</b> dos grupos de igual tamaño tienen PD de 2 % y 6 %. Al caer el PIB, el primero sube a 2,5 % y el segundo a 12 %. Un modelo con una sola sensibilidad al PIB reparte el golpe: predice algo como 3,7 % y 10,8 %. El total cuadra; cada segmento, no.</p>
+<p><b>Conexión:</b> el paper pregunta si las empresas apalancadas necesitan su propio modelo de PD. Para el lector, la pregunta es la misma que en sus segmentos de consumo, sobre todo en estrés.</p>
       </div></details>
-      <dl class="facts"><div><dt>Qué cambia</dt><dd>Separa los hechos de la interpretación: una capa determinista calcula unas 1.000 señales por modelo, las compara con su propio rango histórico y deja de 200 a 300 priorizadas con un puntaje de riesgo; tres etapas de LLM resumen por modelo, por cartera y recomiendan, con firma humana.</dd></div><div><dt>Por qué importa</dt><dd>Es una plantilla de gobierno de modelos que escala con la cartera y que se puede empezar sin LLM, con la capa determinista.</dd></div><div><dt>Evidencia y limitaciones</dt><dd><span class="tag t-med">MEDIDO</span> En unas 200 decisiones de lanzamiento, con contexto calibrado la precisión de Go pasa de 57 % a 96 % y el recall de 17 % a 80 % frente a un <i>prompt</i> simple; los aplazamientos bajan de 65 % a 11 %. <span class="tag t-aut">AUTORES</span> Una empresa, modelos de recomendación y pronóstico, no de crédito. <span class="tag t-inf">INFERENCIA</span> No separa el aporte del LLM del de la calibración.</dd></div><div><dt>Experimento sugerido</dt><dd>Con tu historia de monitoreo, calcula para cada señal (PSI por variable, AUC y KS por cosecha, tasa de aprobación) su rango P5–P95 de los 12 meses anteriores y un puntaje de riesgo ponderado. Baseline: umbrales fijos de PSI. Métrica: alertas por mes y coincidencia con los meses en que hubo intervención real.</dd></div></dl>
-      <div class="res"><b>Código y datos:</b> No publican código ni datos; dan el algoritmo, las fórmulas y un ejemplo sintético en los apéndices.</div>
-      <section class="aplica" aria-label="Cómo lo aplicas tú"><h4>Cómo lo aplicas tú <span class="ver">Adoptar ya</span></h4><p>Solo la capa determinista: no necesita LLM, usa tus métricas actuales y reduce ruido en el monitoreo.</p><ul><li><b>Lo que ya sabes que te sirve:</b> monitoreo con PSI, AUC y KS por cosecha, validación fuera de tiempo y comités de modelo. En <code>credit-risk-agent-lab</code> ya tienes un auditor, firma humana, evals con juez LLM, backtest y CI.</li><li><b>Lo nuevo para ti:</b> los rangos de aceptación por señal calculados con la historia propia de cada modelo y recalibrados con decisiones pasadas, el puntaje de riesgo con tope y la evaluación que separa errores de razonamiento de errores por información que no estaba en los datos. Es estadística descriptiva que dominas; el diseño de evaluación es lo valioso <span class="tag t-inf">INFERENCIA</span>.</li><li><b>Dónde lo aplicas:</b><ul><li>En tu trabajo: en el comité o reporte mensual de monitoreo de scorecards, para reemplazar umbrales fijos de PSI por rangos propios por modelo y segmento, y presentar primero las desviaciones que importan <span class="tag t-inf">INFERENCIA</span>.</li><li>En tus repos: en <code>credit-risk-agent-lab</code>, como contexto determinista para el auditor y para tu juez LLM; la métrica de "validez de No-Go" (el problema era real aunque se aceptara el riesgo) sirve para tus evals.</li></ul></li><li><b>Primer paso (≤ 2 horas):</b> toma 12 meses de PSI por variable de un scorecard, calcula P5 y P95 por variable con los meses previos a cada mes, la desviación normalizada y cuántas alertas habrías tenido frente a la regla PSI &gt; 0,25.</li></ul></section>
+      <dl class="facts"><div><dt>Qué cambia</dt><dd>Estima un modelo de Cox para todas las empresas, otro para las apalancadas y otro para el resto, con las mismas variables, y compara sensibilidades. Según los autores, es el primer estudio con un modelo de PD dedicado a empresas apalancadas.</dd></div><div><dt>Por qué importa</dt><dd>Un modelo agrupado puede cuadrar en el total y subestimar al segmento más frágil, que es el que define la pérdida en un escenario adverso.</dd></div><div><dt>Evidencia y limitaciones</dt><dd><span class="tag t-med">MEDIDO</span> El coeficiente del crecimiento del PIB global es −16,2 en apalancadas y −3,8, no significativo, en las demás. <span class="tag t-aut">AUTORES</span> El modelo agrupado subestima la PD de las apalancadas en casi todos los sectores. <span class="tag t-inf">INFERENCIA</span> Esa comparación es gráfica: no hay una tabla de métricas fuera de muestra, y el sobremuestreo con SMOTE puede alterar el nivel de la PD y los errores estándar.</dd></div><div><dt>Experimento sugerido</dt><dd>En Lending Club, por plazo (36 y 60 meses): logística agrupada, agrupada con interacciones y una por segmento, con desempleo rezagado. Baseline: agrupada con intercepto por segmento. Métrica: observado sobre esperado por segmento y trimestre, y Brier fuera de tiempo.</dd></div></dl>
+      <div class="res"><b>Código y datos:</b> Sin código. Datos de Refinitiv Eikon y S&amp;P Capital IQ, de pago. Para el experimento: <a href="https://www.kaggle.com/datasets/wordsforthewise/lending-club" target="_blank" rel="noopener">Lending Club en Kaggle</a> y <a href="https://pypi.org/project/lifelines/" target="_blank" rel="noopener">lifelines</a> si prefieres Cox (ambos respondieron 200).</div>
+      <section class="aplica" aria-label="Cómo lo aplicas tú"><h4>Cómo lo aplicas tú <span class="ver">Probar en el lab</span></h4><p>La idea se traslada bien a consumo; la evidencia de este paper no basta para copiar su especificación.</p><ul><li><b>Lo que ya sabes que te sirve:</b> segmentación de scorecards, calibración, cosechas, forecasting de cartera y econometría. Una interacción entre segmento y macroeconomía no tiene misterio para un economista.</li><li><b>Lo nuevo para ti:</b> el modelo de Cox con variables que cambian en el tiempo, que está en lo que estás aprendiendo (supervivencia y PD de vida completa). Con <code>lifelines</code> toma un par de días entender el formato de datos por periodo <span class="tag t-inf">INFERENCIA</span>. Las razones financieras de empresas no aplican a tu cartera.</li><li><b>Dónde lo aplicas:</b><ul><li>En tu trabajo: revisa si tu forecasting usa una sola sensibilidad macro para clientes nuevos y recurrentes. Si es así, compara observado y esperado por segmento en el peor trimestre que tengas <span class="tag t-inf">INFERENCIA</span>.</li><li>En tus repos: en <code>credit-risk-agent-lab</code>, por plazo o subgrado, donde ya tienes un campeón único; y en la ruta de Riesgo de Crédito, junto a la PD de vida completa.</li></ul></li><li><b>Primer paso (≤ 2 horas):</b> calcula observado sobre esperado de tu campeón de Lending Club por plazo y año de originación. Si un plazo se sale de forma sistemática, agrega la interacción antes de separar modelos.</li></ul></section>
       <details class="more"><summary>Resumen ampliado en español</summary><div class="body">
-<p>Leí el texto completo en HTML de arXiv, con los apéndices A (conteos) y B (ejemplo sintético).</p>
-<p><b>Problema y motivación.</b> <span class="tag t-aut">AUTORES</span> Los <i>pipelines</i> reentrenan decenas de modelos en horas, pero la decisión de lanzarlos sigue siendo humana y lenta. Cada modelo tiene cerca de 1.000 señales (10 métricas en 50 segmentos ya son 500), los umbrales son tácitos y diagnosticar una caída cuesta. Darle todo al LLM sin contexto no funciona.</p>
+<p>Leí el texto principal en PDF y las tablas A2 y A3; los gráficos los reporto solo por lo que dice el texto.</p>
+<p><b>Problema y motivación.</b> <span class="tag t-aut">AUTORES</span> El mercado de préstamos apalancados casi se duplicó en la década hasta 2022, con tasas flotantes y estándares más laxos. La banca cobra ese riesgo en el precio, pero la literatura casi no ha estudiado si esas empresas entran en <i>default</i> con una dinámica propia. La pregunta: ¿deben modelarse aparte?</p>
 <p><b>Conceptos clave.</b></p>
-<ul><li>Ingeniería de contexto (<i>context engineering</i>): preparar de forma determinista lo que el LLM ve.</li><li>Rango de aceptación: percentiles 5 y 95 de la señal en las corridas de los 12 a 24 meses anteriores, más un piso absoluto.</li><li>Desviación normalizada d: cuánto sale la señal de su rango, dividido por el ancho del rango; 0 si está dentro.</li><li>Puntaje de riesgo R: promedio ponderado por severidad e importancia de las desviaciones, con tope.</li><li>Memoria episódica (<i>episodic memory</i>): registro de señales, recomendaciones y decisiones del revisor con sus razones.</li></ul>
-<p><b>Datos.</b> Unos 40 modelos tabulares (XGBoost, LightGBM, modelos aditivos y regresión lineal) de recomendación y pronóstico por región, línea de producto y tamaño de pedido, en una empresa. Unas 200 decisiones de lanzamiento evaluadas con las mismas tres configuraciones; cerca de 82 % de las decisiones del revisor fueron Go. Datos privados.</p>
+<ul><li>Modelo de riesgos proporcionales de Cox (<i>Cox proportional hazards</i>): tasa de <i>default</i> = riesgo base por sector × exp(β · variables).</li><li>Cobertura de intereses (<i>interest coverage ratio</i>, ICR): ganancia operativa dividida por intereses. Los autores separan los casos negativos.</li><li>Riesgo de refinanciación (<i>refinancing risk</i>): no poder renovar la deuda que vence pronto.</li><li>SMOTE: crea casos sintéticos de la clase rara para balancear la muestra.</li><li>Concordancia (<i>concordance</i>): equivalente del AUC en supervivencia.</li></ul>
+<p><b>Datos.</b> 3.328 empresas no financieras del Reino Unido, Estados Unidos y la zona euro, calificadas o con bonos calificados; 1.416 son apalancadas. Estados Unidos aporta cerca del 80 %. Cerca del 19 % entró en <i>default</i>. Estados financieros trimestrales de 2000 a 2018. Datos comerciales, no públicos.</p>
 <p><b>Método paso a paso.</b></p>
-<ol><li>Nivel 0, determinista: rangos históricos por señal, desviación, prioridad = d × severidad × importancia, señales obligatorias (violaciones de piso y KPI principales) y el resto hasta 200 a 300; puntaje R. Los rangos se recalibran para reproducir decisiones pasadas, usando solo lanzamientos anteriores.</li><li>Nivel 1: el LLM resume unas 10 conclusiones por modelo, cada una con sus señales.</li><li>Nivel 2: el LLM busca patrones comunes en la cartera (un <i>drift</i> compartido de una variable de origen).</li><li>Nivel 3: por modelo, combina lo anterior con su perfil de riesgo, propone hipótesis de diagnóstico y recomienda Go, Go condicional o No-Go. Ante evidencia mixta, aplaza.</li><li>Todo corre en gpt-oss-20b, un modelo de pesos abiertos, con entradas y salidas JSON; el LLM no puede cambiar números.</li></ol>
-<p><b>Resultados.</b></p>
-<div class="tbl"><table><thead><tr><th>Métrica</th><th><i>Prompt</i> simple</th><th>Reglas de política</th><th>Marco completo</th></tr></thead><tbody><tr><td>Precisión de Go</td><td>57 %</td><td>80 %</td><td>96 % (91 a 98)</td></tr><tr><td>Recall de Go</td><td>17 %</td><td>44 %</td><td>80 % (73 a 85)</td></tr><tr><td>Precisión de No-Go por decisión</td><td>18 %</td><td>47 %</td><td>62 % (47 a 75)</td></tr><tr><td>Validez de No-Go</td><td>50 %</td><td>84 %</td><td>95 % (84 a 99)</td></tr><tr><td>Recall de No-Go</td><td>11 %</td><td>25 %</td><td>72 % (56 a 84)</td></tr><tr><td>Aplazamientos</td><td>65 %</td><td>46 %</td><td>11 %</td></tr><tr><td>Go incorrectos: razonamiento / fuera de contexto</td><td>19 / 2</td><td>15 / 3</td><td>1 / 5</td></tr></tbody></table></div>
-<ul><li><span class="tag t-med">MEDIDO</span> 131 de 137 recomendaciones Go coincidieron con el revisor; de los 31 lanzamientos rechazados con evidencia observable, el sistema marcó 30 como No-Go o Go condicional.</li><li><span class="tag t-med">MEDIDO</span> De 42 No-Go, 16 se lanzaron igual: 14 con aceptación de riesgo documentada y 2 porque el problema no era real.</li><li><span class="tag t-med">MEDIDO</span> Los revisores contradijeron 22 de 179 recomendaciones no aplazadas (12 %).</li><li><span class="tag t-med">MEDIDO</span> Esfuerzo por modelo de 1 a 2 días a unas 2 horas; revisión de cartera de semanas a días (registros operativos, no un estudio controlado).</li></ul>
-<p><b>Robustez y limitaciones.</b> <span class="tag t-aut">AUTORES</span> Una organización; cerca de 36 No-Go por etapa, con intervalos anchos y optimistas porque los modelos se repiten; las tres etapas cambian contexto y <i>prompt</i> a la vez y no hay un baseline que use solo el puntaje R; la referencia es la decisión del revisor, no el resultado real; los modelos nuevos no tienen historia, y un modelo siempre débil se ve normal frente a sí mismo. <span class="tag t-inf">INFERENCIA</span> Sin código. Para crédito faltaría incluir métricas de desempeño que maduran tarde (mora a 6 o 12 meses).</p>
-<p><b>Aporte frente a trabajos previos.</b> Frente a validadores que comparan con umbrales fijos y a jueces LLM de texto, aplica el juez a evidencia cuantitativa calibrada por modelo, con retorno de la vista de cartera a cada decisión y una evaluación que separa errores de razonamiento de errores por falta de contexto.</p>
-<p><b>Cómo aplicarlo.</b> Calibra cada señal contra la historia de su propio modelo antes de alertar, y deja al LLM solo la interpretación.</p>
-<p><b>Glosario breve.</b> Go condicional: aplazar a revisión enfocada. Rango de aceptación: P5–P95 histórico. Validez de No-Go: el problema señalado era real. Error fuera de contexto: la información decisiva no estaba en los datos. Sesgo de automatización: confiar de más en la recomendación.</p>
-<p><b>Frase para recordar:</b> el código establece los hechos; el LLM los interpreta.</p>
+<ol><li>Define las variables por categoría (apalancamiento, liquidez, rentabilidad, solvencia y macro) y descarta las muy correlacionadas.</li><li>Aplica SMOTE para el desbalance.</li><li>Estima seis versiones del modelo de Cox para toda la muestra, con riesgo base por sector y variables rezagadas.</li><li>Reestima la versión 1 en apalancadas y no apalancadas, y prueba si los coeficientes difieren.</li><li>Repite con un modelo agrupado con interacciones, como control.</li><li>Entrena con el 90 % inicial del periodo y evalúa con el 10 % final.</li></ol>
+<p><b>Resultados.</b> Coeficientes de la tabla 2:</p>
+<div class="tbl"><table><thead><tr><th>Variable</th><th>Todas</th><th>Apalancadas</th><th>No apalancadas</th></tr></thead><tbody><tr><td>Deuda bruta sobre activos</td><td class="num">1,006</td><td class="num">1,035</td><td class="num">1,688</td></tr><tr><td>Deuda corriente sobre deuda total</td><td class="num">1,672</td><td class="num">1,794</td><td class="num">1,148</td></tr><tr><td>Rentabilidad sobre activos</td><td class="num">−0,646</td><td class="num">−0,467</td><td class="num">−2,813</td></tr><tr><td>Cobertura de intereses</td><td class="num">−0,506</td><td class="num">−0,686</td><td class="num">−0,454</td></tr><tr><td>Crecimiento del PIB global</td><td class="num">−18,356</td><td class="num">−16,183</td><td>−3,763 (no significativo)</td></tr><tr><td>Crecimiento de las acciones</td><td class="num">−7,090</td><td class="num">−5,721</td><td class="num">−12,568</td></tr><tr><td>Cambio del desempleo</td><td class="num">0,464</td><td class="num">1,102</td><td class="num">−1,657</td></tr><tr><td>Concordancia</td><td class="num">0,791</td><td class="num">0,779</td><td class="num">0,880</td></tr></tbody></table></div>
+<ul><li><span class="tag t-med">MEDIDO</span> En las apalancadas pesan más la deuda de corto plazo, la cobertura de intereses y el ciclo; en las demás, la rentabilidad, el nivel de deuda y los precios de mercado.</li><li><span class="tag t-med">MEDIDO</span> Todos los coeficientes difieren entre los dos grupos en modelos separados; con interacciones, no todas las diferencias son significativas.</li><li><span class="tag t-aut">AUTORES</span> El modelo agrupado subestima la PD de las apalancadas en casi todos los sectores, también en la crisis de 2008. El modelo dedicado se acerca mucho más a lo observado.</li><li><span class="tag t-aut">AUTORES</span> El modelo falla más en el Reino Unido y la zona euro, y tiende a sobrestimar la PD en épocas de calma.</li></ul>
+<p><b>Robustez y limitaciones.</b> <span class="tag t-aut">AUTORES</span> Las relaciones son asociaciones, no efectos causales; hay pocos <i>default</i> entre las no apalancadas; SMOTE puede llevar a sobrepredecir y no lo exploran. <span class="tag t-inf">INFERENCIA</span> La tabla 2 reporta 1.320.060 observaciones, más de lo que darían 3.328 empresas en 76 trimestres (unas 253.000 como máximo); parece incluir las filas sintéticas, y eso haría ver los errores estándar más pequeños de lo que son. La sección fuera de muestra muestra curvas de todo el periodo, y la crisis de 2008 cae dentro del 90 % de entrenamiento, así que ese ajuste no es fuera de muestra. El umbral exacto que define "apalancada" no lo encontré en el texto. El desempleo con signo negativo en las no apalancadas puede ser inestabilidad por pocos eventos.</p>
+<p><b>Aporte frente a trabajos previos.</b> Los modelos de Shumway (2001), Chava y Jarrow (2004) o Bonfim (2009) agrupan empresas o separan por sector; este separa por régimen de deuda.</p>
+<p><b>Cómo aplicarlo.</b> Prueba interacciones entre segmento y macro antes de separar modelos, y juzga por calibración en cada segmento, no por AUC global.</p>
+<p><b>Glosario breve.</b> Agrupado: un solo juego de coeficientes. Riesgo base: tasa de <i>default</i> sin efecto de variables. ICR: veces que la ganancia cubre los intereses. SMOTE: sobremuestreo sintético. Observado sobre esperado: razón entre <i>default</i> real y predicho.</p>
+<p><b>Frase para recordar:</b> un modelo que cuadra en el total puede equivocarse en cada segmento.</p>
       </div></details>
     </article>
   </div>
 
-  <div class="prio"><div><b>Prioridad de lectura</b><strong>la 01, <i>Policy Learning under Distribution Shift … Consumer Credit Allocation</i>.</strong> Es la única de la semana sobre decisiones de cupo con inferencia causal, conecta con lo que estás aprendiendo (IPW, uplift) y su ablación muestra algo útil para comités: la robustez aporta incluso si reentrenas cada trimestre. Lee las secciones 3.1, 5 y el apéndice E.2 sobre cómo medir el cambio de cartera.</div><div><b>Prioridad de experimentación</b><strong>la 02, <i>HardMonotonicRiskNet</i>.</strong> La salida aditiva con softplus se prueba en una tarde con Lending Club y <code>scipy</code>, mide un problema que tus modelos por ventana probablemente tienen (PD corta mayor que la larga) y te acerca a la PD de vida completa de NIIF 9 sin deep learning.</div></div>
+  <div class="prio"><div><b>Prioridad de lectura</b><strong>la 02, <i>NuFormer 2.0</i>.</strong> Es la referencia más cercana a tu mercado: <i>default</i> real en Brasil, México y Colombia. Léela con una pregunta fija: cuánto agrega sobre un buen modelo tabular. Empieza por la tabla 5 y la sección 8, y salta la infraestructura de entrenamiento (sección 6).</div><div><b>Prioridad de experimentación</b><strong>la 01, <i>Global Fidelity Hides Queue Churn</i>.</strong> Cuesta una tarde, usa el LightGBM que ya tienes en el lab y deja un control reutilizable: cuántas decisiones cambian en el corte al cambiar de modelo, y cuántas cambiarían solo por la semilla.</div></div>
 
-  <div class="follow"><b>En seguimiento</b><ul><li><a href="https://arxiv.org/abs/2612.21061" target="_blank" rel="noopener">Before the Fall: Large-Scale Prediction of Bankruptcy and Default from Heterogeneous Data</a> (13 dic): 5,3 millones de observaciones empresa-año de Italia (2010–2024) con balances y datos granulares de crédito; CatBoost y AutoGluon superan a TabPFN y RealMLP, con AUC de 0,9464 en <i>default</i> pero PR-AUC de 0,4079. Empresas, no consumo; solo leí el abstract.</li><li><a href="https://arxiv.org/abs/2612.13650" target="_blank" rel="noopener">When Early Offline Evaluation Rejects Better Conversion Models</a> (8 dic): con etiquetas que aún están llegando, la comparación temprana favorece al modelo equivocado; propone declarar ganador solo si IPCW e imputación coinciden. Es el mismo problema de cosechas inmaduras al comparar scorecards; solo leí el abstract.</li><li><a href="https://arxiv.org/abs/2612.21883" target="_blank" rel="noopener">Importance is not influence: separating what matters from what is favourable in explainable AI</a> (14 dic): muestra con <i>credit scoring</i> que SHAP asigna casi cero a variables críticas cuando su valor está cerca de la referencia, y propone CIU para separar importancia de favorabilidad. Útil para códigos de razón; solo leí el abstract.</li><li><a href="https://arxiv.org/abs/2612.11965" target="_blank" rel="noopener">Mortgage-Bench: A Benchmark for End-to-End Mortgage Loan Processing Agents</a> (enviado el 7 dic; cae en la ventana anterior, pero esa edición no lo recogió): 150 casos sintéticos de hipotecas; sin los umbrales en el <i>prompt</i>, una heurística sin LLM acierta más decisiones que los agentes. Interesa para las reglas duras de tu agente; solo leí el abstract.</li></ul></div>
+  <div class="follow"><b>En seguimiento</b><ul><li><a href="https://arxiv.org/abs/2612.23676" target="_blank" rel="noopener">Unsupervised LSTM-Autoencoder for Credit Card Fraud Screening under a Fixed Review Budget</a> (15 dic): sin etiquetas al puntuar, revisar cerca de 1 % de las transacciones captura casi cuatro de cada cinco fraudes, pero la red recurrente no agrega valor frente a un autoencoder denso diez veces más pequeño. Complementa la pieza 01; solo leí el abstract.</li><li><a href="https://arxiv.org/abs/2612.32085" target="_blank" rel="noopener">Calibration-Enhancing Penalization for logistic regression</a> (19 dic): una logística que castiga la descalibración y sigue siendo una logística. En los datos Adult la descalibración global bajó 67 %, pero la que depende de variables subió 46 %. Promete para scorecards, con evidencia mixta; leí el abstract y las primeras secciones.</li><li><a href="https://www.eba.europa.eu/publications-and-media/press-releases/eba-finds-evidence-environmental-and-social-factors-affect-credit-risk-supports-using-supervisory" target="_blank" rel="noopener">Informe de la EBA sobre factores ambientales y sociales en el riesgo de crédito</a> (17 dic): la asociación es clara con las calificaciones internas y débil con los <i>default</i> observados; la EBA no apoya un requisito de capital específico por ahora. Solo leí el comunicado.</li><li><a href="https://arxiv.org/abs/2612.25964" target="_blank" rel="noopener">Tabular Foundation Models Across Data Regimes</a> (16 dic): TabPFN-v2 gana con pocos datos y su ventaja en AUC se reduce cerca de 75 % al usar toda la muestra, con más memoria y latencia. Útil para segmentos pequeños; solo leí el abstract.</li></ul></div>
 
   <div class="routine"><b>Ediciones en GitHub:</b>
     <ul>
-      <li><a href="https://github.com/neiderolaya26/learning/blob/topicos/topicos/riesgo/2026-12-15.md" target="_blank" rel="noopener">2026-12-15</a> (esta edición)</li>
+      <li><a href="https://github.com/neiderolaya26/learning/blob/topicos/topicos/riesgo/2026-12-22.md" target="_blank" rel="noopener">2026-12-22</a> (esta edición)</li>
+      <li><a href="https://github.com/neiderolaya26/learning/blob/topicos/topicos/riesgo/2026-12-15.md" target="_blank" rel="noopener">2026-12-15</a>: cupos robustos al cambio de cartera, PD coherente entre horizontes, preguntas como variables de fraude y tablero de gobierno de modelos.</li>
       <li><a href="https://github.com/neiderolaya26/learning/blob/topicos/topicos/riesgo/2026-12-08.md" target="_blank" rel="noopener">2026-12-08</a>: modelo simple dueño de los rechazos, destilación simbólica en un banco digital, fraude por costo y un árbol para todos los horizontes de supervivencia.</li>
       <li><a href="https://github.com/neiderolaya26/learning/blob/topicos/topicos/riesgo/2026-12-01.md" target="_blank" rel="noopener">2026-12-01</a>: cosechas inmaduras, sesgo del ICI en segmentos pequeños, monotonía federada y equidad de LLM en las razones de rechazo.</li>
       <li><a href="https://github.com/neiderolaya26/learning/blob/topicos/topicos/riesgo/2026-11-24.md" target="_blank" rel="noopener">2026-11-24</a>: monitoreo de nivel frente a pendiente, agentes de validación contra un grupo de control, LLM sin etiquetas y <i>benchmarks</i> de supervivencia.</li>
@@ -352,10 +351,10 @@ tr.best td{font-weight:600}
   <div class="filter" role="group" aria-label="Filtrar por tema">
     <button class="btn" type="button" data-f="all" aria-pressed="true">Todas</button>
     <button class="btn" type="button" data-f="conceptos" aria-pressed="false">Conceptos</button>
-    <button class="btn" type="button" data-f="cupos" aria-pressed="false">Cupos robustos</button>
-    <button class="btn" type="button" data-f="mono" aria-pressed="false">PD monótona</button>
-    <button class="btn" type="button" data-f="qbs" aria-pressed="false">Preguntas y fraude</button>
-    <button class="btn" type="button" data-f="gob" aria-pressed="false">Gobierno de modelos</button>
+    <button class="btn" type="button" data-f="cola" aria-pressed="false">Cola de revisión</button>
+    <button class="btn" type="button" data-f="nubank" aria-pressed="false">NuFormer</button>
+    <button class="btn" type="button" data-f="deriva" aria-pressed="false">Deriva y PSI</button>
+    <button class="btn" type="button" data-f="segmentos" aria-pressed="false">PD por segmento</button>
   </div>
   <div class="stack" id="quiz"></div>
 </section>
@@ -368,74 +367,74 @@ tr.best td{font-weight:600}
   <div class="stack">
     <div class="ex">
       <span class="dummy-flag">DATOS INVENTADOS</span>
-      <h2>1 · ¿Subir el cupo a quién, si la cartera cambia?</h2>
-      <p>6.000 clientes inventados en tres grupos: compradores normales (70 %), compradores intensos (25 %) y compradores intensos que a veces caen con una pérdida grande (5 %). Una política simple no distingue al grupo riesgoso de los demás clientes; una más rica sí lo separa. Mueve el radio de robustez y cuánto crece el grupo riesgoso al desplegar.</p>
+      <h2>1 · El mismo AUC, otra cola</h2>
+      <p>20.000 transacciones inventadas con cerca de 2 % de fraude. Un modelo grande arma la cola de revisión. Un modelo comprimido copia su puntaje con algo de error, y un reentrenamiento con otra semilla también lo mueve un poco. Cambia el error y la capacidad de revisión.</p>
       <div class="controls">
-        <label for="c-eta">Radio de robustez η: <b id="c-etav">0,10</b>
-          <input type="range" id="c-eta" min="0" max="0.4" step="0.02" value="0.1"></label>
-        <label for="c-sh">Peso del grupo riesgoso al desplegar: <b id="c-shv">×2,0</b>
-          <input type="range" id="c-sh" min="1" max="4" step="0.25" value="2"></label>
+        <label for="f-n">Error del modelo comprimido: <b id="f-nv">0,50</b>
+          <input type="range" id="f-n" min="0.05" max="1.5" step="0.05" value="0.5"></label>
+        <label for="f-q">Capacidad de revisión: <b id="f-qv">1,0 %</b>
+          <input type="range" id="f-q" min="0.5" max="10" step="0.5" value="1"></label>
       </div>
       <div class="tbl"><table>
-        <thead><tr><th>Política</th><th class="num">Valor promedio</th><th class="num">Valor robusto (η)</th><th class="num">Valor con cartera cambiada</th></tr></thead>
-        <tbody id="c-body"></tbody>
+        <thead><tr><th>Modelo</th><th class="num">Acuerdo de etiquetas</th><th class="num">AUC</th><th class="num">Cola conservada</th><th class="num">Fraude capturado</th></tr></thead>
+        <tbody id="f-body"></tbody>
       </table></div>
-      <div class="outcome" id="c-out"></div>
-      <p class="takeaway"><b>Idea:</b> en promedio, la política simple y la rica casi empatan porque el grupo riesgoso es pequeño; el objetivo robusto pesa más sus pérdidas grandes y hace visible el valor de separarlo, que es lo que aparece cuando ese grupo crece. El paper lo mide con unos 70.000 clientes reales y valores estimados por IPW; estos clientes y sus números son inventados.</p>
+      <div class="outcome" id="f-out"></div>
+      <p class="takeaway"><b>Idea:</b> el acuerdo de etiquetas y el AUC casi no se mueven mientras la cola cambia mucho; la rotación entre semillas dice cuánto de ese cambio es normal. El paper lo mide con dos bases públicas de fraude y modelos LightGBM reales; estas transacciones y sus números son inventados.</p>
     </div>
 
     <div class="ex">
       <span class="dummy-flag">DATOS INVENTADOS</span>
-      <h2>2 · Dos modelos por ventana o la PD larga como la corta más algo</h2>
-      <p>20.000 créditos inventados con PD verdadera a 3 y a 6 meses anidadas. Los modelos independientes estiman cada logit con su propio error; el modelo aditivo estima la PD a 3 meses y, encima, un incremento siempre positivo. Mueve el error de estimación y la distancia entre horizontes.</p>
+      <h2>2 · ¿Cuánto agrega la secuencia a tu modelo tabular?</h2>
+      <p>Clientes inventados con un puntaje tabular y un puntaje de secuencia. Parte de lo que dice la secuencia ya está en las variables tabulares. Cambia cuánta información nueva trae y cuántos clientes tienes para evaluar.</p>
       <div class="controls">
-        <label for="m-s">Error de estimación (desv. en logit): <b id="m-sv">0,30</b>
-          <input type="range" id="m-s" min="0.05" max="0.8" step="0.05" value="0.3"></label>
-        <label for="m-g">Distancia entre horizontes
-          <select id="m-g"><option value="0.15">Pequeña</option><option value="0.45" selected>Media</option><option value="0.9">Grande</option></select></label>
+        <label for="s-w">Información nueva de la secuencia: <b id="s-wv">0,30</b>
+          <input type="range" id="s-w" min="0" max="1" step="0.05" value="0.3"></label>
+        <label for="s-n">Clientes para evaluar
+          <select id="s-n"><option value="1000">1.000</option><option value="4000" selected>4.000</option><option value="12000">12.000</option></select></label>
       </div>
       <div class="tbl"><table>
-        <thead><tr><th>Modelo</th><th class="num">Violaciones</th><th class="num">Brier 3 m</th><th class="num">Brier 6 m</th></tr></thead>
-        <tbody id="m-body"></tbody>
+        <thead><tr><th>Puntaje</th><th class="num">AUC</th><th class="num">Ganancia (puntos)</th><th class="num">Intervalo 95 %</th></tr></thead>
+        <tbody id="s-body"></tbody>
       </table></div>
-      <div class="outcome" id="m-out"></div>
-      <p class="takeaway"><b>Idea:</b> cuando los dos horizontes están cerca y el error es grande, los modelos independientes se contradicen en muchos créditos; escribir la PD larga como la corta más un incremento positivo lo impide por construcción, sin empeorar el error. El paper lo mide en Lending Club y una base privada; estos créditos y sus números son inventados.</p>
+      <div class="outcome" id="s-out"></div>
+      <p class="takeaway"><b>Idea:</b> la secuencia sola puede verse bien y aun así agregar poco, porque repite lo que ya sabías; y con pocos clientes no puedes distinguir la ganancia del azar. El paper reporta ganancias con datos privados de Nubank y sin intervalos; estos clientes y sus números son inventados.</p>
     </div>
 
     <div class="ex">
       <span class="dummy-flag">DATOS INVENTADOS</span>
-      <h2>3 · El boosting cuenta; las preguntas leen</h2>
-      <p>9.000 cuentas inventadas. El riesgo depende de una variable que el <i>boosting</i> ve bien (un conteo) y de la incoherencia de los datos de identidad, que solo se lee con preguntas. Cada pregunta es una lectura ruidosa de esa incoherencia. Cambia cuántas preguntas usas y cuánto ruido tienen las respuestas.</p>
+      <h2>3 · Un PSI, cuatro recetas</h2>
+      <p>Una variable inventada con seis categorías. La última es rara y este mes desaparece; las demás se mueven un poco. El PSI se calcula con cuatro formas de tratar la categoría vacía.</p>
       <div class="controls">
-        <label for="q-k">Preguntas: <b id="q-kv">6</b>
-          <input type="range" id="q-k" min="1" max="6" step="1" value="6"></label>
-        <label for="q-n">Ruido de las respuestas: <b id="q-nv">1,0</b>
-          <input type="range" id="q-n" min="0.2" max="3" step="0.2" value="1"></label>
+        <label for="p-r">Peso de la categoría rara en la referencia: <b id="p-rv">3,0 %</b>
+          <input type="range" id="p-r" min="0.5" max="8" step="0.5" value="3"></label>
+        <label for="p-s">Movimiento de las demás: <b id="p-sv">0,10</b>
+          <input type="range" id="p-s" min="0" max="0.5" step="0.02" value="0.1"></label>
       </div>
       <div class="tbl"><table>
-        <thead><tr><th>Puntaje</th><th class="num">AUC, todas</th><th class="num">AUC, bajo el umbral</th></tr></thead>
-        <tbody id="q-body"></tbody>
+        <thead><tr><th>Tratamiento del vacío</th><th class="num">PSI</th><th>Semáforo</th></tr></thead>
+        <tbody id="p-body"></tbody>
       </table></div>
-      <div class="outcome" id="q-out"></div>
-      <p class="takeaway"><b>Idea:</b> las preguntas aportan una señal que el <i>boosting</i> no tiene, y donde el <i>boosting</i> ya ordenó (bajo su umbral, su rango de puntajes se estrecha) esa señal pesa más; combinados ganan. El paper lo mide con unas 16.000 cuentas reales y un modelo de decisión comercial; estas cuentas y sus números son inventados.</p>
+      <div class="outcome" id="p-out"></div>
+      <p class="takeaway"><b>Idea:</b> los datos son los mismos; cambia la receta y cambia el color. Semáforo del juguete: atención desde 0,10 y alerta desde 0,25. El paper documenta que las librerías tratan distinto los vacíos, pero no mide si eso cambia los veredictos; esta variable y sus números son inventados.</p>
     </div>
 
     <div class="ex">
       <span class="dummy-flag">DATOS INVENTADOS</span>
-      <h2>4 · Umbral fijo de PSI o rango propio de cada señal</h2>
-      <p>24 meses inventados de PSI para 30 variables de un scorecard. Algunas variables son estacionales y siempre tienen PSI alto; en el mes 21 hay un problema real en 3 variables que normalmente son estables. Compara alertar con un umbral fijo contra alertar cuando la señal sale de su propio rango P5–P95 histórico.</p>
+      <h2>4 · Un modelo para todos cuando llega la crisis</h2>
+      <p>16.000 créditos inventados en dos segmentos: estable y frágil. El frágil reacciona más al deterioro económico. Los modelos se ajustan con años normales y luego se usan en un año de crisis. Observado sobre esperado mayor que 1 significa que el modelo subestima.</p>
       <div class="controls">
-        <label for="g-t">Umbral fijo de PSI: <b id="g-tv">0,25</b>
-          <input type="range" id="g-t" min="0.05" max="0.3" step="0.01" value="0.25"></label>
-        <label for="g-w">Historia para el rango
-          <select id="g-w"><option value="6">6 meses</option><option value="12" selected>12 meses</option><option value="18">18 meses</option></select></label>
+        <label for="l-d">Sensibilidad extra del segmento frágil: <b id="l-dv">0,6</b>
+          <input type="range" id="l-d" min="0" max="1" step="0.1" value="0.6"></label>
+        <label for="l-m">Intensidad de la crisis: <b id="l-mv">2,00</b>
+          <input type="range" id="l-m" min="0" max="3" step="0.25" value="2"></label>
       </div>
       <div class="tbl"><table>
-        <thead><tr><th class="num">Mes</th><th class="num">Alertas umbral fijo</th><th class="num">Alertas rango propio</th><th>Problema real</th></tr></thead>
-        <tbody id="g-body"></tbody>
+        <thead><tr><th>Modelo</th><th class="num">Obs/esp estable</th><th class="num">Obs/esp frágil</th></tr></thead>
+        <tbody id="l-body"></tbody>
       </table></div>
-      <div class="outcome" id="g-out"></div>
-      <p class="takeaway"><b>Idea:</b> un umbral fijo alerta por las variables estacionales, que siempre tienen PSI alto, y puede no ver un salto en una variable que suele ser muy estable; el rango propio juzga cada señal contra su historia. Si el problema dura, entra en la historia y deja de alertar: en el juguete conviene excluir de la ventana los meses con incidentes ya reconocidos. El paper lo aplica a unas 1.000 señales por modelo en 40 modelos de una empresa; estos meses y sus números son inventados.</p>
+      <div class="outcome" id="l-out"></div>
+      <p class="takeaway"><b>Idea:</b> un intercepto por segmento arregla el nivel en años normales, pero no la sensibilidad; en crisis, el segmento frágil se subestima. Una interacción corrige buena parte sin partir la muestra, aunque extrapolar a una crisis que no se vio agrega error propio. El paper lo estudia con 3.328 empresas y modelos de Cox; estos créditos y sus números son inventados.</p>
     </div>
   </div>
 </section>
@@ -456,22 +455,154 @@ tr.best td{font-weight:600}
   show();
 
   const Q=[
-    {t:"conceptos",q:"En la base histórica, un cliente recibió +10 % de cupo con propensión 0,2. Una política nueva también le daría +10 %. ¿Con qué peso entra su resultado en el estimador IPW?",o:["0,2","5, es decir, 1 dividido por la propensión","1, todos pesan igual","0, porque la acción fue histórica"],a:1,e:"IPW pondera por 1 / propensión: los clientes que tenían poca probabilidad de recibir esa acción representan a muchos otros parecidos que no la recibieron."},
-    {t:"conceptos",q:"Si caer en mora 30+ en los primeros 3 meses implica estar caído a los 6 meses, ¿qué debe cumplir todo modelo?",o:["PD a 6 meses ≥ PD a 3 meses para cada cliente","PD a 3 meses ≥ PD a 6 meses","Que ambas PD tengan el mismo AUC","Nada, son ventanas distintas"],a:0,e:"La ventana corta está contenida en la larga. Dos modelos independientes pueden violar ese orden; la pieza 2 lo impide por construcción."},
-    {t:"cupos",q:"¿Qué hace el objetivo robusto con conjunto KL de la pieza 1?",o:["Maximiza el valor promedio histórico","Evalúa la política en la distribución más desfavorable a distancia KL ≤ η de la histórica, lo que pesa más los resultados malos","Elimina a los clientes riesgosos de la muestra","Reemplaza el IPW por un modelo de resultado"],a:1,e:"La forma dual lo reduce a optimizar una sola variable α: una media exponencial de los resultados menos α·η."},
-    {t:"cupos",q:"¿Para qué sirve restar C·√(k/N) al valor de validación al elegir el ancho k de la red?",o:["Para acelerar el entrenamiento","Para exigir que una política más compleja mejore lo suficiente; con más datos el castigo pesa menos","Para que la política suba cupos a todos","Para calibrar la propensión"],a:1,e:"Al elegir entre muchas candidatas, la mejor en validación es optimista. En simulación, la validación simple eligió anchos de 24, 12 y 81; PDRP, 4, 8 y 27, en línea con la complejidad real."},
-    {t:"cupos",q:"Entrenando una vez y desplegando en tres trimestres, ¿qué pasó con el valor estimado?",o:["Todas las políticas mejoraron","PDRP promedió 0,4820 frente a 0,4525 del mejor rival, y perdió 9,24 % entre el primer y el tercer trimestre frente a 29,42 % de EWM","PDRP perdió más que las demás","No hubo diferencias"],a:1,e:"Son valores IPW con propensiones estimadas en escala 0 a 1, no resultados de un despliegue real."},
-    {t:"mono",q:"¿Cómo garantiza HardMonotonicRiskNet que la PD a 6 meses no sea menor que la de 3 meses?",o:["Recortando las predicciones al final","logit6 = logit3 + softplus(δ), y softplus siempre es positiva","Con un castigo en la pérdida","Entrenando con más datos de MOB6"],a:1,e:"Como la sigmoide es creciente, un logit mayor da una probabilidad mayor para cualquier entrada. El teorema 2 lo lee como un modelo de odds no proporcionales con razón 1 + e^δ."},
-    {t:"mono",q:"¿Qué tan frecuentes fueron las violaciones con dos LightGBM independientes y qué pasó en Lending Club a 6 meses?",o:["0 % y la red ganó en todo","7,15 % en la base privada (unas 3.305 predicciones); en Lending Club la red perdió a LightGBM en AUC a 6 meses (0,7226 frente a 0,7276)","50 % en ambas bases","No se midieron"],a:1,e:"En Lending Club la red ganó a 3 meses (0,7360 frente a 0,7313). El autor lo atribuye a la mora de 0,99 % en MOB3, que vuelve ruidosa la cabeza corta."},
-    {t:"qbs",q:"¿Dónde superó QBS al boosting de producción en fraude?",o:["En toda la base: 0,814 frente a 0,797","Bajo el umbral de revisión: 0,689 frente a 0,647; arriba del umbral ganó el boosting (0,734 frente a 0,709)","Solo en la tarea de usuarios intensivos","En ninguna parte"],a:1,e:"En toda la prueba, el boosting tuvo 0,814, QBS 0,797 y la combinación 0,819. QBS ayuda donde el modelo actual casi no discrimina."},
-    {t:"qbs",q:"¿Por qué el segmento bajo el umbral puede exagerar la ventaja de QBS?",o:["Porque tiene menos fraude","Porque está definido por el puntaje del propio boosting, que dentro del segmento tiene un rango estrecho y por eso menor AUC","Porque QBS se entrenó en ese segmento","Porque usa otra etiqueta"],a:1,e:"Los autores lo reconocen; también que QBS pudo ver información un poco posterior y que no hicieron ablaciones. En el segmento superior, igual de restringido, el boosting sigue ganando."},
-    {t:"gob",q:"En la capa determinista de la pieza 4, ¿cuándo una señal cuenta como desviada?",o:["Cuando cambia respecto a la corrida anterior","Cuando sale de su propio rango P5–P95 de los 12 a 24 meses previos, o viola un piso absoluto","Cuando el LLM lo decide","Cuando su PSI supera 0,1"],a:1,e:"Una señal dentro de su rango histórico tiene desviación 0 aunque se haya movido. Los pisos absolutos protegen contra modelos que siempre fueron débiles."},
-    {t:"gob",q:"La precisión de No-Go fue 62 % pero la validez de No-Go fue 95 %. ¿Por qué la diferencia?",o:["Por un error de cálculo","Porque 14 de los 16 No-Go que se lanzaron igual señalaban un riesgo real que el negocio aceptó y documentó","Porque el LLM cambió de opinión","Porque se excluyeron casos"],a:1,e:"Un No-Go útil puede terminar en aceptación de riesgo. Solo 2 de 42 señalaban un problema que no existía."},
-    {t:"gob",q:"Aplicación: tu reporte mensual alerta cada variable con PSI > 0,25 y el comité ya ignora las alertas. Siguiendo la pieza 4, ¿qué pruebas primero?",o:["Bajar el umbral a 0,1","Darle todas las señales a un LLM","Calcular para cada variable y segmento su rango P5–P95 con los meses previos, mantener un piso absoluto y ordenar las desviaciones por importancia, sin LLM","Dejar de monitorear las variables estacionales"],a:2,e:"La capa determinista es lo que más aportó según los autores y no necesita LLM. Valida contra los meses en que sí hubo un problema real."}
-  ];
+ {
+  "t": "conceptos",
+  "q": "Una categoría tenía 5 % de los solicitantes y hoy tiene 0. ¿Por qué el PSI depende de qué pongas en lugar del 0?",
+  "o": [
+   "Porque el PSI no admite variables categóricas",
+   "Porque el logaritmo de actual sobre referencia crece sin límite cuando lo actual se acerca a 0",
+   "Porque el PSI usa la tasa de mora",
+   "Porque cambia el número de solicitantes"
+  ],
+  "a": 1,
+  "e": "Con un piso de 1 % esa categoría aporta cerca de 0,064; con uno de 0,01 %, cerca de 0,31. Los datos son los mismos."
+ },
+ {
+  "t": "conceptos",
+  "q": "Dos segmentos tienen distinta sensibilidad al PIB. ¿Qué le falta a un modelo que solo tiene un intercepto por segmento?",
+  "o": [
+   "Más observaciones",
+   "Un corte de aprobación distinto",
+   "Una interacción entre segmento y PIB, o un modelo por segmento",
+   "Nada: el intercepto basta"
+  ],
+  "a": 2,
+  "e": "El intercepto corrige el nivel promedio de cada grupo, no cuánto reacciona. En crisis el grupo sensible queda subestimado."
+ },
+ {
+  "t": "cola",
+  "q": "¿Qué mide la fidelidad de cola (QF)?",
+  "o": [
+   "La fracción de la cola original que el modelo nuevo conserva, a capacidad fija",
+   "La diferencia de AUC entre dos modelos",
+   "El porcentaje de fraudes en la cola",
+   "La velocidad de puntuación"
+  ],
+  "a": 0,
+  "e": "Es el tamaño de la intersección de las dos colas dividido por el tamaño de la cola. No necesita etiquetas."
+ },
+ {
+  "t": "cola",
+  "q": "En la base de tarjetas, un modelo truncado a 10 árboles coincidió en 99,9 % de las etiquetas. ¿Qué pasó con su cola del 0,5 %?",
+  "o": [
+   "Quedó idéntica",
+   "Cambió 1 %",
+   "Conservó solo 51,5 % de los casos",
+   "Perdió todos los fraudes"
+  ],
+  "a": 2,
+  "e": "Las etiquetas se comparan en 0,5 de probabilidad, pero la cola termina en 0,0005. Son fronteras distintas."
+ },
+ {
+  "t": "cola",
+  "q": "¿Para qué sirve reentrenar el modelo completo con otras semillas?",
+  "o": [
+   "Para subir el AUC",
+   "Para saber cuánta rotación hay sin comprimir nada: cerca de 3 % en comercio electrónico y 13 % en tarjetas",
+   "Para calibrar probabilidades",
+   "Para reducir la latencia"
+  ],
+  "a": 1,
+  "e": "Es una referencia, no un umbral de aceptación: exigir menos rotación que esa rechazaría el propio reentrenamiento."
+ },
+ {
+  "t": "nubank",
+  "q": "Los 3,4 puntos de AUC de NuFormer en tarjetas de Brasil, ¿qué son?",
+  "o": [
+   "La ganancia frente al mejor modelo tabular actual",
+   "La suma de cuatro mejoras sucesivas entre versiones, desde un modelo previo sin red",
+   "El AUC absoluto",
+   "La ganancia en Colombia"
+  ],
+  "a": 1,
+  "e": "Suman +0,90, +0,50, +1,35 y +0,63. Frente al predictor tabular de tarjeta personal, agregar NuFormer da +0,65 a +0,85."
+ },
+ {
+  "t": "nubank",
+  "q": "¿Cómo se combinan la secuencia y las variables tabulares en NuFormer 2.0?",
+  "o": [
+   "Se eliminan las variables tabulares",
+   "Se entrena todo junto para cada tarea",
+   "Se promedian dos puntajes",
+   "La red queda congelada y un modelo pequeño aprende a unir su vector con las variables tabulares"
+  ],
+  "a": 3,
+  "e": "Es la fusión tardía. Si cambian las variables tabulares, solo se reentrena la parte pequeña."
+ },
+ {
+  "t": "deriva",
+  "q": "Las tasas suben y el mismo perfil de cliente ahora paga peor. ¿Qué tipo de deriva es y qué necesitas para verla?",
+  "o": [
+   "De covariables; basta el PSI",
+   "De concepto; hacen falta etiquetas o un indicador del error",
+   "De etiqueta; basta el PSI del puntaje",
+   "Ninguna"
+  ],
+  "a": 1,
+  "e": "Cambia P(y | X). El PSI de las variables mira P(X) y puede quedar en verde."
+ },
+ {
+  "t": "deriva",
+  "q": "¿Qué encontró el estudio sobre los 105 detectores?",
+  "o": [
+   "79 miran la distribución de las variables sin usar etiquetas",
+   "La mayoría vigila la deriva de concepto",
+   "Todas las librerías calculan igual el PSI",
+   "Evidently es la mejor librería"
+  ],
+  "a": 0,
+  "e": "Además, 81 analizan una variable a la vez. El estudio compara capacidades y no ordena las librerías por calidad."
+ },
+ {
+  "t": "segmentos",
+  "q": "¿Qué diferencia de sensibilidad encontró el paper del Banco de Inglaterra?",
+  "o": [
+   "Ninguna",
+   "Las no apalancadas reaccionan más al PIB",
+   "En apalancadas pesan más la deuda de corto plazo y el ciclo; en las demás, la rentabilidad y los precios de mercado",
+   "Solo cambia el intercepto"
+  ],
+  "a": 2,
+  "e": "El coeficiente del PIB global es −16,2 en apalancadas y −3,8, no significativo, en las demás."
+ },
+ {
+  "t": "segmentos",
+  "q": "¿Por qué el ajuste en la crisis de 2008 no prueba desempeño fuera de muestra?",
+  "o": [
+   "Porque no hubo defaults",
+   "Porque el modelo se entrenó con el 90 % inicial de 2000–2018, que incluye 2008",
+   "Porque solo usa datos de Europa",
+   "Porque se usó AUC"
+  ],
+  "a": 1,
+  "e": "Las curvas cubren todo el periodo. El paper tampoco trae una tabla de métricas fuera de muestra; es una observación del informe."
+ },
+ {
+  "t": "cola",
+  "q": "Aplicación: tu retador tiene el mismo Gini que el campeón y el comité quiere aprobarlo. Siguiendo la pieza 1, ¿qué agregas al documento?",
+  "o": [
+   "Nada, el Gini basta",
+   "El acuerdo de etiquetas en 0,5",
+   "El PSI de cada variable",
+   "El porcentaje de decisiones que cambia en el corte real, junto con el que cambiaría solo por reentrenar el campeón"
+  ],
+  "a": 3,
+  "e": "Así el comité ve a cuántas personas afecta el cambio y cuánto de eso es ruido normal de entrenamiento."
+ }
+];
 
-  const KEY="topicos-riesgo-2026-12-15";
-  const names={conceptos:"Conceptos",cupos:"Cupos robustos",mono:"PD monótona",qbs:"Preguntas y fraude",gob:"Gobierno de modelos"};
+  const KEY="topicos-riesgo-2026-12-22";
+  const names={"conceptos": "Conceptos", "cola": "Cola de revisión", "nubank": "NuFormer", "deriva": "Deriva y PSI", "segmentos": "PD por segmento"};
   let ans={};
   try{ans=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){ans={}}
   const box=document.getElementById("quiz");
@@ -528,79 +659,77 @@ tr.best td{font-weight:600}
     return w}
   const dot=(w,x)=>w[0]+x.reduce((s,v,j)=>s+w[j+1]*v,0);
 
-  // 1 · Cupos: valor promedio, robusto (dual KL) y con cartera cambiada
-  const cr=rng(17),CN=6000,CD=[];
-  for(let i=0;i<CN;i++){const u=cr();const g=u<0.70?0:(u<0.95?1:2);const e=0.08*gauss(cr);const bad=cr()<0.15;
-    const y0=0.5+e;let y1;if(g===0)y1=0.5+0.01+e;else if(g===1)y1=0.5+0.06+e;else y1=bad?0.5-0.40+e:0.5+0.06+e;
-    CD.push({g,y0:Math.min(1,Math.max(0,y0)),y1:Math.min(1,Math.max(0,y1))})}
-  const POL=[["No subir a nadie",g=>false],["Subir a todos (simple)",g=>true],["Subir a todos menos el grupo riesgoso (rica)",g=>g!==2]];
-  function robust(ys,w,eta){const W=w.reduce((a,b)=>a+b,0);let best=-1e9;for(let a=0.005;a<=2;a*=1.08){let m=0;ys.forEach((y,i)=>{m+=w[i]*Math.exp(-y/a)});const v=-a*Math.log(m/W)-a*eta;if(v>best)best=v}return best}
-  const ce=document.getElementById("c-eta"),cs=document.getElementById("c-sh");
-  function cRender(){
-    const eta=+ce.value,sh=+cs.value;document.getElementById("c-etav").textContent=fx(eta,2);document.getElementById("c-shv").textContent="×"+fx(sh,1);
-    const w1=CD.map(()=>1),w2=CD.map(r=>r.g===2?sh:1),W2=w2.reduce((a,b)=>a+b,0);
-    const rows=POL.map(([n,f])=>{const ys=CD.map(r=>f(r.g)?r.y1:r.y0);return {n,m:ys.reduce((a,b)=>a+b,0)/CN,r:eta>0?robust(ys,w1,eta):ys.reduce((a,b)=>a+b,0)/CN,s:ys.reduce((a,y,i)=>a+w2[i]*y,0)/W2}});
-    document.getElementById("c-body").innerHTML=rows.map(r=>'<tr><td>'+r.n+'</td><td class="num">'+fx(r.m,4)+'</td><td class="num">'+fx(r.r,4)+'</td><td class="num">'+fx(r.s,4)+'</td></tr>').join("");
-    const arg=k=>rows.reduce((b,r,i)=>r[k]>rows[b][k]?i:b,0);
-    pills(document.getElementById("c-out"),[["neu","Mejor en promedio: "+rows[arg("m")].n],["ok","Mejor robusta: "+rows[arg("r")].n],[arg("s")===arg("r")?"ok":"bad","Mejor con cartera cambiada: "+rows[arg("s")].n],["neu","Rica menos simple, promedio: "+sg(rows[2].m-rows[1].m,4)+" · robusto: "+sg(rows[2].r-rows[1].r,4)]]);
+  // 1 · Cola de revisión: maestro, comprimido y otra semilla
+  const fr=rng(17),FN=20000,FD=[];
+  for(let i=0;i<FN;i++){const t=-5.2+1.6*gauss(fr);FD.push({t,y:fr()<sig(t)?1:0,a:gauss(fr),b:gauss(fr)})}
+  const fT=FD.map(r=>r.t),fY=FD.map(r=>r.y),fP=fY.reduce((a,b)=>a+b,0);
+  const topK=(s,k)=>new Set(s.map((v,i)=>[v,i]).sort((a,b)=>b[0]-a[0]).slice(0,k).map(z=>z[1]));
+  const fe=document.getElementById("f-n"),fq=document.getElementById("f-q");
+  function fRender(){
+    const nz=+fe.value,cap=+fq.value/100,K=Math.ceil(cap*FN);
+    document.getElementById("f-nv").textContent=fx(nz,2);document.getElementById("f-qv").textContent=pct(cap,1);
+    const Q0=topK(fT,K);
+    const rows=[["Modelo grande",fT],["Grande, otra semilla",FD.map(r=>r.t+0.12*r.b)],["Comprimido",FD.map(r=>r.t+nz*r.a)]].map(([n,s])=>{
+      const S=topK(s,K);let same=0,rec=0,ag=0;S.forEach(i=>{if(Q0.has(i))same++;rec+=fY[i]});
+      s.forEach((v,i)=>{if((v>0)===(fT[i]>0))ag++});
+      return {n,ag:ag/FN,auc:auc(s,fY),qf:same/K,rec:rec/fP}});
+    document.getElementById("f-body").innerHTML=rows.map(r=>'<tr><td>'+r.n+'</td><td class="num">'+pct(r.ag,1)+'</td><td class="num">'+fx(r.auc,3)+'</td><td class="num">'+pct(r.qf,1)+'</td><td class="num">'+pct(r.rec,1)+'</td></tr>').join("");
+    const ch=1-rows[2].qf,cs=1-rows[1].qf;
+    pills(document.getElementById("f-out"),[["neu","Cola: "+K.toLocaleString("es-CO")+" casos"],[ch>2*cs?"bad":"ok","Rotación del comprimido: "+pct(ch,1)],["neu","Rotación solo por semilla: "+pct(cs,1)],["neu","Cambio de AUC: "+sg(rows[2].auc-rows[0].auc,3)]]);
   }
-  ce.addEventListener("input",cRender);cs.addEventListener("input",cRender);cRender();
+  fe.addEventListener("input",fRender);fq.addEventListener("input",fRender);fRender();
 
-  // 2 · PD a dos horizontes: independientes frente a aditivo
-  const mr=rng(31),MN=20000,MD=[];
-  for(let i=0;i<MN;i++){MD.push({l3:-3.2+0.8*gauss(mr),u:mr(),v:mr(),e3:gauss(mr),e6:gauss(mr),ed:gauss(mr)})}
-  const sp=x=>Math.log1p(Math.exp(x)),isp=x=>Math.log(Math.expm1(Math.max(x,1e-9)));
-  const ms=document.getElementById("m-s"),mg=document.getElementById("m-g");
-  function mRender(){
-    const s=+ms.value,gap=+mg.value;document.getElementById("m-sv").textContent=fx(s,2);
-    let vi=0,b3i=0,b6i=0,b3a=0,b6a=0;
-    MD.forEach(r=>{const d=isp(gap*(0.6+0.8*r.v)),l6=r.l3+sp(d);const p3=sig(r.l3),p6=sig(l6);
-      const y3=r.u<p3?1:0,y6=y3?1:(r.u<p6?1:0);
-      const h3=sig(r.l3+s*r.e3),h6=sig(l6+s*r.e6),a6=sig(r.l3+s*r.e3+sp(d+s*r.ed));
-      if(h3>h6)vi++;b3i+=(y3-h3)**2;b6i+=(y6-h6)**2;b3a+=(y3-h3)**2;b6a+=(y6-a6)**2});
-    const rows=[["Dos modelos independientes",vi/MN,b3i/MN,b6i/MN],["Aditivo: logit6 = logit3 + softplus(δ)",0,b3a/MN,b6a/MN]];
-    document.getElementById("m-body").innerHTML=rows.map(r=>'<tr><td>'+r[0]+'</td><td class="num">'+pct(r[1],2)+'</td><td class="num">'+fx(r[2],5)+'</td><td class="num">'+fx(r[3],5)+'</td></tr>').join("");
-    pills(document.getElementById("m-out"),[[vi?"bad":"ok","Créditos con PD a 3 m mayor que a 6 m (independientes): "+vi.toLocaleString("es-CO")],["ok","Aditivo: 0 por construcción"],["neu","Brier 6 m, aditivo menos independiente: "+sg((b6a-b6i)/MN,5)]]);
+  // 2 · Secuencia sobre tabular, con intervalo pareado (DeLong)
+  const sr=rng(29),SN=16000,SD=[];
+  for(let i=0;i<SN;i++)SD.push({a:gauss(sr),b:gauss(sr),e:gauss(sr),u:sr()});
+  function comps(s,y){const P=[],N=[];s.forEach((v,i)=>(y[i]?P:N).push(v));const all=ranks(P.concat(N)),rp=ranks(P),rn=ranks(N);
+    const v1=P.map((_,i)=>(all[i]-rp[i])/N.length),v0=N.map((_,i)=>1-(all[P.length+i]-rn[i])/P.length);
+    return {v1,v0,auc:v1.reduce((a,b)=>a+b,0)/P.length}}
+  const varOf=a=>{const m=a.reduce((x,y)=>x+y,0)/a.length;return a.reduce((x,y)=>x+(y-m)**2,0)/(a.length-1)};
+  const sw=document.getElementById("s-w"),sn=document.getElementById("s-n");
+  function sRender(){
+    const w=+sw.value,n=+sn.value;document.getElementById("s-wv").textContent=fx(w,2);
+    const D=SD.map(r=>({x:[r.a,0.8*r.a+w*r.b+0.5*r.e],y:r.u<sig(-2.6+1.0*r.a+w*r.b)?1:0}));
+    const TR=D.slice(0,4000),TE=D.slice(4000,4000+n),y=TE.map(r=>r.y);
+    const m=logit(TR.map(r=>r.x),TR.map(r=>r.y),1);
+    const cT=comps(TE.map(r=>r.x[0]),y),cS=comps(TE.map(r=>r.x[1]),y),cF=comps(TE.map(r=>dot(m,r.x)),y);
+    const ci=c=>{const d=c.auc-cT.auc,se=Math.sqrt(varOf(c.v1.map((v,i)=>v-cT.v1[i]))/c.v1.length+varOf(c.v0.map((v,i)=>v-cT.v0[i]))/c.v0.length);return [d,d-1.96*se,d+1.96*se].map(v=>100*v)};
+    const g=ci(cF),h=ci(cS);const row=(nm,c,z)=>'<tr><td>'+nm+'</td><td class="num">'+fx(c.auc,3)+'</td><td class="num">'+(z?sg(z[0],2):"base")+'</td><td class="num">'+(z?sg(z[1],2)+" a "+sg(z[2],2):"")+'</td></tr>';
+    document.getElementById("s-body").innerHTML=row("Tabular",cT,null)+row("Solo secuencia",cS,h)+row("Tabular + secuencia",cF,g);
+    pills(document.getElementById("s-out"),[[g[1]>0?"ok":"neu",g[1]>0?"La ganancia se distingue del azar":"No se distingue del azar con esta muestra"],["neu","Clientes en default: "+cT.v1.length.toLocaleString("es-CO")]]);
   }
-  ms.addEventListener("input",mRender);mg.addEventListener("change",mRender);mRender();
+  sw.addEventListener("input",sRender);sn.addEventListener("change",sRender);sRender();
 
-  // 3 · Preguntas como variables frente al boosting
-  const qr=rng(43),QN=9000,QD=[];
-  for(let i=0;i<QN;i++){const x=gauss(qr),u=gauss(qr);const z=-0.9+1.0*x+1.0*u;QD.push({x,u,y:qr()<sig(z)?1:0,s:x+0.35*gauss(qr),n:[0,1,2,3,4,5].map(()=>gauss(qr))})}
-  const qk=document.getElementById("q-k"),qn=document.getElementById("q-n");
-  function qRender(){
-    const k=+qk.value,nz=+qn.value;document.getElementById("q-kv").textContent=k;document.getElementById("q-nv").textContent=fx(nz,1);
-    const feats=r=>r.n.slice(0,k).map(e=>1.5*r.u+nz*e);
-    const TR=QD.slice(0,3000),TE=QD.slice(3000);
-    const wq=logit(TR.map(feats),TR.map(r=>r.y),1),wc=logit(TR.map(r=>feats(r).concat([r.s])),TR.map(r=>r.y),1);
-    const sB=TE.map(r=>r.s),sQ=TE.map(r=>dot(wq,feats(r))),sC=TE.map(r=>dot(wc,feats(r).concat([r.s]))),y=TE.map(r=>r.y);
-    const cut=[...sB].sort((a,b)=>a-b)[Math.floor(0.43*sB.length)];const lo=TE.map((r,i)=>sB[i]<=cut);
-    const sub=(a)=>a.filter((v,i)=>lo[i]);
-    const rows=[["Boosting (solo el conteo)",auc(sB,y),auc(sub(sB),sub(y))],["Preguntas ("+k+")",auc(sQ,y),auc(sub(sQ),sub(y))],["Combinado",auc(sC,y),auc(sub(sC),sub(y))]];
-    document.getElementById("q-body").innerHTML=rows.map(r=>'<tr><td>'+r[0]+'</td><td class="num">'+fx(r[1],3)+'</td><td class="num">'+fx(r[2],3)+'</td></tr>').join("");
-    pills(document.getElementById("q-out"),[[rows[1][2]>rows[0][2]?"ok":"neu","Bajo el umbral, preguntas menos boosting: "+sg(rows[1][2]-rows[0][2],3)],[rows[2][1]>rows[0][1]?"ok":"neu","Combinado menos boosting, todas: "+sg(rows[2][1]-rows[0][1],3)]]);
+  // 3 · PSI con cuatro tratamientos del vacío
+  const pr=document.getElementById("p-r"),ps=document.getElementById("p-s");
+  function pRender(){
+    const r=+pr.value/100,s=+ps.value;document.getElementById("p-rv").textContent=pct(r,1);document.getElementById("p-sv").textContent=fx(s,2);
+    const b=[0.30,0.25,0.20,0.15,0.10],ref=b.map(v=>v*(1-r)).concat([r]);
+    const t=b.map((v,i)=>v*Math.exp(s*(i-2))),T=t.reduce((x,y)=>x+y,0),cur=t.map(v=>v/T).concat([0]);
+    const psi=(e,a)=>e.reduce((z,v,i)=>z+(a[i]-v)*Math.log(a[i]/v),0);
+    const fl=f=>psi(ref.map(v=>Math.max(v,f)),cur.map(v=>Math.max(v,f)));
+    const join=v=>v.slice(0,4).concat([v[4]+v[5]]);
+    const rows=[["Piso de 1 %",fl(0.01)],["Piso de 0,01 %",fl(0.0001)],["Piso de 0,0001 %",fl(0.000001)],["Unir la categoría rara con la vecina",psi(join(ref),join(cur))]];
+    const lab=v=>v>=0.25?["bad","Alerta"]:(v>=0.1?["neu","Atención"]:["ok","Estable"]);
+    document.getElementById("p-body").innerHTML=rows.map(z=>{const l=lab(z[1]);return '<tr><td>'+z[0]+'</td><td class="num">'+fx(z[1],3)+'</td><td><span class="pill '+l[0]+'">'+l[1]+'</span></td></tr>'}).join("");
+    const v=rows.map(z=>z[1]),k=new Set(v.map(z=>lab(z)[1])).size;
+    pills(document.getElementById("p-out"),[[k>1?"bad":"ok",k>1?"Las recetas dan "+k+" colores distintos":"Las cuatro recetas coinciden"],["neu","Diferencia entre el PSI mayor y el menor: "+fx(Math.max(...v)-Math.min(...v),3)]]);
   }
-  qk.addEventListener("input",qRender);qn.addEventListener("input",qRender);qRender();
+  pr.addEventListener("input",pRender);ps.addEventListener("input",pRender);pRender();
 
-  // 4 · Monitoreo: umbral fijo de PSI frente a rango propio
-  const gr=rng(59),GV=30,GM=24,PSI=[];
-  for(let v=0;v<GV;v++){const seas=v<4,base=seas?0.25:0.02+0.04*gr(),sd=seas?0.05:0.008+0.01*gr();const row=[];
-    for(let m=0;m<GM;m++){let x=base+sd*gauss(gr);if(seas)x+=0.08*Math.sin(2*Math.PI*m/12);if(m>=20&&v>=10&&v<13)x+=0.11;row.push(Math.max(0.001,x))}PSI.push(row)}
-  const INC=v=>v>=10&&v<13;
-  const gt=document.getElementById("g-t"),gw=document.getElementById("g-w");
-  const q=(a,p)=>{const s=[...a].sort((x,y)=>x-y);const i=(s.length-1)*p,lo=Math.floor(i),hi=Math.ceil(i);return s[lo]+(s[hi]-s[lo])*(i-lo)};
-  function gRender(){
-    const t=+gt.value,w=+gw.value;document.getElementById("g-tv").textContent=fx(t,2);
-    let html="",fF=0,fR=0,hF=0,hR=0;
-    for(let m=18;m<GM;m++){let aF=0,aR=0;
-      for(let v=0;v<GV;v++){const x=PSI[v][m];const hist=PSI[v].slice(Math.max(0,m-w),m);const p95=q(hist,0.95),p5=q(hist,0.05);const wd=Math.max(p95-p5,0.01);const d=Math.max(0,(x-p95)/wd);
-        const f=x>t,r=d>0.5;if(f)aF++;if(r)aR++;
-        if(m>=20&&INC(v)){if(f)hF++;if(r)hR++}else{if(f)fF++;if(r)fR++}}
-      html+='<tr><td class="num">'+(m+1)+'</td><td class="num">'+aF+'</td><td class="num">'+aR+'</td><td>'+(m>=20?"Sí, 3 variables":"No")+'</td></tr>'}
-    document.getElementById("g-body").innerHTML=html;
-    pills(document.getElementById("g-out"),[[hF>=hR?"neu":"bad","Problema detectado, umbral fijo: "+hF+" de 12"],[hR>=hF?"ok":"neu","Problema detectado, rango propio: "+hR+" de 12"],[fF>fR?"bad":"neu","Falsas alertas, umbral fijo: "+fF],[fR>fF?"bad":"ok","Falsas alertas, rango propio: "+fR]]);
+  // 4 · Modelo agrupado frente a interacción en crisis
+  const lr=rng(41),LN=16000,LD=[];
+  for(let i=0;i<LN;i++)LD.push({g:i%2,m:-1+2*lr(),u:lr()});
+  const ld=document.getElementById("l-d"),lm=document.getElementById("l-m");
+  function lRender(){
+    const d=+ld.value,M=+lm.value;document.getElementById("l-dv").textContent=fx(d,1);document.getElementById("l-mv").textContent=fx(M,2);
+    const pd=(g,m)=>sig(g?-2.4+(0.2+d)*m:-3.2+0.2*m),y=LD.map(r=>r.u<pd(r.g,r.m)?1:0);
+    const F=[["Una sola PD para todos",(g,m)=>[m]],["Intercepto por segmento",(g,m)=>[m,g]],["Con interacción segmento × economía",(g,m)=>[m,g,g*m]]];
+    const rows=F.map(([n,f])=>{const w=logit(LD.map(r=>f(r.g,r.m)),y,0.5);return [n,pd(0,M)/sig(dot(w,f(0,M))),pd(1,M)/sig(dot(w,f(1,M)))]});
+    document.getElementById("l-body").innerHTML=rows.map(r=>'<tr><td>'+r[0]+'</td><td class="num">'+fx(r[1],2)+'</td><td class="num">'+fx(r[2],2)+'</td></tr>').join("");
+    pills(document.getElementById("l-out"),[["neu","PD real en crisis: estable "+pct(pd(0,M),1)+" · frágil "+pct(pd(1,M),1)],[rows[1][2]>1.1?"bad":"ok","Frágil con intercepto por segmento: "+fx(rows[1][2],2)],[Math.abs(rows[2][2]-1)<0.15?"ok":"neu","Frágil con interacción: "+fx(rows[2][2],2)]]);
   }
-  gt.addEventListener("input",gRender);gw.addEventListener("change",gRender);gRender();
+  ld.addEventListener("input",lRender);lm.addEventListener("input",lRender);lRender();
 
 })();
 </script>
