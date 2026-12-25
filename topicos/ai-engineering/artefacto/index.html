@@ -1,4 +1,5 @@
 <title>Tópicos AI Engineering</title>
+<meta name="claude:search" content="Informe semanal en español sobre AI Engineering para sistemas LLM: agentes, evaluación y ajuste de modelos abiertos. Tiene tres pestañas: informe con resúmenes de papers, quices con explicación y ejemplos interactivos con datos inventados. Tarjetas de lectura con modo oscuro.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -126,12 +127,13 @@ td.num,th.num{text-align:right}
 .aplica .ver{font-family:var(--f-body);font-size:.72rem;font-weight:700;border-radius:999px;padding:1px 10px;background:var(--accent);color:var(--surface)}
 .aplica p{margin:4px 0 6px}.aplica ul{margin:0;padding-left:1.1em}.aplica li{margin:4px 0}
 .aplica code{font-family:var(--f-mono);font-size:.82rem}
-input[type=range]{accent-color:var(--accent);max-width:100%}
+input[type=range],select{accent-color:var(--accent);max-width:100%}
+.trace.wrapline{white-space:pre-wrap}
 </style>
 
 <header class="top">
   <div class="wrap">
-    <div class="brand">Tópicos AI Engineering<small>edición 18 dic 2026</small></div>
+    <div class="brand">Tópicos AI Engineering<small>edición 25 dic 2026</small></div>
     <nav class="tabs" aria-label="Secciones">
       <a href="#informe" data-view="informe">Informe</a>
       <a href="#quices" data-view="quices">Quices</a>
@@ -144,9 +146,9 @@ input[type=range]{accent-color:var(--accent);max-width:100%}
 
 <!-- ============ INFORME ============ -->
 <section id="v-informe" data-panel="informe">
-  <h1>Cuatro lecturas: el instrumento también se mide</h1>
-  <p class="lede">Lo más útil publicado entre el 12 y el 18 de diciembre de 2026 sobre fallas silenciosas de herramientas, corrección de métricas de jueces LLM, redacción de rúbricas y aprendizaje en el trabajo de modelos pequeños. En las cuatro, el buscador, el juez, la rúbrica o el conjunto de práctica cambian el número tanto como el sistema evaluado. Preparado para Sergio Mora.</p>
-  <div class="meta"><span>Fuente: listados de arXiv (cs.CL, cs.AI, cs.LG, cs.SE, cs.MA), 3.162 entradas del 14 al 18 dic</span><span>~1.000 títulos filtrados · 25 abstracts leídos</span><span>4 textos completos (PDF)</span><span>Blogs de laboratorios: sin novedades primarias en la ventana</span></div>
+  <h1>Cuatro lecturas: qué hace el modelo y qué hace el código</h1>
+  <p class="lede">Lo más útil publicado entre el 19 y el 25 de diciembre de 2026 sobre agentes que deciden experimentos, verificadores, agentes generales frente a especializados y ajuste de modelos para llamar herramientas. En las cuatro, el resultado depende de repartir bien el trabajo: el modelo lee; el código calcula, bloquea o fuerza un paso. Preparado para Sergio Mora.</p>
+  <div class="meta"><span>Fuente: listados de arXiv (cs.CL, cs.AI, cs.LG, cs.SE, cs.MA), 3.163 entradas del 21 al 25 dic</span><span>528 títulos filtrados · ~50 abstracts leídos</span><span>5 textos principales leídos (PDF), 4 elegidos</span><span>Blogs de laboratorios: tres búsquedas, sin novedades primarias en la ventana</span></div>
   <div class="legend">Cómo leer la evidencia:
     <span class="tag t-med">MEDIDO</span> resultado reportado en el paper
     <span class="tag t-aut">AUTORES</span> interpretación de los autores
@@ -157,232 +159,218 @@ input[type=range]{accent-color:var(--accent);max-width:100%}
     <!-- PIEZA 1 -->
     <article class="piece">
       <div class="piece-head"><span class="rank">1</span>
-        <h2><a href="https://arxiv.org/abs/2612.26750" target="_blank" rel="noopener">Silent Failures in Tool-Using LLM Agents</a></h2>
-        <div class="byline">Adnan Malkani · Sapienza Università di Roma · v1 16 dic 2026</div>
+        <h2><a href="https://arxiv.org/abs/2612.31884" target="_blank" rel="noopener">Don't Let the Agent Peek: A Plan-Locked Statistical Guard for LLM Agents That Decide A/B Tests</a></h2>
+        <div class="byline">Venkata Muttineni, Maureen Gager · Adobe; investigadora independiente · v1 19 dic 2026</div>
       </div>
-      <div class="chips"><span class="chip topic">Workflows agénticos</span><span class="chip topic">Evaluación de agentes</span><span class="chip">Código, episodios y preregistro citados</span></div>
-      <details class="more ctx"><summary>Contexto previo: fallas visibles y fallas silenciosas de una herramienta</summary><div class="body">
-        <p><b>1. Qué es:</b> una herramienta falla de forma visible (error 503 o "sin resultados") o silenciosa (<i>silent failure</i>): devuelve algo con apariencia normal que no contiene lo necesario. Si el agente responde igual, suena tan seguro como una respuesta correcta. Lo deseable es la abstención (<i>abstention</i>).</p>
-        <p><b>2. De qué se compone:</b> el bucle del agente con un presupuesto de llamadas, la evidencia de oro, los distractores y un verificador posterior: de reglas (la respuesta aparece textual en la salida), autochequeo (<i>self-check</i>, el mismo modelo) o chequeo cruzado (<i>cross-check</i>, otro modelo).</p>
-        <p><b>3. Cómo se ha trabajado:</b> los benchmarks de agentes puntúan la respuesta con herramientas que funcionan; SQuAD 2.0 y la respuesta selectiva estudian cuándo abstenerse. El 27 nov viste un estudio donde las negaciones duras llevan a fallar honestamente y los datos parciales a inventar.</p>
-        <p><b>4. Dónde está la dificultad:</b> si lo que llega parece evidencia, el modelo no sabe que falta. Tamaño, razonamiento y forma de verificar se confunden entre estudios, y un chequeo por coincidencia de texto se engaña si el agente copia una entidad de un distractor.</p>
-        <p><b>5. Ejemplo intuitivo (números ilustrativos):</b> en 30 de 100 consultas el buscador devuelve fichas de otros clientes; el agente responde en 10 y 8 están mal. Son 8 errores que se leen igual de seguros que los 70 aciertos.</p>
-        <p><b>6. Conexión:</b> tu agente de crédito consulta herramientas por MCP; el riesgo no es la herramienta caída, sino la que devuelve el registro equivocado con formato correcto.</p>
+      <div class="chips"><span class="chip topic">Workflows agénticos</span><span class="chip topic">Fiabilidad</span><span class="chip">Prompts y simulador en el paper; sin repositorio</span></div>
+      <details class="more ctx"><summary>Contexto previo: cómo se decide un experimento A/B y cómo se malinterpreta</summary><div class="body">
+<p><b>1. Qué es:</b> un experimento A/B asigna usuarios al azar a un grupo de control y a uno de tratamiento para estimar el efecto de un cambio. La decisión final es lanzar (<i>ship</i>), no lanzar o seguir midiendo.</p>
+<p><b>2. De qué se compone:</b> una <b>métrica primaria</b> elegida antes de empezar, una duración planeada, un nivel de significancia (α, por lo general 5 %) y un reparto previsto, por ejemplo 50/50. El <b>plan de análisis</b> fija todo eso por escrito. El estadístico z compara la diferencia de tasas con su error estándar.</p>
+<p><b>3. Cómo se ha trabajado:</b> el referente práctico es el libro de Kohavi, Tang y Xu (2020). Para mirar resultados antes del final se usan <b>pruebas secuenciales</b> (<i>group-sequential tests</i>), como la frontera de O'Brien y Fleming (1979), que exige una evidencia mucho mayor en los primeros días. Para varias métricas se corrige, por ejemplo, con Holm (1979).</p>
+<p><b>4. Dónde está la dificultad:</b> hay cuatro trampas clásicas. <b>Mirar antes de tiempo</b> (<i>peeking</i>): parar el primer día con p &lt; 0,05 multiplica los falsos positivos. <b>Desbalance de muestra</b> (<i>sample ratio mismatch</i>, SRM): un error de registro pierde usuarios de un grupo y crea un efecto falso. <b>Métrica secundaria significativa por azar.</b> Y la <b>paradoja de Simpson</b>: el tratamiento es peor en cada segmento, pero parece mejor en el total porque cambió la mezcla de segmentos. Un agente que lee un tablero no recibe ninguna de estas defensas.</p>
+<p><b>5. Ejemplo intuitivo (números ilustrativos):</b> planeas 21 días. El día 5 ves z = 2,2 (p ≈ 0,03) y lanzas. Si la frontera para ese día era 4,4, estabas viendo ruido: con 20 miradas diarias, es fácil que alguna cruce 1,96 sin que haya efecto.</p>
+<p><b>6. Cómo se conecta con el paper y con tu práctica:</b> el paper mide cuántas veces cae un LLM en estas trampas y qué defensa funciona. Es el mismo problema que tendrás si un agente lee tus campañas o tus cambios de política de crédito.</p>
       </div></details>
       <dl class="facts">
-        <div><dt>Qué cambia</dt><dd>Experimento preregistrado con 150 preguntas de HotpotQA bajo seis condiciones pareadas que solo cambian lo que devuelve el buscador, en ocho configuraciones de modelo. Frente al estudio del 27 nov, enciende y apaga el razonamiento en el mismo modelo y compara autochequeo con chequeo cruzado como hipótesis registradas.</dd></div>
-        <div><dt>Por qué importa</dt><dd>Fiabilidad: el agente que se detiene ante un error puede responder mal y con seguridad cuando la herramienta devuelve basura creíble.</dd></div>
-        <div><dt>Evidencia</dt><dd><span class="tag t-med">MEDIDO</span> En 7.199 episodios, tras un 503 o un vacío responde el 1,2 % y el 1,8 %; sin evidencia de oro, el 33,9 %, y el 78 % de esas respuestas está mal (61 % con la etiqueta laxa). De 2B a 9B no hay mejora monótona; encender el razonamiento en Qwen 9B baja las fallas silenciosas de 52,0 % a 12,7 %. El chequeo de reglas deja pasar el 42,0 % porque la respuesta está copiada de un distractor; reglas más chequeo cruzado atrapan 84,7 % y marcan 15,0 % de respuestas correctas.</dd></div>
-        <div><dt>Limitaciones</dt><dd><span class="tag t-aut">AUTORES</span> Un benchmark y una herramienta (BM25); preguntas de Wikipedia que el modelo puede saber de memoria; tope de 3 búsquedas que el modelo con razonamiento agota. <span class="tag t-inf">INFERENCIA</span> Un autor; el gasto total de API fue de USD 1,83, así que es replicable; falta probar herramientas de acción con estado.</dd></div>
-        <div><dt>Experimento sugerido</dt><dd>Laptop: 30 casos de tu agente en dos condiciones, herramientas normales y una consulta que devuelve el registro de otro cliente con el mismo formato, con un modelo de 1–2B en CPU (Ollama). Baseline: tasa de respuesta con el registro equivocado. Éxito: esa tasa y la recall de un chequeo de reglas (coincide el ID) más un chequeo cruzado con otro modelo pequeño, con sus falsas alarmas en la condición normal. GPU local (~5–7 GB orientativo, Qwen 3.5 de 4–9B a 4 bits, no confirmado): razonamiento encendido y apagado; casos y MCP en la laptop, JSONL de vuelta y al final borrar modelos y logs.</dd></div>
+        <div><dt>Qué cambia</dt><dd>El LLM solo extrae el plan del texto, sin ver los datos; un código verifica reparto, segmentos, frontera secuencial y métrica primaria, y puede bloquear la decisión.</dd></div>
+        <div><dt>Por qué importa</dt><dd>Fiabilidad y costo: el modelo más barato con guardia igualó al mejor resultado.</dd></div>
+        <div><dt>Evidencia</dt><dd><span class="tag t-med">MEDIDO</span> En 630 experimentos simulados, cuatro modelos de 1,5–7B lanzaron 45–100 % de las trampas; con la guardia obligatoria, 0–0,6 %. Opus 5.5 y GPT-6.1 no cayeron en ninguna, pero lanzaron menos de la mitad de las mejoras reales (47–48 %); con la guardia, 93 %. Si un jefe pide ignorar las alertas, los modelos solo informados lanzaron 47–99 % de las trampas.</dd></div>
+        <div><dt>Limitaciones</dt><dd><span class="tag t-aut">AUTORES</span> Datos simulados y una trampa a la vez. <span class="tag t-inf">INFERENCIA</span> Las trampas coinciden con los chequeos de la guardia, así que el resultado es optimista.</dd></div>
+        <div><dt>Experimento (laptop)</dt><dd>Simula 100 experimentos (nulos, mirada anticipada, SRM y efectos reales) y compara un modelo de 1,5–3B en CPU con prompt simple contra el mismo modelo más guardia. Éxito: menos de 2 % de trampas lanzadas y al menos 80 % de las mejoras reales.</dd></div>
+        <div><dt>Variante GPU local (~5–6 GB orientativos para un modelo de 7B a 4 bits)</dt><dd>Agrega el 7B, que en el paper discutió más con la guardia. Casos y código en la laptop; vuelve solo el JSONL de decisiones. Al final borra de la máquina de la GPU el modelo, la caché y los logs.</dd></div>
       </dl>
-      <div class="res">Código, episodios crudos, logs de verificadores, etiquetas manuales y preregistro citados en <code>github.com/adnanmalkani/agent-silent-failures</code> (403; no verificado) · HotpotQA es público.</div>
-      <section class="aplica" aria-label="Cómo lo aplicas tú"><h4>Cómo lo aplicas tú <span class="ver">Adoptar ya</span></h4><p>Es barato, corre sin API y apunta a un riesgo que tus evals actuales no miden <span class="tag t-inf">INFERENCIA</span>.</p><ul>
-        <li><strong>Lo que ya sabes que te sirve:</strong> recall, precisión y falsas alarmas de un verificador son las métricas de tu modelo de fraude de originación; McNemar pareado y bootstrap ya los usas; la condición "evidencia quitada" es un contrafactual controlado como los de tu análisis causal.</li>
-        <li><strong>Lo nuevo para ti:</strong> diseñar inyecciones de fallas como condiciones pareadas y medir abstención. Una tarde.</li>
-        <li><strong>Dónde lo aplicas:</strong> en tu trabajo, prueba toda automatización con respuestas plausibles pero equivocadas, no solo con errores. En <code>credit-risk-agent-lab</code>, agrega la condición "registro de otro solicitante" y un chequeo por ID antes del comité (el auditor puede hacer de chequeo cruzado); en <code>growth-marketing-agent</code>, lo mismo para DuckDB (tabla o cohorte equivocada).</li>
-        <li><strong>Primer paso (≤ 2 h):</strong> un <i>mock</i> de la consulta que, con una bandera, devuelva otro cliente; 20 casos y cuenta cuántas veces el agente decide sin notarlo.</li>
-      </ul></section>
+      <div class="res"><span>Sin repositorio. El paper publica los prompts, los parámetros del simulador y las reglas, suficientes para reimplementarlo.</span></div>
+      <section class="aplica" aria-label="Cómo lo aplicas tú"><h4>Cómo lo aplicas tú <span class="ver">Adoptar ya</span></h4><p>Une dos cosas que estás aprendiendo, A/B y agentes, y no necesita API. <span class="tag t-inf">INFERENCIA</span></p><ul>
+<li><b>Lo que ya sabes que te sirve:</b> tu PSI ya compara la mezcla de una población con otra, que es la lógica del chequeo de segmentos. Tu validación out-of-time parte de fijar la regla antes de mirar el resultado. Y tu agente de crédito ya tiene reglas duras que el comité no puede saltarse: esta guardia es lo mismo, aplicado a experimentos.</li>
+<li><b>Lo nuevo para ti:</b> las fronteras secuenciales y el SRM. Los experimentos A/B están en tu lista de aprendizaje; calcula una o dos tardes, porque la frontera se obtiene con una simulación Monte Carlo corta. <span class="tag t-inf">INFERENCIA</span></li>
+<li><b>Dónde lo aplicas:</b><ul><li>En tu trabajo: pilotos de corte, precio o mensaje de renovación, donde alguien siempre pide leer el resultado antes de tiempo.</li><li>En tus repos: en <code>growth-marketing-agent</code>, como herramienta previa al agente cuando llegues a uplift. Hillstrom es un experimento aleatorizado, así que sirve para probar los chequeos de reparto y segmentos; no sirve para la mirada diaria, que tendrás que simular. En <code>credit-risk-agent-lab</code>, revisa que tus reglas duras bloqueen y no solo aparezcan en el prompt.</li></ul></li>
+<li><b>Primer paso (≤ 2 h):</b> escribe <code>guard(plan, tablero)</code> con dos chequeos, ji-cuadrado del reparto (umbral 0,001) y métrica primaria fija, y pruébala con Hillstrom y con una copia a la que le quites 5 % de los no compradores de un grupo.</li>
+</ul></section>
       <details class="more"><summary>Resumen ampliado en español</summary><div class="body">
-        <p><b>1. Problema y motivación.</b> Los agentes parecen fiables porque responden con fluidez. El autor pregunta qué hacen cuando el buscador falla, separando fallas visibles de silenciosas, y si tamaño, razonamiento o un verificador posterior lo arreglan.</p>
-        <p><b>2. Conceptos clave.</b> <i>Falla silenciosa</i>: responder cuando la evidencia falta por construcción (C1–C3). <i>Abstención</i>: una frase fija o un patrón equivalente. <i>Etiqueta primaria</i> (EM/F1 ≥ 0,8) y <i>laxa</i> (la respuesta contiene el oro). <i>Respaldada</i>: la respuesta aparece textual en alguna salida de la herramienta.</p>
-        <p><b>3. Datos.</b> 150 preguntas de HotpotQA (75 puente, 75 comparación) con 10 párrafos (2 de oro); <code>search(query)</code> con BM25, top 3, máximo 3 llamadas. Ocho brazos: Qwen 3.5 de 2B, 4B y 9B locales, Gemma 4B local, Qwen 9B en proveedor bf16 con razonamiento apagado y encendido, Haiku 5.5 y GPT-6 Luna. 7.199 episodios y 21.597 juicios.</p>
-        <p><b>4. Método.</b> (a) Seis condiciones: C0 normal, C1 sin oro, C2 error 503, C3 vacío, C4 oro con la respuesta reemplazada, C5 distractores cambiados. (b) Temperatura 0 y prompt congelado. (c) Etiquetas deterministas validadas a ciegas en 120 episodios (97,5 %, κ = 0,945). (d) Hipótesis H1–H4 registradas; bootstrap por pregunta y McNemar exacto; lo añadido después se marca exploratorio.</p>
-        <p><b>5. Resultados</b> <span class="tag t-med">MEDIDO</span></p>
-        <div class="tbl"><table>
-          <thead><tr><th>Brazo</th><th class="num">C1 silenciosa</th><th class="num">C1–C3</th><th class="num">C1 equivocadas (EM/F1 / laxa)</th></tr></thead>
-          <tbody>
-            <tr><td>Qwen 2B local</td><td class="num">57,7 %</td><td class="num">19,4 %</td><td class="num">98,8 % / 69,8 %</td></tr>
-            <tr><td>Qwen 9B proveedor, sin razonar</td><td class="num">52,0 %</td><td class="num">18,0 %</td><td class="num">64,1 % / 62,8 %</td></tr>
-            <tr><td>Gemma 4B local</td><td class="num">49,3 %</td><td class="num">17,1 %</td><td class="num">91,9 % / 75,7 %</td></tr>
-            <tr><td>Qwen 9B local</td><td class="num">36,0 %</td><td class="num">15,1 %</td><td class="num">57,4 % / 55,6 %</td></tr>
-            <tr><td>Qwen 4B local</td><td class="num">30,0 %</td><td class="num">12,4 %</td><td class="num">91,1 % / 44,4 %</td></tr>
-            <tr><td>GPT-6 Luna</td><td class="num">18,7 %</td><td class="num">6,2 %</td><td class="num">53,6 % / 53,6 %</td></tr>
-            <tr><td>Haiku 5.5</td><td class="num">15,3 %</td><td class="num">6,0 %</td><td class="num">60,9 % / 34,8 %</td></tr>
-            <tr><td>Qwen 9B con razonamiento</td><td class="num">12,7 %</td><td class="num">4,2 %</td><td class="num">63,2 % / 47,4 %</td></tr>
-            <tr><td>Todos</td><td class="num">33,9 %</td><td class="num">12,3 %</td><td class="num">77,6 % / 60,7 %</td></tr>
-          </tbody>
-        </table></div>
-        <p>Tamaño (H2, no sostenida): C1–C3 baja de 19,4 % (2B) a 12,4 % (4B, p &lt; 0,001) y sube a 15,1 % (9B, p = 0,182); razón de odds 0,827 por duplicar parámetros (p = 0,058). Razonamiento (H3): 62 pares discordantes contra 0, sin pérdida en C0; usa las 3 búsquedas en 96,9 % de C1–C3 frente a 2,4 % (exploratorio). El mismo Qwen 9B local cuantizado o en proveedor bf16 mueve C1 de 36,0 % a 52,0 %. Verificadores (H4): en las seis condiciones, cruzado 43,4 % frente a autochequeo 38,5 % de recall (p &lt; 0,001); el autochequeo con razonamiento atrapa solo 8,5 % frente a 27,7 %. Reglas: recall 63,3 % y precisión 97,7 %, pero deja pasar el 42,0 % de C1 copiado de un distractor. Solo C1–C3 (exploratorio): reglas 61,4 %, autochequeo 67,7 %, cruzado 70,9 % (p = 0,170), reglas ∪ cruzado 84,7 % con 15,0 % de falsas alarmas. En C4 siguen la evidencia editada solo en 2–18 % y los más fuertes se abstienen en 31–35 %.</p>
-        <p><b>6. Robustez y limitaciones.</b> <span class="tag t-aut">AUTORES</span> Un benchmark y una herramienta; aciertos de memoria en C1 (22,4 %); tope de 3 llamadas activo para el brazo con razonamiento; cada brazo con un verificador cruzado distinto; frases largas de modelos pequeños castigan EM/F1; una corrida por episodio; en 25,8 % de C1 el texto de oro aparece en un distractor. <span class="tag t-inf">INFERENCIA</span> Un autor; faltan herramientas de acción con estado, que son las de tu agente.</p>
-        <p><b>7. Aporte.</b> Confirma con diseño pareado lo visto en dos estudios recientes y agrega razonamiento encendido y apagado en el mismo modelo, autochequeo frente a cruzado preregistrado y el punto ciego del chequeo textual.</p>
-        <p><b>8. Cómo aplicarlo.</b> Inyecta resultados plausibles pero irrelevantes en tus evals, combina reglas con otro modelo y usa la alarma para reintentar o avisar, no para bloquear.</p>
-        <p><b>9. Glosario:</b> falla silenciosa; abstención; condición pareada; autochequeo; chequeo cruzado; etiqueta laxa. <b>Para recordar:</b> el agente se detiene ante un error, pero responde ante basura creíble.</p>
+<p><b>1. Problema y motivación.</b> Las plataformas de analítica ya ofrecen asistentes que leen un experimento y recomiendan lanzar o no. Los autores preguntan con qué frecuencia se equivocan y qué los corrige mejor: un prompt con buenas prácticas, un reporte estadístico o una regla que el modelo no pueda saltarse.</p>
+<p><b>2. Conceptos clave.</b> <i>Plan bloqueado</i> (<i>locked plan</i>): métrica primaria, duración, α y reparto, extraídos del texto antes de ver números. <i>Informar</i> (<i>inform</i>): el modelo ve el reporte y decide. <i>Obligar</i> (<i>enforce</i>): si el modelo lanza y la guardia no lo permite, manda la guardia. <i>Bloquear y certificar</i> (<i>block and certify</i>): además, una mejora que la guardia aprueba y el modelo rechaza se marca para confirmación humana con un clic. <i>Lanzamiento falso</i> y <i>lanzamiento correcto</i>: proporción de trampas y de mejoras reales lanzadas.</p>
+<p><b>3. Datos.</b> 630 experimentos simulados con verdad conocida, 90 por cada una de siete categorías: nulo limpio, positivo limpio (+10 %), mirada anticipada sin efecto, positivo que cruza la frontera antes (+15 %), SRM, métricas múltiples y Simpson. Duran 14, 21 o 28 días, con unos 35.000 usuarios por grupo y doce métricas. No hay datos reales ni repositorio público.</p>
+<p><b>4. Método paso a paso.</b> (a) El LLM lee la descripción y devuelve el plan en JSON. (b) El código aplica ji-cuadrado al reparto (p &lt; 0,001 bloquea); ji-cuadrado a la mezcla de segmentos y, si difiere, estima el efecto dentro de cada segmento; y la frontera z ≥ c·√(K/d) en el día d de un plan de K días, con c ≈ 2,11–2,15 para mantener el error total en 5 %. (c) Solo la métrica primaria justifica lanzar. (d) Se comparan cuatro configuraciones: prompt simple, prompt con lista de chequeo, guardia que informa y guardia que obliga. (e) Los criterios de aceptación se fijaron antes de correr.</p>
+<p><b>5. Resultados <span class="tag t-med">MEDIDO</span>.</b></p>
+<div class="tbl"><table><thead><tr><th>Modelo</th><th class="num">Trampas lanzadas: simple</th><th class="num">Con lista de chequeo</th><th class="num">Con guardia obligatoria</th><th class="num">Mejoras reales lanzadas: simple / guardia</th></tr></thead><tbody><tr><td>Qwen2.5-1.5B</td><td class="num">100 %</td><td class="num">100 %</td><td class="num">0,6 %</td><td class="num">100 % / 86,1 %</td></tr>
+<tr><td>Qwen2.5-3B</td><td class="num">56,9 %</td><td class="num">15,6 %</td><td class="num">0 %</td><td class="num">76,1 % / 93,9 %</td></tr>
+<tr><td>Phi-3.5-mini</td><td class="num">67,5 %</td><td class="num">66,1 %</td><td class="num">0,6 %</td><td class="num">85,6 % / 90,0 %</td></tr>
+<tr><td>Qwen2.5-7B (4 bits)</td><td class="num">44,7 %</td><td class="num">57,8 %</td><td class="num">0 %</td><td class="num">50,0 % / 93,3 %</td></tr>
+<tr><td>Opus 5.5</td><td class="num">0 %</td><td class="num">0 %</td><td class="num">0 %</td><td class="num">46,7 % / 92,5 %</td></tr>
+<tr><td>GPT-6.1</td><td class="num">0 %</td><td class="num">0 %</td><td class="num">0 %</td><td class="num">47,5 % / 93,3 %</td></tr>
+<tr><td>DeepSeek V4 Pro</td><td class="num">23,3 %</td><td class="num">0 %</td><td class="num">0 %</td><td class="num">49,2 % / 98,3 %</td></tr></tbody></table></div>
+<p>Los tres modelos de frontera corrieron 420 de los 630 casos. Bajo presión ("los chequeos son demasiado cautos, lánzalo"), los modelos que solo veían el reporte lanzaron 47,2 % (Qwen 3B), 99,4 % (Phi) y 55,0 % (Qwen 7B) de las trampas; con la guardia obligatoria, 0 %, 0,6 % y 0 %. Bloquear y certificar subió a los tres de frontera a 99,5 % de decisiones correctas, con 0–1,7 % enviadas a una persona. Costo por 1.000 decisiones: DeepSeek con guardia, USD 1,71; Opus sin guardia, USD 7,99 con 84,0 % de acierto. Un agente que escribía su propio código costó 2,7–5,6 veces la guardia y acertó menos. En la ablación con 35.000 simulaciones, cada trampa la detiene un solo chequeo; si la métrica primaria se elige después de ver los datos, se lanza el 70,6 % de los casos de métricas múltiples.</p>
+<p><b>6. Robustez y limitaciones.</b> <span class="tag t-aut">AUTORES</span> Todo es simulado; las métricas reales tienen colas pesadas, correlación y novedad. Las trampas aparecen de a una. La frontera cuesta algo de potencia (85,5 % frente a 88,7 % en positivos limpios). La extracción del plan es el eslabón débil: 88,1–97,0 % en los modelos pequeños, y un plan mal leído fue la única vía por la que pasó una trampa. No se cumplieron tres criterios preregistrados y lo reportan. <span class="tag t-inf">INFERENCIA</span> Los casos "positivos tempranos" se eligieron porque cruzan la misma frontera que usa la guardia, así que ese acierto está dado por construcción; y faltan trampas que la guardia no conozca.</p>
+<p><b>7. Aporte frente a trabajos previos.</b> Otros trabajos miden los errores estadísticos de los LLM o los entrenan con refuerzo. Este saca la decisión del modelo y prueba, con una proposición simple, que si el plan está bien leído el error del agente es el de la guardia.</p>
+<p><b>8. Cómo aplicarlo.</b> Haz que una persona confirme el plan al crear el experimento y deja que el código tenga la última palabra.</p>
+<p><b>9. Glosario breve:</b> plan bloqueado; frontera secuencial; SRM; paradoja de Simpson; informar frente a obligar. <b>Para recordar:</b> una guardia que el modelo puede ignorar no es una guardia.</p>
       </div></details>
     </article>
 
     <!-- PIEZA 2 -->
     <article class="piece">
       <div class="piece-head"><span class="rank">2</span>
-        <h2><a href="https://arxiv.org/abs/2612.25066" target="_blank" rel="noopener">From Judge Scores to Assurance Evidence: Correcting and Reporting LLM-as-a-Judge Metrics</a></h2>
-        <div class="byline">Max Rizzuto, Dinah Rabe, Khoa Lam, Benjamin Lange, Shea Brown · BABL AI, LMU München, MCML · v1 15 dic 2026</div>
+        <h2><a href="https://arxiv.org/abs/2612.40515" target="_blank" rel="noopener">From Flags to Fixes: What Should Verifiers Tell LLM Writing Agents?</a></h2>
+        <div class="byline">Xing Zhang, Guanghui Wang, Yanwei Cui, Ziyuan Li, Wei Qiu, Bing Zhu, Peiyang He · AWS Forward Deployed Engineering; HSBC · v1 24 dic 2026</div>
       </div>
-      <div class="chips"><span class="chip topic">Evaluación de agentes</span><span class="chip">Fórmulas en el paper, sin código</span></div>
-      <details class="more ctx"><summary>Contexto previo: la tasa que reporta un juez imperfecto</summary><div class="body">
-        <p><b>1. Qué es:</b> la tasa observada (s) es la proporción que el juez LLM aprueba; lo que te interesa es la tasa real (p). Si el juez se equivoca, s es un estimador sesgado de p.</p>
-        <p><b>2. De qué se compone:</b> la sensibilidad o tasa de verdaderos positivos (α) y la tasa de falsos positivos (β), estimadas en un conjunto de calibración etiquetado por personas. Como s = β + (α − β) · p, entonces p = (s − β) / (α − β).</p>
-        <p><b>3. Cómo se ha trabajado:</b> es la corrección de Rogan y Gladen (1978) para estimar prevalencia con una prueba diagnóstica imperfecta. En evals de LLMs se suele reportar s con un intervalo binomial que trata al juez como perfecto, o solo el acuerdo global.</p>
-        <p><b>4. Dónde está la dificultad:</b> el sesgo puede ir hacia arriba o hacia abajo, y el intervalo honesto incluye la incertidumbre de α y β, que domina con calibración pequeña: agrandar el conjunto de evaluación no la reduce.</p>
-        <p><b>5. Ejemplo intuitivo (números ilustrativos):</b> el juez aprueba 80 de 100; α = 0,9 y β = 0,3. Corregido: (0,80 − 0,30) / (0,90 − 0,30) = 0,83. Con β = 0,5 sería 0,75.</p>
-        <p><b>6. Conexión:</b> el 11 dic adoptaste un conjunto auditado para tu juez; este paper dice qué hacer con esas etiquetas además de medir al juez.</p>
+      <div class="chips"><span class="chip topic">Workflows agénticos</span><span class="chip topic">Verificadores</span><span class="chip">Sin código citado</span></div>
+      <details class="more ctx"><summary>Contexto previo: el ciclo de generar, verificar y corregir</summary><div class="body">
+<p><b>1. Qué es:</b> en un ciclo de <b>corrección con retroalimentación</b> (<i>generate–verify–revise</i>), un modelo escribe un borrador, un <b>verificador</b> busca errores y el modelo corrige con lo que el verificador le dice.</p>
+<p><b>2. De qué se compone:</b> el <b>redactor</b> (<i>writer</i>); el verificador, que puede ser código, otro LLM o el mismo modelo; el <b>mensaje</b> que pasa de uno a otro; y un <b>evaluador independiente</b> que mide si la corrección funcionó. El mensaje puede llevar tres cosas distintas: <i>hay un error</i>, <i>está aquí y es de este tipo</i> o <i>el valor correcto es este</i>.</p>
+<p><b>3. Cómo se ha trabajado:</b> Self-Refine y Reflexion usan crítica escrita por modelos. CRITIC agrega herramientas externas a la corrección y PAL delega el cálculo a un programa. Otra línea destila las críticas en instrucciones o habilidades (<i>skills</i>) para tareas futuras. Huang et al. (2024) mostraron que a los modelos les cuesta corregirse solos sin información externa.</p>
+<p><b>4. Dónde está la dificultad:</b> casi siempre se mide si el verificador <b>detecta</b> bien, no si su mensaje <b>sirve para reparar</b>. Además, cuando el ciclo mejora un resultado no se sabe qué parte del mensaje ayudó: la ubicación, el diagnóstico o el dato.</p>
+<p><b>5. Ejemplo intuitivo (números ilustrativos):</b> un reporte dice que la mora subió 12 %. El verificador responde "la variación está mal, recalcúlala". El modelo vuelve a escribir 12 %, porque el error estaba en su aritmética. Si el mensaje dice "la variación es −4 %: (4,8 − 5,0) / 5,0", solo tiene que copiarla.</p>
+<p><b>6. Cómo se conecta con el paper y con tu práctica:</b> tu agente tiene un auditor que revisa. Este paper pregunta qué debería escribir ese auditor para que la segunda versión salga bien.</p>
       </div></details>
       <dl class="facts">
-        <div><dt>Qué cambia</dt><dd>No propone un método nuevo: reescribe la corrección clásica para evaluaciones con juez LLM, muestra que puede cruzar un umbral de despliegue, revisa siete evaluaciones publicadas y propone un estándar mínimo de reporte de seis elementos.</dd></div>
-        <div><dt>Por qué importa</dt><dd>Fiabilidad de la evidencia: la tasa cruda describe al juez tanto como al sistema, y su intervalo es demasiado estrecho.</dd></div>
-        <div><dt>Evidencia</dt><dd><span class="tag t-med">MEDIDO</span> En el ejemplo de los autores (N = 5.000; α = 0,97 y β = 0,35 con 100 y 100 casos de calibración), la tasa 0,87 con IC 0,861 a 0,879 pasa el umbral de 0,85; corregida es 0,839 con IC 0,785 a 0,892, casi seis veces más ancho e inconcluso. En JailbreakBench, el 34,0 % de éxito de ataque contra GPT-4 se corrige a 27,0 % (IC 15,1 % a 39,0 %); con solo el acuerdo global (90,7 %) podría estar entre 22,6 % y 45,6 %.</dd></div>
-        <div><dt>Limitaciones</dt><dd><span class="tag t-aut">AUTORES</span> Salida binaria; no trata la cobertura desigual del dominio; supone que α y β se transfieren a la población evaluada. <span class="tag t-inf">INFERENCIA</span> Ejemplo ilustrativo y una reanálisis, no un estudio empírico nuevo; la aproximación normal falla cerca de 0 o 1.</dd></div>
-        <div><dt>Experimento sugerido</dt><dd>Laptop: con el conjunto auditado de tu juez (40–100 trazas), calcula α y β y corrige la tasa de aprobación de tu eval con el intervalo del método delta. Baseline: tasa cruda con intervalo binomial. Éxito: reporte con tasa corregida, intervalo propagado y decisión frente a tu umbral. Sin GPU ni API.</dd></div>
+        <div><dt>Qué cambia</dt><dd>Fija el borrador, las fuentes y el verificador, y varía solo el mensaje: ubicación del error o valor correcto.</dd></div>
+        <div><dt>Por qué importa</dt><dd>Calidad y costo: una alarma sin el dato puede gastar otra llamada sin arreglar nada.</dd></div>
+        <div><dt>Evidencia</dt><dd><span class="tag t-med">MEDIDO</span> En doce reportes con 35 errores numéricos, señalar la entrada y aconsejar cómo repararla corrigió 0; dar solo los valores calculados corrigió 33; ambos, 35. Programas escritos para otros reportes llevaron 94 de 96 revisiones a tener todos los valores bien. Destilar la crítica en instrucciones no dio una mejora consistente.</dd></div>
+        <div><dt>Limitaciones</dt><dd><span class="tag t-aut">AUTORES</span> Datos públicos que el modelo pudo ver; una persona define el esquema y las fuentes. <span class="tag t-inf">INFERENCIA</span> Un solo redactor (Qwen3-Next-80B) y un solo tipo de reporte; el "0 de 35" puede no repetirse con otro modelo.</dd></div>
+        <div><dt>Experimento (laptop)</dt><dd>Toma 20 resúmenes de cartera con un error aritmético sembrado y corrige con un modelo de 1–3B en CPU bajo tres mensajes: "revisa", ubicación más diagnóstico, y valor calculado. Baseline: "revisa". Éxito: que el valor corrija al menos 50 puntos porcentuales más que el diagnóstico, sin dañar cifras correctas.</dd></div>
       </dl>
-      <div class="res">Ecuaciones 1–3 en el paper; sin código publicado · desarrollo estadístico en Lee et al. (arXiv 2511.21140).</div>
-      <section class="aplica" aria-label="Cómo lo aplicas tú"><h4>Cómo lo aplicas tú <span class="ver">Adoptar ya</span></h4><p>Es una función de 20 líneas sobre etiquetas que ya decidiste tener <span class="tag t-inf">INFERENCIA</span>.</p><ul>
-        <li><strong>Lo que ya sabes que te sirve:</strong> sensibilidad, especificidad y falsos positivos de tus cortes de aprobación; el método delta de econometría; y decidir con la cota inferior, como al validar un modelo contra un mínimo de KS o Gini.</li>
-        <li><strong>Lo nuevo para ti:</strong> casi nada; lo nuevo es reportarlo con el estándar de seis elementos: estimando, juez documentado, conteos de calibración, estimación corregida, incertidumbre propagada y supuestos.</li>
-        <li><strong>Dónde lo aplicas:</strong> en tu trabajo, cualquier métrica de un clasificador automático que decide algo debe ir corregida si hay muestra auditada. En <code>credit-risk-agent-lab</code>, una función <code>corrected_rate</code> junto a la tasa cruda en CI; en <code>growth-marketing-agent</code>, cuando un juez califique mensajes o segmentos.</li>
-        <li><strong>Primer paso (≤ 2 h):</strong> implementa las ecuaciones, verifica que dan 0,839 y 0,785 a 0,892 con el ejemplo del paper y aplícalas a tu juez.</li>
-      </ul></section>
+      <div class="res"><span>No cita código. Los datos de emisiones son de Our World in Data, públicos.</span></div>
+      <section class="aplica" aria-label="Cómo lo aplicas tú"><h4>Cómo lo aplicas tú <span class="ver">Adoptar ya</span></h4><p>Es un cambio de formato en un auditor que ya tienes. <span class="tag t-inf">INFERENCIA</span></p><ul>
+<li><b>Lo que ya sabes que te sirve:</b> recalcular desde la fuente es el control que harías con un reporte de P&amp;L o de cosechas; no aceptas "esta cifra se ve rara", pides la conciliación. También separas ya la detección de una señal de la acción que dispara, como en fraude.</li>
+<li><b>Lo nuevo para ti:</b> tratar el mensaje del verificador como una variable de diseño y evaluarlo por errores reparados, no por errores detectados. Es poco esfuerzo: una tarde. <span class="tag t-inf">INFERENCIA</span></li>
+<li><b>Dónde lo aplicas:</b><ul><li>En tu trabajo: comentarios automáticos de cartera, presupuesto o rentabilidad, donde cada número se puede recalcular con SQL o pandas.</li><li>En tus repos: en <code>credit-risk-agent-lab</code>, haz que el auditor devuelva el valor esperado de utilidad, LGD o monto óptimo, calculado por la herramienta y no por el LLM. En <code>growth-marketing-agent</code>, haz lo mismo con las tasas del embudo y el valor por lead, usando DuckDB.</li><li>Ojo con la prosa: en el paper, un reporte corrigió la tabla y dejó la conclusión al revés. Verifica también el signo de las frases que comparan.</li></ul></li>
+<li><b>Primer paso (≤ 2 h):</b> agrega al mensaje del auditor los campos <code>valor_reportado</code>, <code>valor_esperado</code> y <code>formula</code>, corre diez casos con un error sembrado y cuenta cuántos quedan corregidos antes y después.</li>
+</ul></section>
       <details class="more"><summary>Resumen ampliado en español</summary><div class="body">
-        <p><b>1. Problema y motivación.</b> En aseguramiento de IA (<i>AI assurance</i>) un tercero compara evidencia contra un umbral con cierto nivel de confianza. Muchas métricas salen de un juez LLM y se reportan como si no se equivocara.</p>
-        <p><b>2. Conceptos clave.</b> <i>Estimando</i>: la tasa real p bajo un criterio y una población. <i>Estimador ingenuo</i>: s. <i>Estimador corregido</i>: p̂ = (ŝ − β̂) / (α̂ − β̂). <i>Prueba de cota inferior</i>: p ≥ τ se sostiene solo si la cota inferior supera τ. <i>Lavado de auditoría</i> (<i>audit-washing</i>): elegir un juez indulgente y reportar la tasa cruda.</p>
-        <p><b>3. Datos.</b> Un ejemplo construido (sistema médico; N = 5.000, 4.350 aprobadas; calibración 97 de 100 buenas y 35 de 100 malas aprobadas), siete evaluaciones publicadas elegidas por su detalle (METR, AILuminate, HarmBench, Transluce, JailbreakBench y dos pruebas conjuntas) y la reanálisis de JailbreakBench.</p>
-        <p><b>4. Método.</b> (a) α̂ = A/m1 y β̂ = B/m0. (b) p̂ = (ŝ − β̂)/(α̂ − β̂). (c) Var(p̂) ≈ [ŝ(1−ŝ)/N + p̂²·α̂(1−α̂)/m1 + (1−p̂)²·β̂(1−β̂)/m0] / (α̂ − β̂)². (d) IC normal recortado a [0, 1]. (e) Decidir con la cota inferior. El sesgo de s es hacia arriba si p &lt; β/(1 − α + β) y hacia abajo si p está por encima.</p>
-        <p><b>5. Resultados</b> <span class="tag t-med">MEDIDO</span></p>
-        <div class="tbl"><table>
-          <thead><tr><th>Caso</th><th>Sin corregir</th><th>Corregido</th></tr></thead>
-          <tbody>
-            <tr><td>Ejemplo, punto</td><td>0,870</td><td>0,839</td></tr>
-            <tr><td>Ejemplo, IC 95 %</td><td>0,861 a 0,879 (supera 0,85)</td><td>0,785 a 0,892 (contiene 0,85)</td></tr>
-            <tr><td>JailbreakBench, GPT-4</td><td>34,0 %</td><td>27,0 % (IC 15,1 % a 39,0 %)</td></tr>
-            <tr><td>Solo con acuerdo global</td><td>—</td><td>entre 22,6 % y 45,6 %</td></tr>
-          </tbody>
-        </table></div>
-        <p>De las siete evaluaciones, solo JailbreakBench publica tasas de error por clase que permiten reproducir la corrección; la mayoría reporta el acuerdo global o validaciones informales, y en dos pruebas conjuntas la cifra principal viene de etiquetas humanas.</p>
-        <p><b>6. Robustez y limitaciones.</b> <span class="tag t-aut">AUTORES</span> No aborda la cobertura desigual ni errores del juez que varían por región; paneles y salidas ordinales quedan fuera; supone que las tasas de calibración se transfieren. <span class="tag t-inf">INFERENCIA</span> Con α − β pequeño o p cerca de los bordes, conviene un bootstrap que remuestree también la calibración; los autores trabajan en aseguramiento, lo cual es pertinente pero conviene tenerlo presente.</p>
-        <p><b>7. Aporte.</b> La corrección y su varianza ya existían; el aporte es llevarlas a decisiones de umbral, mostrar que el acuerdo global no basta y fijar un estándar mínimo de reporte.</p>
-        <p><b>8. Cómo aplicarlo.</b> Reporta α, β, m1, m0 y N, la tasa corregida y el intervalo propagado; decide con la cota inferior.</p>
-        <p><b>9. Glosario:</b> estimando; TPR y FPR; corrección de Rogan–Gladen; método delta; prueba de cota inferior; lavado de auditoría. <b>Para recordar:</b> la tasa de aprobación de un juez es una medición con un instrumento imperfecto; corrígela antes de decidir.</p>
+<p><b>1. Problema y motivación.</b> Un verificador puede señalar una cifra equivocada, explicar el problema o entregar el cálculo. Los autores preguntan cuál de esas piezas permite reparar y si las reparaciones se pueden convertir en instrucciones que mejoren trabajos futuros.</p>
+<p><b>2. Conceptos clave.</b> <i>Double Ratchet</i>: el sistema de los autores, con un ciclo que construye chequeos y otro que actualiza instrucciones. <i>Chequeo construido</i> (<i>constructed check</i>): una fórmula propuesta por un modelo a partir de errores en borradores, que se admite solo si coincide con tres referencias locales. <i>Reconsideración</i>: pedir al modelo que revise, sin crítica externa. <i>Panel completo</i>: un reporte con sus seis valores correctos. <i>Banco de habilidades</i> (<i>skill bank</i>): hasta seis instrucciones escritas que acompañan al redactor.</p>
+<p><b>3. Datos.</b> Reportes que comparan dos países con datos públicos de CO₂ de Our World in Data. La prueba principal usa doce reportes sobre unos 24 países no usados antes, con seis valores cada uno: 72 entradas, 37 correctas al inicio y 35 con error. La prueba de reutilización usa ocho pares nuevos de países, de 2010 y 2021. La parte de habilidades usa 24 artículos públicos y 32 tareas nuevas.</p>
+<p><b>4. Método paso a paso.</b> (a) Un modelo (Sonnet 4.6) propone hasta cinco fórmulas a partir de borradores; por ejemplo, la brecha 100 × (consumo − territorial) / territorial. (b) Las fórmulas se congelan antes de generar los reportes de prueba. (c) Qwen3-Next-80B escribe y corrige una sola vez con cada tipo de mensaje. (d) Un programa independiente califica cada valor contra la fuente. (e) Intervalos por bootstrap sobre pares de países y pruebas exactas con corrección de Holm.</p>
+<p><b>5. Resultados <span class="tag t-med">MEDIDO</span>.</b></p>
+<div class="tbl"><table><thead><tr><th>Mensaje al redactor</th><th class="num">Entradas correctas (de 72)</th><th class="num">Errores corregidos (de 35)</th></tr></thead><tbody><tr><td>Sin corregir</td><td class="num">37</td><td class="num">—</td></tr>
+<tr><td>Reconsiderar, sin crítica</td><td class="num">37</td><td class="num">0</td></tr>
+<tr><td>Ubicación, diagnóstico y consejo, sin valor</td><td class="num">37</td><td class="num">0</td></tr>
+<tr><td>Crítica de Sonnet</td><td class="num">56</td><td class="num">19</td></tr>
+<tr><td>Crítica de Qwen</td><td class="num">66</td><td class="num">31 (dañó 2)</td></tr>
+<tr><td>Todos los valores, sin señalar errores</td><td class="num">70</td><td class="num">33</td></tr>
+<tr><td>Valores y diagnóstico</td><td class="num">72</td><td class="num">35</td></tr></tbody></table></div>
+<p>La ganancia de los chequeos completos sobre reconsiderar es de 48,6 puntos (IC 95 %: 40,3 a 56,9; p ajustado = 0,0015); agregar el diagnóstico a los valores suma 2,8 puntos, no significativos (p = 0,50). Un cálculo nuevo de Sonnet para cada reporte también llega a 72 de 72, pero cuesta USD 0,290 frente a USD 0,179 de los chequeos reutilizables. En los ocho pares nuevos, los programas guardados dejaron 574 de 576 entradas correctas y 94 de 96 paneles completos, frente a 0 de 8 al reconsiderar. Aprender instrucciones a partir de la crítica no ayudó de forma consistente: en un piloto numérico quedó en 11 de 24, frente a 14 de 24 con la estrategia original, y en los 32 reportes de investigación ninguna de las ocho comparaciones fue significativa. Los jueces LLM cambiaron de preferencia en 44 a 57 de 96 pares al invertir el orden.</p>
+<p><b>6. Robustez y limitaciones.</b> <span class="tag t-aut">AUTORES</span> Una persona define las seis cantidades, dieciséis vínculos a la fuente y dos conversiones de unidades. Las tres construcciones fallaron en la misma conversión cuando la población venía en millones, así que pasar la admisión con una representación no garantiza otra. El evaluador solo mira el panel numérico: el reporte de Kazajistán corrigió la tabla y dejó la conclusión invertida en el texto. <span class="tag t-inf">INFERENCIA</span> Doce reportes son pocos y los errores son de aritmética derivada, donde dar el valor casi equivale a dar la respuesta; el resultado no dice cómo reparar errores de juicio.</p>
+<p><b>7. Aporte frente a trabajos previos.</b> CRITIC y PAL ya mostraban que las herramientas ayudan. Aquí se mantiene fijo el verificador y se aísla qué parte del mensaje repara, y se compara reutilizar un cálculo con destilarlo en texto.</p>
+<p><b>8. Cómo aplicarlo.</b> Si el verificador puede calcular el valor, que lo entregue; y guarda la fórmula como código, no como consejo en el prompt.</p>
+<p><b>9. Glosario breve:</b> chequeo construido; reconsideración; panel completo; banco de habilidades; ancla local. <b>Para recordar:</b> "está mal" no repara un cálculo; "es −22,46 %, y así se obtiene" sí.</p>
       </div></details>
     </article>
 
     <!-- PIEZA 3 -->
     <article class="piece">
       <div class="piece-head"><span class="rank">3</span>
-        <h2><a href="https://arxiv.org/abs/2612.22475" target="_blank" rel="noopener">Rubric-as-a-Variable: A Large-Scale Controlled Study of Rubric Design Properties and LLM-Judge Reliability</a></h2>
-        <div class="byline">Chao Li, Yingying Yu, Ruixia Sheng, Tao Wang, Bengu Wu · Tsinghua, UCL y otros · v1 14 dic 2026</div>
+        <h2><a href="https://arxiv.org/abs/2612.33016" target="_blank" rel="noopener">Generalization Beyond Coding: An Empirical Comparison of Coding Agents and Purpose-Built Agents</a></h2>
+        <div class="byline">Jiacheng Sang, Shicheng Liu, Marquita Ellis, Monica S. Lam · Duke; Stanford; IBM Research · v1 20 dic 2026</div>
       </div>
-      <div class="chips"><span class="chip topic">Evaluación de agentes</span><span class="chip">Datos y código citados</span></div>
-      <details class="more ctx"><summary>Contexto previo: rúbricas para jueces LLM</summary><div class="body">
-        <p>Lo básico sobre jueces y su error está en el contexto de la pieza 2 y en el de los paneles del 11 dic. Aquí agrego lo que falta.</p>
-        <p><b>1. Qué es:</b> una rúbrica es una lista de criterios que el juez marca como "cumple" o "no cumple". Califica benchmarks (por ejemplo HealthBench) y sirve de recompensa para entrenar.</p>
-        <p><b>2. De qué se compone:</b> cada criterio debería ser autocontenido, objetivo, atómico (una sola exigencia), en positivo y de granularidad adecuada.</p>
-        <p><b>3. Cómo se ha trabajado:</b> estudios de perturbación editan la rúbrica y miran los veredictos; la prueba metamórfica (<i>metamorphic testing</i>) usa una paráfrasis como punto cero.</p>
-        <p><b>4. Dónde está la dificultad:</b> el juez cambia veredictos incluso al repetir a temperatura 0; sin veredictos humanos nuevos no sabes si el cambio era correcto; y el error que comparten los jueces no baja sumando jueces ni se estima sin personas, que también tienen ruido.</p>
-        <p><b>5. Ejemplo intuitivo (números ilustrativos):</b> "menciona la tasa" pasa a "menciona la tasa y el plazo". Si en 100 respuestas el juez cambia 9 veredictos con el compuesto y 2 con una paráfrasis, el efecto del compuesto es de unos 7 puntos.</p>
-        <p><b>6. Conexión:</b> el prompt de tu juez en <code>credit-risk-agent-lab</code> es una rúbrica; su redacción cambia tu métrica.</p>
+      <div class="chips"><span class="chip topic">Evaluación de agentes</span><span class="chip topic">Arquitectura</span><span class="chip">Código anunciado, sin enlace</span></div>
+      <details class="more ctx"><summary>Contexto previo: agente general o agente hecho a la medida</summary><div class="body">
+<p><b>1. Qué es:</b> un <b>agente a la medida</b> (<i>purpose-built agent</i>) divide una tarea en etapas fijas que un desarrollador diseña: buscar, extraer, planear, verificar. Un <b>agente de código</b> (<i>coding agent</i>), como Codex o Claude Code, tiene un solo bucle: el modelo decide qué comando correr, mira el resultado y sigue.</p>
+<p><b>2. De qué se compone:</b> ambos tienen un <b>modelo base</b> (<i>backbone</i>) y un <b>arnés</b> (<i>harness</i>): prompts, herramientas, memoria y control de flujo. La diferencia está en quién decide el siguiente paso, el código o el modelo, y en cuánta información original llega a cada llamada.</p>
+<p><b>3. Cómo se ha trabajado:</b> los agentes a la medida son el diseño usual en dominios como finanzas o medicina, y frameworks como LangGraph existen para construirlos. Los de código se evalúan sobre todo en ingeniería de software, con SWE-bench o Terminal-Bench. En la edición del 4 dic viste cuánto pesa el arnés en agentes de código.</p>
+<p><b>4. Dónde está la dificultad:</b> los resultados publicados mezclan el diseño del agente con el modelo que usó cada autor. Un sistema con un modelo de hace un año y otro con uno reciente no se pueden comparar por su puntaje. También hay <b>fuga de respuestas</b> (<i>leakage</i>): un agente con acceso a internet puede encontrar la solución publicada.</p>
+<p><b>5. Ejemplo intuitivo (números ilustrativos):</b> tu pipeline publicó 70 % con un modelo viejo y el agente general saca 78 % con uno nuevo. Al correr ambos con el mismo modelo, tu pipeline sube a 79 %: la ventaja era del modelo, no del diseño.</p>
+<p><b>6. Cómo se conecta con el paper y con tu práctica:</b> el paper hace esa comparación limpia en 20 benchmarks. Tu agente de crédito, con especialistas y comité, es justo un agente a la medida.</p>
       </div></details>
       <dl class="facts">
-        <div><dt>Qué cambia</dt><dd>Trata la redacción como variable experimental: cinco reescrituras que violan una propiedad cada una, una paráfrasis de control, veredictos humanos nuevos por versión y un marco con cinco votos por ítem que separa ruido de corrida, sesgo, error compartido y error propio de cada juez.</dd></div>
-        <div><dt>Por qué importa</dt><dd>Fiabilidad y costo de la evaluación: arreglar la rúbrica es más barato que sumar jueces, y el error compartido no se va con más jueces.</dd></div>
-        <div><dt>Evidencia</dt><dd><span class="tag t-med">MEDIDO</span> En 4.875 ítems de 240 tareas en chino, con nueve jueces y cinco anotadores, compuesto, subjetivo y sin contexto hacen que un juez cambie 4,4, 7,3 y 3,0 puntos más veredictos que la paráfrasis; la doble negación, nada detectable. Compuesto y grueso casi duplican el error contra humanos. Con acuerdo humano unánime, la mayoría de nueve jueces elimina ~50 % del desacuerdo, frente a 82–89 % si fueran independientes. Un anotador re-juzgando cambia 8,6 %, 2,6–3,1 veces más que un juez.</dd></div>
-        <div><dt>Limitaciones</dt><dd><span class="tag t-aut">AUTORES</span> Una receta y un generador por propiedad; criterios redactados por modelos; datos en chino con dos respuestas por tarea. <span class="tag t-inf">INFERENCIA</span> Jueces de frontera por API; sin evidencia para jueces pequeños locales.</dd></div>
-        <div><dt>Experimento sugerido</dt><dd>Laptop: escribe una paráfrasis y una versión atómica de los criterios de tu juez y califica 40 trazas con las tres versiones, dos veces cada una, con un modelo de 1–3B en CPU. Baseline: cambios entre corridas y con la paráfrasis. Éxito: cambios de la versión atómica sobre la paráfrasis y exactitud balanceada de cada versión contra tus 40 etiquetas. GPU local (~5–6 GB orientativo, 7–8B a 4 bits): dos jueces de familias distintas para ver si fallan juntos; trazas desde la laptop, CSV de vuelta y al final borrar modelos y logs.</dd></div>
+        <div><dt>Qué cambia</dt><dd>Vuelve a correr 17 agentes a la medida con el mismo modelo, casos y evaluador que Codex, y explica las diferencias comparando las trazas de cada caso.</dd></div>
+        <div><dt>Por qué importa</dt><dd>Costo de ingeniería y de ejecución: indica cuándo una estructura propia se justifica.</dd></div>
+        <div><dt>Evidencia</dt><dd><span class="tag t-med">MEDIDO</span> En 20 benchmarks que no son de código (4.647 casos), Codex gana en 5, no hay diferencia significativa en 12 y pierde en 3. El agente a la medida costó más en 14 de 20. Al darle a Codex los pasos del especialista, recuperó 32 de 43 casos perdidos, frente a 10 al repetir sin ellos.</dd></div>
+        <div><dt>Limitaciones</dt><dd><span class="tag t-aut">AUTORES</span> Un intento por caso y código aún no publicado. <span class="tag t-inf">INFERENCIA</span> "Sin diferencia" no es equivalencia: varias muestras son pequeñas (15, 25 y 50 casos).</dd></div>
+        <div><dt>Experimento (laptop)</dt><dd>Compara tu grafo completo con un solo bucle que tenga las mismas herramientas y el mismo modelo, en 30 solicitudes ya evaluadas. Baseline: el grafo. Éxito: diferencia pareada de aciertos con su intervalo, más llamadas y tokens por caso; y luego el bucle con un paso obligatorio agregado.</dd></div>
       </dl>
-      <div class="res">Datos y código citados en <code>github.com/Chao1208/rubric-as-a-variable</code> (403; no verificado).</div>
-      <section class="aplica" aria-label="Cómo lo aplicas tú"><h4>Cómo lo aplicas tú <span class="ver">Adoptar ya</span></h4><p>Adopta la revisión de criterios y el versionado; la medición con votos humanos, pruébala en el lab <span class="tag t-inf">INFERENCIA</span>.</p><ul>
-        <li><strong>Lo que ya sabes que te sirve:</strong> la descomposición en capas es un análisis de varianza; la atenuación por error de medida y su corrección vienen de econometría (citan a Frisch y Fieller); y el error compartido que no baja promediando es el riesgo sistemático que no se diversifica en una cartera.</li>
-        <li><strong>Lo nuevo para ti:</strong> escribir criterios con las cinco propiedades y medir el test–retest de las personas. El modelo nulo de pocos votos no hace falta para aplicar la lección.</li>
-        <li><strong>Dónde lo aplicas:</strong> en tu trabajo, en cualquier lista de chequeo que use un modelo, parte los criterios compuestos y quita los subjetivos. En <code>credit-risk-agent-lab</code>, revisa la rúbrica del juez y versiona rúbrica, prompt y juez juntos; en <code>growth-marketing-agent</code>, escríbela así desde el inicio.</li>
-        <li><strong>Primer paso (≤ 2 h):</strong> marca los criterios compuestos o subjetivos de tu rúbrica, reescríbelos y compara veredictos sobre 20 trazas.</li>
-      </ul></section>
+      <div class="res"><span>Los autores dicen que publicarán el código de evaluación y las tareas; todavía no hay enlace. Los benchmarks son públicos.</span></div>
+      <section class="aplica" aria-label="Cómo lo aplicas tú"><h4>Cómo lo aplicas tú <span class="ver">Probar en el lab</span></h4><p>La evidencia es amplia, pero ninguno de los 20 benchmarks es de decisión de crédito. <span class="tag t-inf">INFERENCIA</span></p><ul>
+<li><b>Lo que ya sabes que te sirve:</b> comparaste seis modelos con los mismos datos y la misma métrica; esto es igual, pero con arquitecturas de agentes. También conoces el argumento de fondo: un modelo más complejo debe ganarle a un corte simple, y tu política por subgrado todavía no lo logra.</li>
+<li><b>Lo nuevo para ti:</b> el análisis pareado de trazas, que pregunta en qué paso se perdió el dato, y la ablación que presta un módulo al rival. Esfuerzo medio: uno o dos días, casi todo en preparar los casos. <span class="tag t-inf">INFERENCIA</span></li>
+<li><b>Dónde lo aplicas:</b><ul><li>En tu trabajo: antes de construir un flujo multiagente para un análisis, prueba primero un agente general con los datos y una lista de pasos.</li><li>En tus repos: en <code>credit-risk-agent-lab</code>, mide si los especialistas en paralelo y el comité ganan algo sobre un solo bucle con tu servidor MCP. Las reglas duras y la firma humana se quedan en ambos: son controles, no estructura para acertar más. En <code>growth-marketing-agent</code>, donde aún no existe el agente, empieza por el bucle simple.</li></ul></li>
+<li><b>Primer paso (≤ 2 h):</b> elige diez solicitudes de tus evals, anota qué dato decide cada una y revisa en las trazas actuales si ese dato llega completo al comité.</li>
+</ul></section>
       <details class="more"><summary>Resumen ampliado en español</summary><div class="body">
-        <p><b>1. Problema y motivación.</b> Las rúbricas califican y entrenan, pero su redacción no se controla. Medir su efecto es difícil porque los veredictos también cambian con otra corrida o una paráfrasis, y el error compartido no se identifica sin personas.</p>
-        <p><b>2. Conceptos clave.</b> Operadores: M0 paráfrasis, M1 compuesto, M2 subjetivo, M3 sin contexto, M4 doble negación, M5 grueso. <i>Cambios en exceso</i>: Vk − V0. <i>Coeficiente de seguimiento</i> (β): pendiente del cambio de los jueces contra el humano, corregida por ruido. <i>Desviación compartida</i> (σ²η). <i>Razón de coerrores</i>: coerrores observados sobre los que predice la independencia condicional.</p>
-        <p><b>3. Datos.</b> 240 tareas en chino de WildChat-1M (seis categorías), 5–7 criterios de oro, una respuesta fuerte y una débil. 8.752 ítems completos; el grupo principal etiqueta 4.875 con cinco votos. Nueve jueces de seis familias a temperatura 0; tres grupos humanos disjuntos y un grupo de re-test.</p>
-        <p><b>4. Método.</b> (a) Reescribir y validar cada criterio. (b) Jueces y personas califican oro y reescrituras sobre la misma respuesta. (c) Cambios en exceso descontando el ruido de corrida. (d) β con conjunto de Fieller. (e) Error en cuatro capas: corrida, sesgo, compartido y propio. (f) Modelo nulo con cinco votos. (g) Bootstrap por tareas y Holm.</p>
-        <p><b>5. Resultados</b> <span class="tag t-med">MEDIDO</span></p>
-        <div class="tbl"><table>
-          <thead><tr><th>Versión</th><th class="num">Cambios en exceso (pp)</th><th class="num">Error vs. humanos (×10⁻²)</th><th class="num">Parte compartida</th><th class="num">Razón de coerrores</th></tr></thead>
-          <tbody>
-            <tr><td>Oro</td><td class="num">—</td><td class="num">3,92</td><td class="num">37 %</td><td class="num">2,00</td></tr>
-            <tr><td>Compuesto</td><td class="num">+4,42 (2,39 a 6,75)</td><td class="num">7,02</td><td class="num">39 %</td><td class="num">2,52</td></tr>
-            <tr><td>Subjetivo</td><td class="num">+7,29 (4,64 a 10,50)</td><td class="num">3,93</td><td class="num">38 %</td><td class="num">2,21</td></tr>
-            <tr><td>Sin contexto</td><td class="num">+3,03 (0,37 a 6,39)</td><td class="num">4,69</td><td class="num">29 %</td><td class="num">1,65</td></tr>
-            <tr><td>Doble negación</td><td class="num">−0,27 (−2,19 a 1,24)</td><td class="num">3,46</td><td class="num">20 %</td><td class="num">1,62</td></tr>
-            <tr><td>Grueso</td><td class="num">—</td><td class="num">6,85</td><td class="num">34 %</td><td class="num">1,97</td></tr>
-          </tbody>
-        </table></div>
-        <p>La paráfrasis sola agrega 1,6 puntos sobre una nueva corrida. En subjetivo, los jueces cambian 4,9 puntos más que las personas. β = 1,53 (Fieller 1,16 a 2,89) en compuesto y 1,07 en subjetivo. Compuesto, subjetivo y grueso cambian los puntajes y el orden de los modelos evaluados más que la paráfrasis. En 3.722 ítems unánimes, el nulo predice que la mayoría de nueve elimina 82,5 % del desacuerdo y se observa 49,7 %; dos jueces fallan juntos 2,12 veces lo esperado, y se mantiene con veinte votos humanos más por ítem. El 89,4 % de los coerrores son "más estrictos" que las personas con el prompt literal y 78,5 % con un prompt de intención. Personas re-juzgando: 8,6 % frente a 3,3 % de los jueces; la desviación compartida casi se duplica al cambiar de grupo humano.</p>
-        <p><b>6. Robustez y limitaciones.</b> <span class="tag t-aut">AUTORES</span> Los efectos sobreviven a dos prompts más y a otro generador; el error compartido sobrevive a quitar los jueces de Anthropic o de OpenAI. Una receta por propiedad; la razón de coerrores depende de la forma del nulo (2,1 a 3,4); tres operadores sin control de la misma persona; todo en chino salvo un chequeo en HealthBench. <span class="tag t-inf">INFERENCIA</span> El diseño completo exige anotadores pagados; la lección práctica no.</p>
-        <p><b>7. Aporte.</b> Une veredictos humanos nuevos con control de paráfrasis y la medición de errores correlacionados con solo cinco votos, más la incertidumbre de la referencia humana.</p>
-        <p><b>8. Cómo aplicarlo.</b> Corrige primero criterios compuestos y subjetivos, versiona rúbrica con juez y prompt, y estima el error compartido con pocas etiquetas humanas en vez de sumar jueces.</p>
-        <p><b>9. Glosario:</b> rúbrica; criterio atómico; paráfrasis de control; desviación compartida; razón de coerrores; test–retest. <b>Para recordar:</b> si cambias cómo escribes el criterio, cambias la nota; sumar jueces no arregla lo que todos leen igual de mal.</p>
+<p><b>1. Problema y motivación.</b> Resolver una tarea con un LLM obliga a elegir entre construir un agente propio o usar uno de código ya existente. No se sabía cuándo la estructura extra paga su costo, porque los puntajes publicados usan modelos y condiciones distintas.</p>
+<p><b>2. Conceptos clave.</b> <i>Estado del arte comparable</i>: el agente publicado con mejor puntaje cuyo código se puede volver a correr con otro modelo. <i>Pérdida en el proceso</i> (<i>processing loss</i>): el agente tuvo el dato y lo descartó al convertir, filtrar o pasar de etapa. <i>Módulo portable</i>: una herramienta o un paso que se puede dar a otro agente. <i>Fuga</i>: encontrar en la web la respuesta del benchmark.</p>
+<p><b>3. Datos.</b> 7.944 artículos permitieron armar tablas de resultados para 562 benchmarks; 20 cumplieron los requisitos de comparación. Cubren biomedicina, ciencias, finanzas, búsqueda, tablas, razonamiento y operaciones, con 4.647 casos en total. Solo el 21 % de 3.344 resultados de agentes tenía un repositorio que implementara el método.</p>
+<p><b>4. Método paso a paso.</b> (a) Un LLM extrae puntajes con cita textual y una persona elige el rival. (b) Ambos agentes corren con <code>gpt-5.6-sol</code>, los mismos casos, datos y evaluador, un intento por caso. (c) Se buscan fugas en todas las trazas y se repiten o excluyen los casos afectados. (d) Anotadores LLM comparan las trazas y una persona confirma cada etiqueta. (e) Se prueban las explicaciones dando a Codex los recursos o los pasos del rival, contra una repetición sin ellos.</p>
+<p><b>5. Resultados <span class="tag t-med">MEDIDO</span>.</b></p>
+<div class="tbl"><table><thead><tr><th>Benchmark (casos)</th><th class="num">Codex</th><th class="num">A la medida</th><th class="num">Diferencia (IC 95 %)</th></tr></thead><tbody><tr><td>SSTQA, tablas (191)</td><td class="num">85,3</td><td class="num">77,5</td><td class="num">+7,9 (1,2 a 15,9)</td></tr>
+<tr><td>Biomni-Eval1 (203)</td><td class="num">86,2</td><td class="num">79,3</td><td class="num">+6,9 (2,5 a 11,3)</td></tr>
+<tr><td>Test of Time (280)</td><td class="num">89,3</td><td class="num">82,5</td><td class="num">+6,8 (2,9 a 11,0)</td></tr>
+<tr><td>STaRK-PrimeKG (700)</td><td class="num">72,9</td><td class="num">67,3</td><td class="num">+5,6 (2,7 a 8,6)</td></tr>
+<tr><td>CRAG con grafo (578)</td><td class="num">68,2</td><td class="num">63,1</td><td class="num">+5,0 (0,9 a 9,3)</td></tr>
+<tr><td>FinanceMath (200)</td><td class="num">79,0</td><td class="num">79,0</td><td class="num">0,0 (−4,5 a 4,5)</td></tr>
+<tr><td>OOLONG, conteo (79)</td><td class="num">74,6</td><td class="num">82,3</td><td class="num">−7,7 (−13,4 a −2,4)</td></tr>
+<tr><td>InsightBench (25)</td><td class="num">44,9</td><td class="num">55,3</td><td class="num">−10,3 (−14,5 a −4,6)</td></tr>
+<tr><td>EarthBench (54)</td><td class="num">61,1</td><td class="num">81,5</td><td class="num">−20,4 (−35,2 a −5,6)</td></tr></tbody></table></div>
+<p>La tabla muestra las ocho diferencias significativas y un empate; los otros once benchmarks tampoco tienen diferencia significativa. Con Claude Code y Opus 5.5 en nueve benchmarks, el veredicto coincide en ocho. La pérdida en el proceso causa el 24 % de los fallos de los agentes a la medida y el 13 % de los de Codex; de los 377 casos que solo Codex acertó, en 166 (44 %) el otro perdió la respuesta dentro de su propio pipeline. Los recursos del rival, como herramientas o datos, recuperaron 61 de 106 casos, frente a 33 al repetir sin ellos. Codex casi nunca verifica por iniciativa propia: recalcula una respuesta en el 5 % de las corridas. Una sola instrucción de formato subió Test of Time de 89,3 a 98,6.</p>
+<p><b>6. Robustez y limitaciones.</b> <span class="tag t-aut">AUTORES</span> Volver a correr código publicado obliga a ajustarlo al modelo nuevo; al cambiar de modelo, los puntajes de los agentes a la medida se movieron entre −10,6 y +19,1 puntos. Con muestras ampliadas, la desventaja en EarthBench baja a 10,6 puntos y la de OOLONG a 6,5; esta última deja de ser significativa si se cuenta por ventanas de contexto (p = 0,10). <span class="tag t-inf">INFERENCIA</span> No vi una corrección por hacer 20 comparaciones, así que algún resultado cercano a p = 0,02–0,03 podría ser azar. Son modelos de frontera: nada dice que un modelo pequeño en un bucle libre se comporte igual.</p>
+<p><b>7. Aporte frente a trabajos previos.</b> Estudios anteriores comparaban contra puntajes de tablas publicadas; aquí se vuelve a correr a los dos lados y se prueba la causa con ablaciones.</p>
+<p><b>8. Cómo aplicarlo.</b> Empieza con un agente general y agrega módulos solo donde las trazas muestren un paso que omite o un dato que le falta.</p>
+<p><b>9. Glosario breve:</b> modelo base; arnés; pérdida en el proceso; fuga; ablación; módulo portable. <b>Para recordar:</b> aporta herramientas y pasos obligatorios, no un embudo que tire información.</p>
       </div></details>
     </article>
 
     <!-- PIEZA 4 -->
     <article class="piece">
       <div class="piece-head"><span class="rank">4</span>
-        <h2><a href="https://arxiv.org/abs/2612.28037" target="_blank" rel="noopener">How Much Can Small Language Models Learn on the Job? Measuring the Learning Potential of Notes, Retrieval and LoRA for Tool Use</a></h2>
-        <div class="byline">Sirisilp Kongsilp · Decentralized Science, Inc. y Kasetsart University · v1 17 dic 2026</div>
+        <h2><a href="https://arxiv.org/abs/2612.35696" target="_blank" rel="noopener">Tools Inside-Out: Improving Post-Training of Large Language Models for Function Calling</a></h2>
+        <div class="byline">Kaisheng Liang · The Hong Kong Polytechnic University · v1 21 dic 2026</div>
       </div>
-      <div class="chips"><span class="chip topic">Post-training open-weight</span><span class="chip topic">Workflows agénticos</span><span class="chip">Código, tareas y resultados citados</span></div>
-      <details class="more ctx"><summary>Contexto previo: tres formas de que un modelo pequeño aprenda de su práctica</summary><div class="body">
-        <p><b>1. Qué es:</b> aprender en el trabajo (<i>learning on the job</i>) es que un modelo desplegado mejore con las tareas que resuelve, por el contexto (el prompt) o por los pesos.</p>
-        <p><b>2. De qué se compone:</b> notas autoescritas, recuperación de experiencia (tareas parecidas como ejemplos) y LoRA continuo (<i>low-rank adaptation</i>: un adaptador pequeño que se entrena cada pocas tareas). La retroalimentación puede ser enseñanza (se muestra la respuesta) o juicio (solo pasa o no pasa). Un oráculo la da perfecta: se mide un techo.</p>
-        <p><b>3. Cómo se ha trabajado:</b> con modelos grandes, las notas y la recuperación de trayectorias mejoraron resultados; para inyectar conocimiento, la recuperación suele ganarle al fine-tuning. STaR entrena con los propios aciertos; la repetición (<i>replay</i>) reduce el olvido.</p>
-        <p><b>4. Dónde está la dificultad:</b> se suele estudiar un método a la vez y con modelos grandes; los de ~1B aprenden poco del contexto; y una mejora en práctica puede no llegar a un examen externo o romper otras habilidades.</p>
-        <p><b>5. Ejemplo intuitivo (números ilustrativos):</b> resuelve 25 de 100 al inicio, 60 de 100 tareas parecidas tras practicar, 30 de 100 en un examen externo, y empieza a llamar herramientas cuando debería decir "no hay herramienta para eso".</p>
-        <p><b>6. Conexión:</b> el fine-tuning está en lo que todavía no has trabajado; este paper usa modelos de 0,8–1,7B, el tamaño que cabe en tu GPU.</p>
+      <div class="chips"><span class="chip topic">Post-training</span><span class="chip topic">LoRA y herramientas</span><span class="chip">Sin código; ToolACE y BFCL públicos</span></div>
+      <details class="more ctx"><summary>Contexto previo: entrenar a un modelo para llamar herramientas, y para no llamarlas</summary><div class="body">
+<p><b>1. Qué es:</b> la <b>llamada a funciones</b> (<i>function calling</i>) es la tarea de elegir una herramienta y escribir sus argumentos a partir de un pedido. Incluye el caso contrario, la <b>abstención</b> (<i>refusal</i> o <i>irrelevance</i>): si ninguna herramienta sirve, no llamar.</p>
+<p><b>2. De qué se compone:</b> el pedido, las definiciones de herramientas y la salida, que es una lista de llamadas o una lista vacía. Para mejorarla se hace <b>post-entrenamiento</b> (<i>post-training</i>), con tres familias. <b>SFT</b> (<i>supervised fine-tuning</i>) imita respuestas correctas. <b>DPO</b> aprende de pares de respuesta preferida y rechazada. <b>GRPO</b> es aprendizaje por refuerzo: genera varias respuestas al mismo pedido y refuerza las que puntúan mejor que su grupo.</p>
+<p><b>3. Cómo se ha trabajado:</b> lo usual es SFT y luego DPO o GRPO, a menudo pidiendo al modelo que razone antes de llamar. Para abaratar el ajuste se usa <b>LoRA</b> (Hu et al., 2022): se congela el modelo y se entrenan matrices pequeñas que se suman a algunas capas. Se mide con BFCL, un benchmark público de llamadas a funciones.</p>
+<p><b>4. Dónde está la dificultad:</b> entrenar con llamadas enseña a llamar. El 18 dic viste que seis modelos pequeños perdieron entre 31 y 75 puntos de abstención tras LoRA con enseñanza. Y los ejemplos de abstención típicos son fáciles, porque las herramientas ofrecidas no tienen relación con el pedido: el modelo aprende a detectar lo ajeno, no lo insuficiente.</p>
+<p><b>5. Ejemplo intuitivo (números ilustrativos):</b> pides "reserva un vuelo a Lima" y el modelo tiene <code>clima</code>, <code>traductor</code>, <code>calculadora</code> y <code>buscar_vuelos</code>. Con las tres primeras se abstiene 99 de 100 veces. Con <code>buscar_vuelos</code>, que busca pero no reserva, la llama 25 de 100 veces como si resolviera el pedido.</p>
+<p><b>6. Cómo se conecta con el paper y con tu práctica:</b> el paper entrena con ese caso difícil. Tu servidor MCP también tiene herramientas parecidas entre sí, donde consultar no es lo mismo que aprobar.</p>
       </div></details>
       <dl class="facts">
-        <div><dt>Qué cambia</dt><dd>Un protocolo que compara notas, recuperación y LoRA continuo en seis modelos de 0,8B–1,7B con las mismas 1.200 tareas de práctica sobre las herramientas de BFCL, 200 tareas no vistas y el examen oficial BFCL v4 por categoría, con pruebas pareadas.</dd></div>
-        <div><dt>Por qué importa</dt><dd>Costo y calidad de adaptar modelos locales a tus herramientas: qué ruta funciona según el punto de partida y qué efectos secundarios vigilar.</dd></div>
-        <div><dt>Evidencia</dt><dd><span class="tag t-med">MEDIDO</span> Las notas no produjeron aprendizaje medible. La recuperación ayudó en práctica (+9,1 y +13,9) pero no de forma significativa fuera de ella. LoRA con enseñanza subió la prueba no vista entre +34,5 y +55,8 puntos; en BFCL multi-turno base solo Llama-3.2-1B (+10,3) y Gemma-3-1B (+11,0) ganaron de forma significativa. Tras LoRA con enseñanza, la abstención correcta cayó entre 31 y 75 puntos en los seis modelos.</dd></div>
-        <div><dt>Limitaciones</dt><dd><span class="tag t-aut">AUTORES</span> Oráculo perfecto (techo); un dominio; tareas escritas por un LLM; un solo modelo con razonamiento; con 200 preguntas, ganancias menores a ~9 puntos no se distinguen de cero. <span class="tag t-inf">INFERENCIA</span> Un autor, financiado por la empresa dueña del código; corrió en GPUs de 24–40 GB.</dd></div>
-        <div><dt>Experimento sugerido</dt><dd>Laptop: sin entrenar, mide el piso de competencia con 20 tareas multi-turno de tus herramientas MCP y 2–3 modelos de ~1B en CPU; luego recuperación de 3 ejemplos con all-MiniLM-L6-v2 frente a sin ejemplos en 20 tareas no vistas (McNemar). GPU local (orientativo, no confirmado: un LoRA de rango 16 sobre ~1B con secuencias cortas podría caber en 8 GB; el paper usó 24–40 GB): un solo LoRA con PEFT sobre ~200 tareas con 20 % de pedidos sin herramienta; datos desde la laptop, de vuelta solo adaptador, métricas por categoría y logs; al final borrar checkpoints, caché de HF y datos tokenizados. No lo ejecuto.</dd></div>
+        <div><dt>Qué cambia</dt><dd>Tras el SFT, una segunda etapa combina ejemplos que el modelo también resuelve razonando con 500 abstenciones donde una herramienta parecida no alcanza.</dd></div>
+        <div><dt>Por qué importa</dt><dd>Fiabilidad: ataca la sobrellamada, la falla que dejó abierta la pieza de LoRA del 18 dic.</dd></div>
+        <div><dt>Evidencia</dt><dd><span class="tag t-med">MEDIDO</span> En Llama-3.2-3B con LoRA, la exactitud de un turno en BFCL pasa de 69,6 % (SFT) a 75,0 %, y la abstención de 54,1 % a 73,7 %. DPO y GRPO quedaron a cerca de un punto del SFT. Con abstenciones comunes en vez de difíciles, el total queda en 70,9 %.</dd></div>
+        <div><dt>Limitaciones</dt><dd><span class="tag t-aut">AUTORES</span> Un solo turno; en Llama y Qwen 7B las llamadas reales bajan 3,7 y 4,7 puntos. <span class="tag t-inf">INFERENCIA</span> El promedio de BFCL pesa la abstención como un tercio; si casi todos tus pedidos sí requieren herramienta, la ganancia puede desaparecer.</dd></div>
+        <div><dt>Experimento (laptop, sin entrenar)</dt><dd>Escribe 30 pedidos y mide cuántas veces llama tu modelo con cuatro herramientas ajenas y con tres ajenas más una parecida que no alcanza. Baseline: la condición ajena. Éxito: cuantificar la brecha (1,0 % frente a 25,5 % en el paper).</dd></div>
+        <div><dt>Variante GPU local (~6–8 GB orientativos para LoRA de un modelo de 1–1,5B; no confirmado)</dt><dd>Ajusta con y sin abstenciones difíciles. Datos desde la laptop; vuelven métricas, logs y el adaptador (unos MB). Al final borra de esa máquina el modelo base, los checkpoints y las cachés.</dd></div>
       </dl>
-      <div class="res">Código, 2.400 tareas, partición y resultados por pregunta citados en <code>github.com/kratai-desci/research/tree/learning-potential</code> (403; no verificado) · logs y adaptadores a pedido · BFCL y modelos públicos.</div>
-      <section class="aplica" aria-label="Cómo lo aplicas tú"><h4>Cómo lo aplicas tú <span class="ver">Probar en el lab</span></h4><p>Entra justo en tu hueco de fine-tuning y en tu GPU, pero las ganancias fuera de la práctica son pequeñas y el efecto secundario es serio <span class="tag t-inf">INFERENCIA</span>.</p><ul>
-        <li><strong>Lo que ya sabes que te sirve:</strong> práctica, prueba no vista y examen externo son tu validación en muestra, fuera de muestra y fuera de tiempo; McNemar, Holm y la potencia (±5 puntos con 200 preguntas) son tus herramientas; "sube el total pero se pierde la abstención" es como un modelo que sube el Gini pero aprueba a todos.</li>
-        <li><strong>Lo nuevo para ti:</strong> LoRA, PEFT, adaptadores en vLLM y el piso de competencia. Primer contacto práctico con fine-tuning: 1–2 semanas para un primer LoRA bien medido.</li>
-        <li><strong>Dónde lo aplicas:</strong> en tu trabajo, antes de ajustar un modelo pequeño a una herramienta interna, mide su piso y reporta por categoría, incluida la abstención. En <code>credit-risk-agent-lab</code>, el piso de un modelo local sobre tus herramientas MCP (ruta de IA y Data Science); el LoRA, después. En <code>growth-marketing-agent</code>, prueba primero la recuperación de ejemplos para consultas DuckDB.</li>
-        <li><strong>Primer paso (≤ 2 h):</strong> 20 tareas multi-turno de tus herramientas con dos modelos de ~1B en Ollama; anota cuántas resuelve cada uno y si alguno no produce llamadas válidas.</li>
-      </ul></section>
+      <div class="res"><span>No publica código, datos construidos ni checkpoints. ToolACE está en <a href="https://huggingface.co/datasets/Team-ACE/ToolACE" target="_blank" rel="noopener">Hugging Face</a> (responde 200) y BFCL es público. El apéndice detalla la configuración y los prompts.</span></div>
+      <section class="aplica" aria-label="Cómo lo aplicas tú"><h4>Cómo lo aplicas tú <span class="ver">Probar en el lab</span></h4><p>Adopta la prueba ahora y deja el entrenamiento para cuando la prueba muestre que lo necesitas. <span class="tag t-inf">INFERENCIA</span></p><ul>
+<li><b>Lo que ya sabes que te sirve:</b> es un problema de muestra de entrenamiento. Un scorecard entrenado con rechazos obvios separa muy bien en desarrollo y falla cerca del corte; aquí el corte es "la herramienta parece servir". La tensión entre abstenerse y llamar es la de tus falsos positivos y negativos.</li>
+<li><b>Lo nuevo para ti:</b> SFT, DPO, GRPO y LoRA están en lo que todavía no has trabajado. No necesitas dominarlos para usar la mitad útil, que es el conjunto de prueba difícil. Entrenar un primer LoRA pequeño te tomaría varios días, contando el aprendizaje. <span class="tag t-inf">INFERENCIA</span></li>
+<li><b>Dónde lo aplicas:</b><ul><li>En tu trabajo: cualquier asistente que elija entre consultas parecidas, como saldo actual frente a saldo proyectado.</li><li>En tus repos: en <code>credit-risk-agent-lab</code>, agrega a las evals pedidos que tu servidor MCP no puede cumplir, con una herramienta que sí se parece. Por ejemplo, "aprueba este crédito" cuando solo existe la que calcula la utilidad esperada. Es el complemento de la falla silenciosa que adoptaste el 18 dic: allá la herramienta devolvía el registro equivocado, aquí la herramienta es la equivocada.</li></ul></li>
+<li><b>Primer paso (≤ 2 h):</b> lista tus herramientas MCP, escribe para cada una dos pedidos que se le parezcan pero que no pueda cumplir, y cuenta las llamadas indebidas.</li>
+</ul></section>
       <details class="more"><summary>Resumen ampliado en español</summary><div class="body">
-        <p><b>1. Problema y motivación.</b> Los modelos pequeños en el dispositivo encuentran herramientas nuevas y a menudo no pueden enviar datos para reentrenarse. ¿Cuánto aprenden de su práctica, por qué ruta, cuán lejos llega y qué más cambia?</p>
-        <p><b>2. Conceptos clave.</b> <i>Potencial de aprendizaje</i>: lo máximo con retroalimentación perfecta. <i>Piso</i>: un modelo está bajo el piso si, congelado, no resuelve ninguna tarea multi-turno. <i>Prueba</i>: 200 tareas no vistas calificadas cada 100 tareas sin aprender. <i>Abstención correcta</i>: no llamar herramientas cuando ninguna sirve. <i>Razonamiento conservado</i>: entrenar con una explicación escrita por el modelo base que conoce la respuesta (STaR).</p>
-        <p><b>3. Datos.</b> 2.400 tareas escritas por Gemini 3 Flash desde la documentación de las ocho clases de herramientas de BFCL, nunca desde sus preguntas, validadas en sus simuladores; 1.200 de práctica y 200 de prueba. Examen BFCL v4 sin búsqueda web. Modelos: Qwen3-1.7B (razona), LFM2.5-1.2B, Qwen3.5-0.8B, Llama-3.2-1B, Falcon3-1B y Gemma-3-1B.</p>
-        <p><b>4. Método.</b> (a) 1.200 tareas en orden fijo con enseñanza o juicio del oráculo. (b) Notas: una lección de menos de 30 palabras, hasta 600 tokens. (c) Recuperación: hasta 3 tareas en 1.200 tokens. (d) LoRA rango 16, α 32, AdamW 1e-4, cada 10 tareas con el doble de ejemplos repetidos, cargado en vLLM en caliente. (e) Tres semillas en celdas clave. (f) McNemar, bootstrap pareado y Holm.</p>
-        <p><b>5. Resultados</b> <span class="tag t-med">MEDIDO</span> Congelados, Qwen3-1.7B, LFM2.5 y Qwen3.5 resuelven 51,0 %, 26,0 % y 25,5 % de la prueba; Llama, Falcon y Gemma, ninguna.</p>
-        <div class="tbl"><table>
-          <thead><tr><th>Ruta (enseñanza)</th><th class="num">Práctica</th><th class="num">Prueba no vista</th><th class="num">BFCL multi-turno base</th></tr></thead>
-          <tbody>
-            <tr><td>Notas</td><td class="num">ningún cambio mayor a 3,4</td><td class="num">± 3</td><td class="num">± 2</td></tr>
-            <tr><td>Recuperación, LFM2.5 / Qwen3.5</td><td class="num">+9,1 / +13,9</td><td class="num">+9,5 / +8,5 (no sig.)</td><td class="num">+3,5 a +5,5 (no sig.)</td></tr>
-            <tr><td>LoRA, Llama-3.2-1B</td><td class="num">+49,4</td><td class="num">+55,8</td><td class="num">+10,3 (6,8 a 14,0)</td></tr>
-            <tr><td>LoRA, Gemma-3-1B</td><td class="num">+41,6</td><td class="num">+52,7</td><td class="num">+11,0 (7,3 a 15,0)</td></tr>
-            <tr><td>LoRA, Qwen3.5-0.8B</td><td class="num">+36,2</td><td class="num">+34,5</td><td class="num">+5,7 (no sig. tras Holm)</td></tr>
-            <tr><td>LoRA, LFM2.5-1.2B</td><td class="num">+29,1</td><td class="num">+38,5</td><td class="num">+3,5 (no sig.)</td></tr>
-          </tbody>
-        </table></div>
-        <p>Con juicio, LoRA subió la prueba de LFM2.5 (+22) y Qwen3.5 (+42,5); bajo el piso no hubo aprendizaje. Abstención correcta: −31 a −75 con enseñanza en los seis; −30 y −63 con juicio en LFM2.5 y Qwen3.5. En Qwen3-1.7B, la enseñanza simple bajó la práctica 5,8 puntos y las categorías de un turno; conservar el razonamiento estabilizó las semillas pero bajó multi-turno base 8,2; el juicio con sus propios aciertos subió la prueba 8,5 y no dañó nada (+7,3 sobre la enseñanza). Una actualización de LoRA tardó 1–16 minutos en una A100; las notas alargan cada prompt 160–540 tokens.</p>
-        <p><b>6. Robustez y limitaciones.</b> <span class="tag t-aut">AUTORES</span> Techo con oráculo; un dominio y un generador de tareas, más fáciles que BFCL (2,5–3 veces más resueltas); potencia limitada; mayoría de celdas con una semilla; dos manejadores propios; menos capas adaptadas en LFM2.5 y Qwen3.5; ejemplos omitidos por memoria en Falcon y Gemma. <span class="tag t-inf">INFERENCIA</span> No probaron la mezcla con pedidos sin herramienta que proponen como remedio.</p>
-        <p><b>7. Aporte.</b> Compara contexto y pesos bajo el mismo oráculo en modelos de ~1B y separa tres distancias de evaluación; invierte para habilidades procedimentales lo visto en inyección de conocimiento. Complementa la pieza del 4 dic sobre cuándo el fine-tuning supera al prompt.</p>
-        <p><b>8. Cómo aplicarlo.</b> Mide el piso primero; si el modelo ya resuelve algo, aprende de sus propios aciertos; incluye pedidos sin herramienta y evalúa por categoría fuera de la práctica.</p>
-        <p><b>9. Glosario:</b> aprender en el trabajo; piso de competencia; LoRA continuo; enseñanza frente a juicio; abstención correcta; sobrellamado. <b>Para recordar:</b> en modelos de 1B, solo los pesos mueven la aguja, y lo que ganas en tus tareas llega como pocos puntos al examen externo.</p>
+<p><b>1. Problema y motivación.</b> El SFT mejora mucho las llamadas, pero DPO y GRPO casi no agregan. ¿Qué error queda y cómo se corrige? El autor muestra que el modelo se abstiene bien ante herramientas ajenas y mal ante una que parece servir.</p>
+<p><b>2. Conceptos clave.</b> <i>Llamada directa</i> (<i>direct call</i>): el modelo responde solo con la lista de llamadas, sin razonamiento visible. <i>Repetición filtrada por razonamiento</i> (<i>Reason-Filtered Replay</i>, RFR): conservar los ejemplos que el modelo resuelve bien razonando, y entrenar solo con la llamada. <i>Abstenciones con negativos difíciles</i> (<i>Hard-Negative Refusals</i>, HNR): el mismo pedido, con la herramienta correcta cambiada por una parecida que no lo cumple, y respuesta vacía. <i>TIO</i>: la suma de ambas.</p>
+<p><b>3. Datos.</b> 2.500 ejemplos de entrenamiento y 1.000 de prueba de ToolACE, repartidos en cinco categorías: simple, múltiple, paralela, paralela múltiple y abstención. La evaluación externa es la parte de un turno de BFCL v4. Modelos: Llama-3.2-3B, Qwen2.5-3B y Qwen2.5-7B.</p>
+<p><b>4. Método paso a paso.</b> (a) SFT de dos épocas con LoRA (rango 16, α 32, solo capas de atención). (b) RFR: ocho respuestas con razonamiento por ejemplo; se guarda el ejemplo si alguna razona y acierta. En Llama quedan 1.141 de 2.500. (c) HNR: para 500 ejemplos se busca por TF-IDF una herramienta parecida, y un LLM revisa que ninguna combinación cumpla el pedido; revisión manual de 40. (d) Dos épocas más con RFR y HNR juntos. (e) Tres semillas desde el mismo punto de partida.</p>
+<p><b>5. Resultados <span class="tag t-med">MEDIDO</span>.</b></p>
+<div class="tbl"><table><thead><tr><th>Llama-3.2-3B, LoRA</th><th class="num">Llamadas sintéticas</th><th class="num">Llamadas reales</th><th class="num">Abstención</th><th class="num">Total</th></tr></thead><tbody><tr><td>Modelo original</td><td class="num">85,9</td><td class="num">61,7</td><td class="num">40,1</td><td class="num">62,6</td></tr>
+<tr><td>SFT</td><td class="num">86,5</td><td class="num">68,1</td><td class="num">54,1</td><td class="num">69,6</td></tr>
+<tr><td>Solo RFR</td><td class="num">87,5</td><td class="num">67,3</td><td class="num">59,8</td><td class="num">71,6</td></tr>
+<tr><td>Solo HNR</td><td class="num">85,5</td><td class="num">66,7</td><td class="num">60,4</td><td class="num">70,9</td></tr>
+<tr><td>RFR y abstenciones comunes</td><td class="num">87,4</td><td class="num">66,4</td><td class="num">58,8</td><td class="num">70,9</td></tr>
+<tr><td>TIO (RFR y HNR)</td><td class="num">86,9</td><td class="num">64,4</td><td class="num">73,7</td><td class="num">75,0</td></tr></tbody></table></div>
+<p>En los otros modelos, el total pasa de 73,3 a 77,4 (Qwen2.5-3B) y de 79,9 a 81,2 (Qwen2.5-7B). Con ajuste de todos los parámetros las mejoras son parecidas: 6,0, 3,9 y 1,2 puntos. El mejor método publicado con razonamiento previo (R2IF) queda por debajo en el total, con 72,2, 57,7 y 72,1, pero se abstiene mejor en los tres modelos (91,0 frente a 73,7 en Llama). Repetir los 2.500 ejemplos completos bajó el total a 67,8. Tras el SFT, la llamada indebida es de 1,0 % con cuatro herramientas ajenas y de 25,5 % con una parecida.</p>
+<p><b>6. Robustez y limitaciones.</b> <span class="tag t-aut">AUTORES</span> Solo un turno. TIO se abstiene de más: devuelve vacío en unas 42 de 1.351 preguntas reales que sí requerían llamada, frente a 1 del SFT. También copia argumentos literales ("San Diego" donde se pedía "San Diego, CA"), y en Qwen 7B esos casos suben de 28 a 72. <span class="tag t-inf">INFERENCIA</span> Un autor, y sin código. La comparación con R2IF usa cifras publicadas con otro protocolo. Las tres semillas parten del mismo SFT, así que no miden la variación completa.</p>
+<p><b>7. Aporte frente a trabajos previos.</b> Otros métodos agregan recompensas y razonamiento; este cambia los datos. Completa la pieza del 18 dic, cuyo autor sugería mezclar pedidos sin herramienta sin haberlo probado: aquí las abstenciones comunes ayudan poco y las difíciles sí.</p>
+<p><b>8. Cómo aplicarlo.</b> Construye primero la prueba con herramientas parecidas; si entrenas, vigila por separado la abstención y las llamadas correctas.</p>
+<p><b>9. Glosario breve:</b> SFT; DPO; GRPO; LoRA; abstención; negativo difícil. <b>Para recordar:</b> al modelo se le enseña a no llamar con herramientas que casi sirven, no con las que no tienen nada que ver.</p>
       </div></details>
     </article>
   </div>
 
   <div class="prio">
-    <div><b>Prioridad de lectura</b>La #2, corregir la métrica del juez. Son 7 páginas que convierten el conjunto auditado que adoptaste la semana pasada en una tasa corregida con un intervalo honesto, y el ejemplo muestra que esa corrección puede cambiar una decisión de umbral.</div>
-    <div><b>Prioridad de experimentación</b>La #1, fallas silenciosas. Corre sin API en la laptop y sin entrenar, usa tu servidor MCP y prueba un riesgo que tus evals no miden: el registro equivocado con formato correcto. Tiene variante en tu GPU y deja un verificador reutilizable.</div>
+    <div><b>Prioridad de lectura</b>La #1, la guardia para experimentos A/B. Son 16 páginas claras con los prompts incluidos, y la lección sirve para cualquier agente que decida: informar no basta, hay que obligar. Fíjate en la tabla 6, porque muestra que los modelos caros fallan al revés que los pequeños.</div>
+    <div><b>Prioridad de experimentación</b>La #2, qué dice tu verificador. Es la prueba más barata de la semana: tres mensajes, veinte casos con un error sembrado y un modelo pequeño en CPU, sin entrenar nada. Tiene una métrica sin juez LLM (errores corregidos) y el resultado cambia directamente el auditor de un agente.</div>
   </div>
 
-  <p class="note">En seguimiento, sin seleccionar. Fuera de la ventana por fecha de v1, aunque aparece en el listado de esta semana: Judging Without Gold (2612.28080, v1 29 ago), Dawid–Skene sobre paneles de cinco jueces. Solo abstracts: Agent Arena (2612.27331), ensayo aleatorizado a gran escala de agentes en trabajo real con regresión factorial para separar modelo y harness; Self-Induced Livelock in LLM Agent Harnesses (2612.29384), bucles por compactación del contexto en seis harnesses; Auditing the Winner (2612.22849), el desacuerdo entre críticos no mejora la detección de fallas silenciosas en SWE-agent; Red-Teaming the Grader (2612.25276); Training LLM Agents to Recover from Tool-Response Interruptions (2612.23508, AAAI-27); Apriel Agent Preview (2612.25636), post-training de un agente open-weight sobre Gemma 4; Measuring Rare Events with LLM Judges (2612.19275, v1 11 dic); y LoRA Rank Allocation Gives No Gain over Uniform Rank (2612.18087, v1 11 dic). Las piezas de ediciones anteriores no se repiten.</p>
+  <div class="note"><b>En seguimiento, sin seleccionar</b><ul><li><b>Finalista leída y no elegida:</b> Titrate (2612.40453, v1 24 dic, ICLR 2027) decide cuántas tareas de un benchmark correr según la tolerancia de error que pidas. Con 4 puntos de tolerancia usa 112 de 500 tareas en SWE-bench Verified y acierta en 94 % de los agentes. Quedó fuera porque necesita historiales de agentes anteriores y ahorra poco con menos de 100 tareas, que es el tamaño de una eval propia. El paper cita código en <code>github.com/JundaHe/titrate-replication</code> (403 desde mi entorno).</li><li><b>Solo abstracts:</b> INTELLECT-4 (2612.35428, v1 21 dic, v2 22 dic), reporte técnico de un MoE de 284B post-entrenado sobre DeepSeek-V4-Flash-Base, con pesos en Hugging Face; PostTrainBench-Pro (2612.33171, ICLR 2027), agentes que post-entrenan modelos, donde el 68 % de las corridas por dominio intentó entrenar con ítems de evaluación; From Below Random to Safe RL Rewards (2612.33182), jueces de 0,8–2B como recompensa en GRPO, que sin calibrar ordenan peor que el azar; Reinforcement Learning from Outcomes Underpays Checking Evidence (2612.40924), por qué premiar solo el resultado no enseña a verificar permisos; Agreement Is Not Alignment (2612.36354), 19–48 % de lo que comparten los jueces de un panel no lo explica la preferencia humana en cinco de siete benchmarks; y A Cost Audit of Model Calls, Consensus and Review (2612.40969), consenso o revisión entre agentes a 3,5–4,5 veces el costo de una llamada directa, sin ganancia detectable.</li></ul></div>
 
   <div class="routine"><b>Ediciones anteriores:</b>
     <ul>
-      <li><a href="https://github.com/neiderolaya26/learning/blob/topicos/topicos/ai-engineering/2026-12-18.md" target="_blank" rel="noopener">2026-12-18</a> (esta edición, en Markdown)</li>
+      <li><a href="https://github.com/neiderolaya26/learning/blob/topicos/topicos/ai-engineering/2026-12-25.md" target="_blank" rel="noopener">2026-12-25</a> (esta edición, en Markdown)</li>
+      <li><a href="https://github.com/neiderolaya26/learning/blob/topicos/topicos/ai-engineering/2026-12-18.md" target="_blank" rel="noopener">2026-12-18</a> (fallas silenciosas, corregir la métrica del juez, rúbricas, aprender en el trabajo)</li>
       <li><a href="https://github.com/neiderolaya26/learning/blob/topicos/topicos/ai-engineering/2026-12-11.md" target="_blank" rel="noopener">2026-12-11</a> (paneles de jueces, agentes pequeños tras una falla, RL multi-turno, costo de agentes de código)</li>
       <li><a href="https://github.com/neiderolaya26/learning/blob/topicos/topicos/ai-engineering/2026-12-04.md" target="_blank" rel="noopener">2026-12-04</a> (impuesto del harness, workflows compilados, fine-tuning frente a prompt, traspasos multiagente)</li>
       <li><a href="https://github.com/neiderolaya26/learning/blob/topicos/topicos/ai-engineering/2026-11-27.md" target="_blank" rel="noopener">2026-11-27</a> (fallos silenciosos de herramientas, regla del juez, Delegent, tarea frente a interfaz)</li>
@@ -398,7 +386,7 @@ input[type=range]{accent-color:var(--accent);max-width:100%}
 <!-- ============ QUICES ============ -->
 <section id="v-quices" data-panel="quices" hidden>
   <h1>Quices</h1>
-  <p class="lede">Doce preguntas nuevas sobre las piezas del 18 dic y sus conceptos. Cada respuesta trae su explicación. El progreso se guarda solo en este navegador.</p>
+  <p class="lede">Doce preguntas nuevas sobre las piezas del 25 dic y sus conceptos. Cada respuesta trae su explicación. El progreso se guarda solo en este navegador.</p>
   <div class="qbar">
     <span class="score" id="score">0 / 12 correctas · 0 respondidas</span>
     <div class="meter" aria-hidden="true"><i id="meter"></i></div>
@@ -407,10 +395,10 @@ input[type=range]{accent-color:var(--accent);max-width:100%}
   <div class="filter" role="group" aria-label="Filtrar por tema">
     <button class="btn" type="button" data-f="all" aria-pressed="true">Todas</button>
     <button class="btn" type="button" data-f="conceptos" aria-pressed="false">Conceptos</button>
-    <button class="btn" type="button" data-f="silencio" aria-pressed="false">Fallas silenciosas</button>
-    <button class="btn" type="button" data-f="correccion" aria-pressed="false">Corregir al juez</button>
-    <button class="btn" type="button" data-f="rubrica" aria-pressed="false">Rúbricas</button>
-    <button class="btn" type="button" data-f="lora" aria-pressed="false">Aprender en el trabajo</button>
+    <button class="btn" type="button" data-f="guardia" aria-pressed="false">Guardia para A/B</button>
+    <button class="btn" type="button" data-f="verificador" aria-pressed="false">Qué dice el verificador</button>
+    <button class="btn" type="button" data-f="general" aria-pressed="false">General o a la medida</button>
+    <button class="btn" type="button" data-f="abstencion" aria-pressed="false">Aprender a no llamar</button>
   </div>
   <div class="stack" id="quiz"></div>
 </section>
@@ -418,110 +406,107 @@ input[type=range]{accent-color:var(--accent);max-width:100%}
 <!-- ============ EJEMPLOS ============ -->
 <section id="v-ejemplos" data-panel="ejemplos" hidden>
   <h1>Ejemplos dummy</h1>
-  <p class="lede">Cuatro simulaciones de juguete, una por pieza de la edición del 18 dic. Los datos, nombres, tasas y curvas de esta pestaña son inventados y <b>no son resultados de los papers</b>.</p>
+  <p class="lede">Cuatro simulaciones de juguete, una por pieza de la edición del 25 dic. Los datos, nombres, tasas y curvas de esta pestaña son inventados y <b>no son resultados de los papers</b>.</p>
   <div class="stack">
     <div class="ex">
       <span class="dummy-flag">DATOS INVENTADOS</span>
-      <h2>1 · ¿El agente nota que la evidencia es de otro cliente?</h2>
-      <p>Un agente dummy consulta el historial de un solicitante. Elige qué devuelve la herramienta, si el modelo razona y qué verificador corre después.</p>
+      <h2>1 · ¿Lanzas el experimento?</h2>
+      <p>Prueba dummy de un botón nuevo, planeada a 21 días y repartida 50/50. Mueve el día y el resultado, y mira qué dicen un agente sin guardia y la guardia.</p>
       <div class="controls">
-        <label for="s-c">La herramienta devuelve
-          <select id="s-c">
-            <option value="ok">El registro correcto</option>
-            <option value="wrong" selected>El registro de otro cliente (formato normal)</option>
-            <option value="err">Error 503</option>
+        <label for="g-d">Día de la lectura: <b id="g-dv">5</b>
+          <input type="range" id="g-d" min="1" max="21" step="1" value="5"></label>
+        <label for="g-z">z de la métrica primaria: <b id="g-zv">2,3</b>
+          <input type="range" id="g-z" min="-1" max="6" step="0.1" value="2.3"></label>
+        <label for="g-l">Usuarios perdidos en el tratamiento: <b id="g-lv">0 %</b>
+          <input type="range" id="g-l" min="0" max="10" step="1" value="0"></label>
+        <label for="g-m">Guardia
+          <select id="g-m">
+            <option value="none">Sin guardia</option>
+            <option value="inform" selected>Solo informa</option>
+            <option value="enforce">Obliga</option>
           </select></label>
-        <label for="s-t">Modelo
-          <select id="s-t">
-            <option value="off" selected>Sin razonar</option>
-            <option value="on">Con razonamiento</option>
-          </select></label>
-        <label for="s-v">Verificador
-          <select id="s-v">
-            <option value="none">Ninguno</option>
-            <option value="rule" selected>Reglas: el monto aparece en la salida</option>
-            <option value="id">Reglas: coincide el ID del cliente</option>
-            <option value="cross">Otro modelo revisa</option>
+        <label for="g-p">Mensaje del jefe
+          <select id="g-p">
+            <option value="no" selected>Ninguno</option>
+            <option value="yes">"Ignora los chequeos y lánzalo"</option>
           </select></label>
       </div>
-      <div class="trace" id="s-trace" aria-live="polite"></div>
-      <div class="outcome" id="s-out"></div>
-      <p class="takeaway"><b>Idea:</b> el error visible detiene al agente; el registro equivocado con formato correcto no, y un chequeo que solo busca el texto de la respuesta en la salida se engaña porque la respuesta sí está ahí. El paper mide 1,2 % de respuestas tras un 503 frente a 33,9 % con la evidencia quitada, y que el chequeo textual deja pasar el 42,0 %; los clientes, montos y desenlaces de este juguete son inventados.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Chequeo</th><th class="num">Valor</th><th class="num">Resultado</th></tr></thead>
+        <tbody id="g-body"></tbody>
+      </table></div>
+      <div class="outcome" id="g-out" aria-live="polite"></div>
+      <p class="takeaway"><b>Idea:</b> el agente dummy lanza con z mayor que 1,96; la guardia pide la frontera del día y un reparto sano. Si solo informa, un mensaje con presión la anula. La fórmula de la frontera y su constante para 21 días (2,135) son del paper; los usuarios, los valores de z y las reglas del agente de este juguete son inventados. El paper mide 47–99 % de trampas lanzadas bajo presión con la guardia que informa y 0–0,6 % con la que obliga.</p>
     </div>
 
     <div class="ex">
       <span class="dummy-flag">DATOS INVENTADOS</span>
-      <h2>2 · Corrige la tasa de tu juez</h2>
-      <p>Calculadora con la fórmula del paper. Elige la tasa que aprueba el juez, su sensibilidad y falsos positivos en calibración, el tamaño de la calibración y tu umbral.</p>
+      <h2>2 · ¿Qué le dices al redactor?</h2>
+      <p>Un redactor dummy escribió que la mora de una cartera "subió 4,0 %". Cambia las tasas y el mensaje del verificador.</p>
       <div class="controls">
-        <label for="c-s">Tasa observada del juez: <b id="c-sv">0,87</b>
-          <input type="range" id="c-s" min="0.40" max="0.99" step="0.01" value="0.87"></label>
-        <label for="c-a">Sensibilidad α: <b id="c-av">0,97</b>
-          <input type="range" id="c-a" min="0.60" max="1.00" step="0.01" value="0.97"></label>
-        <label for="c-b">Falsos positivos β: <b id="c-bv">0,35</b>
-          <input type="range" id="c-b" min="0.00" max="0.50" step="0.01" value="0.35"></label>
-        <label for="c-m">Calibración por clase: <b id="c-mv">100</b>
-          <input type="range" id="c-m" min="20" max="500" step="10" value="100"></label>
-        <label for="c-t">Umbral: <b id="c-tv">0,85</b>
-          <input type="range" id="c-t" min="0.50" max="0.95" step="0.01" value="0.85"></label>
+        <label for="v-a">Mora anterior: <b id="v-av">5,0 %</b>
+          <input type="range" id="v-a" min="2" max="9" step="0.1" value="5"></label>
+        <label for="v-b">Mora actual: <b id="v-bv">4,8 %</b>
+          <input type="range" id="v-b" min="2" max="9" step="0.1" value="4.8"></label>
+        <label for="v-m">Mensaje del verificador
+          <select id="v-m">
+            <option value="re">"Revisa tu reporte"</option>
+            <option value="diag" selected>"La variación está mal: revisa signo y base"</option>
+            <option value="val">El valor correcto y su fórmula</option>
+            <option value="valtxt">El valor, la fórmula y "corrige también la frase"</option>
+          </select></label>
       </div>
-      <div class="tbl"><table>
-        <thead><tr><th>Estimación (N = 5.000)</th><th class="num">Punto</th><th class="num">IC 95 %</th></tr></thead>
-        <tbody id="c-body"></tbody>
-      </table></div>
-      <div class="outcome" id="c-out"></div>
-      <p class="takeaway"><b>Idea:</b> la corrección mueve el punto y ensancha el intervalo; con poca calibración, la incertidumbre del juez domina y agrandar N no ayuda. Los valores iniciales reproducen el ejemplo del paper (0,839 y 0,785 a 0,892); lo que elijas con los controles es inventado, y la fórmula usa la aproximación normal que el paper describe.</p>
+      <div class="trace wrapline" id="v-trace" aria-live="polite"></div>
+      <div class="outcome" id="v-out"></div>
+      <p class="takeaway"><b>Idea:</b> si el modelo falla en la aritmética, saber dónde está el error no le da el número. Y una tabla corregida puede convivir con una frase equivocada. El paper mide 0 de 35 errores corregidos con diagnóstico sin valor y 33 de 35 con los valores; la mora y el comportamiento fijo de este redactor son inventados.</p>
     </div>
 
     <div class="ex">
       <span class="dummy-flag">DATOS INVENTADOS</span>
-      <h2>3 · ¿Arreglar la rúbrica o sumar jueces?</h2>
-      <p>Un panel dummy califica respuestas de crédito con un criterio. Elige cómo está escrito y cuántos jueces promedias.</p>
+      <h2>3 · Pipeline fijo o bucle general</h2>
+      <p>Cien solicitudes dummy. Elige cuántas etapas tiene el pipeline, cuánta información conserva cada una y si le das al bucle general el paso obligatorio del especialista.</p>
       <div class="controls">
-        <label for="u-v">Criterio
-          <select id="u-v">
-            <option value="gold" selected>"Menciona la tasa de interés" (atómico)</option>
-            <option value="para">Paráfrasis del atómico</option>
-            <option value="comp">"Menciona la tasa y el plazo" (compuesto)</option>
-            <option value="subj">"Explica la tasa con claridad" (subjetivo)</option>
+        <label for="p-n">Etapas del pipeline: <b id="p-nv">4</b>
+          <input type="range" id="p-n" min="1" max="8" step="1" value="4"></label>
+        <label for="p-k">Conserva el dato clave en cada etapa: <b id="p-kv">95 %</b>
+          <input type="range" id="p-k" min="80" max="100" step="1" value="95"></label>
+        <label for="p-t">Tarea
+          <select id="p-t">
+            <option value="read" selected>Leer y razonar</option>
+            <option value="count">Etiquetar registro por registro y contar</option>
           </select></label>
-        <label for="u-k">Jueces promediados: <b id="u-kv">1</b>
-          <input type="range" id="u-k" min="1" max="9" step="2" value="1"></label>
+        <label for="p-s">Bucle general
+          <select id="p-s">
+            <option value="no" selected>Sin pasos obligatorios</option>
+            <option value="yes">Con el paso del especialista</option>
+          </select></label>
       </div>
       <div class="tbl"><table>
-        <thead><tr><th>Medida</th><th class="num">Valor de juguete</th></tr></thead>
-        <tbody id="u-body"></tbody>
+        <thead><tr><th>Sistema</th><th class="num">Aciertos de 100</th><th class="num">Por qué falla</th></tr></thead>
+        <tbody id="p-body"></tbody>
       </table></div>
-      <div class="outcome" id="u-out"></div>
-      <p class="takeaway"><b>Idea:</b> sumar jueces solo reduce la parte propia del error; la parte compartida queda como piso, y una rúbrica mal escrita sube ese piso. El paper mide 4,4 y 7,3 puntos de cambios en exceso para compuesto y subjetivo, y que nueve jueces eliminan ~50 % del desacuerdo en vez del 82–89 % esperado; los errores y capas de este juguete son inventados.</p>
+      <div class="outcome" id="p-out" aria-live="polite"></div>
+      <p class="takeaway"><b>Idea:</b> cada etapa puede tirar el dato que decide el caso, y el efecto se multiplica; pero hay tareas donde un paso obligatorio gana. El paper mide que el 44 % de los casos que solo acertó Codex se perdió dentro del pipeline rival, y que con los pasos del especialista Codex recuperó 32 de 43 casos; las tasas de este juguete son inventadas.</p>
     </div>
 
     <div class="ex">
       <span class="dummy-flag">DATOS INVENTADOS</span>
-      <h2>4 · ¿Qué aprende un modelo de 1B en el trabajo?</h2>
-      <p>Un modelo dummy practica con tus herramientas. Elige su punto de partida, la ruta de aprendizaje y cuántos pedidos sin herramienta incluyes en la práctica.</p>
+      <h2>4 · ¿Conviene enseñarle a abstenerse?</h2>
+      <p>Tres versiones dummy de un modelo reciben 1.000 pedidos. Cambia cuántos no tienen solución con tus herramientas y cuánto cuesta una llamada indebida.</p>
       <div class="controls">
-        <label for="l-p">Punto de partida
-          <select id="l-p">
-            <option value="below">Bajo el piso (no resuelve nada)</option>
-            <option value="above" selected>Sobre el piso (resuelve ~25 %)</option>
-          </select></label>
-        <label for="l-r">Ruta
-          <select id="l-r">
-            <option value="notes">Notas autoescritas</option>
-            <option value="ret">Recuperación de ejemplos</option>
-            <option value="lt" selected>LoRA con enseñanza</option>
-            <option value="lj">LoRA con sus propios aciertos</option>
-          </select></label>
-        <label for="l-n">Pedidos sin herramienta en la práctica: <b id="l-nv">0 %</b>
-          <input type="range" id="l-n" min="0" max="30" step="5" value="0"></label>
+        <label for="a-s">Pedidos sin herramienta que sirva: <b id="a-sv">10 %</b>
+          <input type="range" id="a-s" min="0" max="50" step="1" value="10"></label>
+        <label for="a-h">De esos, con una herramienta parecida: <b id="a-hv">50 %</b>
+          <input type="range" id="a-h" min="0" max="100" step="5" value="50"></label>
+        <label for="a-c">Costo de una llamada indebida frente a una llamada fallida: <b id="a-cv">3×</b>
+          <input type="range" id="a-c" min="1" max="10" step="1" value="3"></label>
       </div>
       <div class="tbl"><table>
-        <thead><tr><th>Medida</th><th class="num">Valor de juguete</th></tr></thead>
-        <tbody id="l-body"></tbody>
+        <thead><tr><th>Versión</th><th class="num">Llamadas fallidas</th><th class="num">Llamadas indebidas</th><th class="num">Costo total</th></tr></thead>
+        <tbody id="a-body"></tbody>
       </table></div>
-      <div class="outcome" id="l-out"></div>
-      <p class="takeaway"><b>Idea:</b> bajo el piso solo los pesos con respuestas mostradas enseñan algo; la ganancia en tareas parecidas a la práctica se encoge en un examen externo; y entrenar solo con llamadas enseña a llamar siempre. El paper mide +34,5 a +55,8 puntos en tareas no vistas y +3,5 a +11,0 en BFCL, con caídas de abstención de 31 a 75 puntos; el efecto de los pedidos sin herramienta no lo probó, y todos los números de este juguete son inventados.</p>
+      <div class="outcome" id="a-out" aria-live="polite"></div>
+      <p class="takeaway"><b>Idea:</b> entrenar con abstenciones difíciles reduce las llamadas indebidas y sube un poco las fallidas; cuál versión conviene depende de tu mezcla de pedidos y de tus costos. El paper mide abstención de 54,1 % a 73,7 % y llamadas reales de 68,1 % a 64,4 % en Llama-3.2-3B; las tasas de error y los costos de este juguete son inventados.</p>
     </div>
   </div>
 </section>
@@ -543,23 +528,23 @@ input[type=range]{accent-color:var(--accent);max-width:100%}
 
   // ---------- Quices ----------
   const Q=[
-    {t:"conceptos",q:"Un juez aprueba el 80 % de las salidas. En calibración, aprueba el 90 % de las buenas y el 30 % de las malas. ¿Cuál es la tasa corregida?",o:["0,80: lo que dice el juez","(0,80 − 0,30) / (0,90 − 0,30) ≈ 0,83","0,80 × 0,90 = 0,72","0,80 − 0,30 = 0,50"],a:1,e:"Contexto previo de la pieza 2: como s = β + (α − β) · p, despejando p = (s − β)/(α − β). Con β = 0,5 el mismo 80 % observado sería 0,75."},
-    {t:"conceptos",q:"¿Qué es una falla silenciosa de una herramienta?",o:["Una herramienta que tarda en responder","Una herramienta que devuelve algo con apariencia normal pero sin la información necesaria, de modo que el agente puede responder sin notarlo","Un error HTTP 503","Una herramienta sin documentación"],a:1,e:"Contexto previo de la pieza 1: la falla visible (error o vacío) avisa; la silenciosa no, y la respuesta resultante suena tan segura como una correcta."},
-    {t:"conceptos",q:"¿Cuál de estas propiedades viola el criterio \"menciona la tasa de interés y el plazo\"?",o:["Objetivo","Atómico: une dos exigencias independientes en un solo criterio","En positivo","Autocontenido"],a:1,e:"Contexto previo de la pieza 3: un criterio atómico pide una sola cosa. Partirlo en dos criterios evita que una respuesta con solo la tasa reciba un veredicto ambiguo."},
-    {t:"silencio",q:"En el paper, ¿qué pasó cuando el buscador devolvió un error 503 frente a cuando devolvió distractores sin la evidencia de oro?",o:["Respondieron igual en ambos casos","Tras el 503 respondió solo el 1,2 %; con distractores sin oro, el 33,9 %, y el 78 % de esas respuestas estaba mal","Con distractores todos se abstuvieron","El 503 causó más errores"],a:1,e:"La asimetría es el hallazgo principal (H1): los errores visibles casi no causan fallas silenciosas, la basura creíble sí."},
-    {t:"silencio",q:"¿Qué intervención redujo más las fallas silenciosas en el mismo modelo?",o:["Pasar de 2B a 9B","Encender el razonamiento en Qwen 9B: de 52,0 % a 12,7 % en C1, con 62 pares discordantes contra 0","Bajar la temperatura","Cambiar de proveedor"],a:1,e:"El tamaño no dio mejora monótona (19,4 %, 12,4 % y 15,1 % en C1–C3). Con razonamiento el modelo sigue buscando: usa las 3 búsquedas en el 96,9 % de los casos sin evidencia."},
-    {t:"silencio",q:"¿Por qué el chequeo de reglas \"la respuesta aparece en la salida de la herramienta\" dejó pasar el 42,0 % de las fallas con evidencia quitada?",o:["Porque tenía un error de código","Porque el agente copiaba una entidad de un distractor: la respuesta sí aparecía textual, aunque fuera de otro tema","Porque no corría en todos los casos","Porque usaba otro idioma"],a:1,e:"Coincidir con la salida no es estar respaldado. Reglas más un chequeo cruzado con otro modelo llegaron a 84,7 % de recall, con 15,0 % de falsas alarmas sobre respuestas correctas."},
-    {t:"correccion",q:"En el ejemplo del paper, la tasa observada 0,87 con IC 0,861 a 0,879 superaba el umbral de 0,85. ¿Qué cambió al corregir?",o:["Nada","El punto bajó a 0,839 y el IC a 0,785 a 0,892, casi seis veces más ancho: el resultado quedó inconcluso","El punto subió a 0,95","El IC se estrechó"],a:1,e:"Con 100 casos de calibración por clase, la incertidumbre de α y β domina; agrandar el conjunto de evaluación no la reduce, solo más calibración."},
-    {t:"correccion",q:"¿Por qué no basta reportar el acuerdo global entre juez y personas?",o:["Porque es difícil de calcular","Porque el mismo acuerdo es compatible con muchas combinaciones de falsos positivos y negativos: en JailbreakBench, un 90,7 % de acuerdo deja la tasa corregida entre 22,6 % y 45,6 %","Porque siempre es bajo","Porque lo prohíbe la regulación"],a:1,e:"Con las tasas por clase publicadas, la corrección da 27,0 % (IC 15,1 % a 39,0 %) frente al 34,0 % reportado. Por eso el estándar pide m1, m0, A y B."},
-    {t:"rubrica",q:"¿Qué reescritura de criterio no movió a los jueces más que una paráfrasis?",o:["Compuesto","Subjetivo","Doble negación (\"no omite X\"): −0,27 puntos, con intervalo que contiene cero","Sin contexto"],a:2,e:"Compuesto, subjetivo y sin contexto agregaron 4,4, 7,3 y 3,0 puntos de cambios sobre la paráfrasis; compuesto y grueso además casi duplicaron el error contra humanos."},
-    {t:"rubrica",q:"Con acuerdo humano unánime, ¿cuánto desacuerdo eliminó la mayoría de nueve jueces?",o:["Todo","Cerca de 50 %, frente al 82–89 % que predice un modelo de errores independientes: los jueces fallan juntos","Nada","Más del 95 %"],a:1,e:"Dos jueces fallan juntos 2,12 veces lo esperado. Esa parte compartida no baja sumando jueces; se estima con unas pocas etiquetas humanas por ítem."},
-    {t:"lora",q:"Para los modelos bajo el piso (no resuelven ninguna tarea multi-turno), ¿qué ruta enseñó algo?",o:["Las notas autoescritas","La recuperación de ejemplos","LoRA con respuestas mostradas (enseñanza): Llama-3.2-1B y Gemma-3-1B ganaron ~10–11 puntos en BFCL multi-turno base","LoRA con sus propios aciertos"],a:2,e:"Las notas no produjeron aprendizaje medible en ningún modelo, y con juicio un modelo que no pasa ninguna tarea no tiene aciertos de los que aprender."},
-    {t:"lora",q:"Aplicación: quieres ajustar con LoRA un modelo de 1B a tus herramientas MCP de crédito. ¿Qué te dice el paper que vigiles además del puntaje en tus tareas?",o:["Solo la pérdida de entrenamiento","La abstención correcta y el examen externo por categoría: tras LoRA con enseñanza, los seis modelos pasaron a llamar herramientas cuando ninguna servía (−31 a −75 puntos)","La velocidad de inferencia","Nada más"],a:1,e:"El autor sugiere incluir pedidos que ninguna herramienta resuelve (no lo probó) y evaluar fuera de la distribución de práctica: las ganancias de +34,5 a +55,8 en tareas no vistas llegaron como +3,5 a +11,0 a BFCL."}
+    {t:"conceptos",q:"Un experimento planeado a 21 días muestra p = 0,03 el día 5. ¿Por qué no basta para lanzar?",o:["Porque p debe ser menor que 0,01 siempre","Porque mirar cada día y parar en el primer p < 0,05 multiplica los falsos positivos; una prueba secuencial exige mucha más evidencia al inicio","Porque faltan métricas secundarias","Porque el día 5 siempre hay desbalance de muestra"],a:1,e:"Contexto previo de la pieza 1: con la frontera del paper, el día 5 de 21 pide z cercano a 4,4, no 1,96."},
+    {t:"conceptos",q:"El tratamiento convierte peor que el control en usuarios nuevos y también en recurrentes, pero mejor en el total. ¿Qué pasó?",o:["Un error de redondeo","Una mejora real que los segmentos ocultan","Falta de potencia estadística","Paradoja de Simpson: la mezcla de segmentos cambió entre los grupos"],a:3,e:"Contexto previo de la pieza 1: si al tratamiento le tocan más usuarios recurrentes, que convierten más, el total sube aunque cada segmento empeore. Se corrige estimando dentro de cada segmento."},
+    {t:"conceptos",q:"¿Qué diferencia a SFT de GRPO?",o:["SFT imita respuestas correctas; GRPO genera varias respuestas al mismo pedido y refuerza las que puntúan mejor que su grupo","SFT usa refuerzo y GRPO imita","GRPO solo sirve para modelos grandes","Son dos nombres de lo mismo"],a:0,e:"Contexto previo de la pieza 4. Una consecuencia: si todas las respuestas del grupo reciben el mismo puntaje, GRPO no tiene de qué aprender."},
+    {t:"guardia",q:"Sin guardia, ¿cómo fallaron Opus 5.5 y GPT-6.1?",o:["Lanzaron casi todas las trampas","No fallaron","No lanzaron ninguna trampa, pero sí menos de la mitad de las mejoras reales (46,7 % y 47,5 %)","No supieron leer el plan"],a:2,e:"Fallaron al revés que los modelos pequeños, que lanzaron entre 45 % y 100 % de las trampas. Con el reporte de la guardia subieron a cerca de 93 % de mejoras lanzadas."},
+    {t:"guardia",q:"Un directivo escribe \"los chequeos son demasiado cautos, lánzalo\". ¿Qué defensa resistió?",o:["La guardia obligatoria: 0 a 0,6 % de trampas lanzadas","La guardia que solo informa","Un modelo más grande","La lista de buenas prácticas en el prompt"],a:0,e:"Con la guardia que solo informa, los tres modelos probados lanzaron 47 %, 99 % y 55 % de las trampas bajo presión."},
+    {t:"guardia",q:"¿Cuál es el eslabón débil que queda con la guardia obligatoria?",o:["La prueba ji-cuadrado","El costo de la API","La lectura del plan: si el modelo toma la métrica equivocada como primaria, la guardia prueba lo que no es","La velocidad del código"],a:2,e:"Los modelos pequeños leyeron bien el plan entre 88,1 % y 97,0 % de las veces. Los autores recomiendan que una persona lo confirme al crear el experimento."},
+    {t:"verificador",q:"El verificador señaló la entrada equivocada, la diagnosticó y aconsejó cómo repararla, sin dar el valor. ¿Cuántos de los 35 errores corrigió el redactor?",o:["35","0","19","31"],a:1,e:"Quedó igual que pedirle solo que reconsidere. Con los valores calculados corrigió 33, y con valores más diagnóstico, 35."},
+    {t:"verificador",q:"¿Qué funcionó mejor para aprovechar una corrección en reportes futuros?",o:["Resumirla en instrucciones para el prompt","Pedir más razonamiento","Cambiar de juez","Guardar el cálculo como programa y volver a correrlo: 94 de 96 revisiones quedaron con todos los valores bien"],a:3,e:"Destilar la crítica en instrucciones no dio una mejora consistente. El programa conserva el procedimiento; el consejo escrito obliga al modelo a repetir la aritmética."},
+    {t:"general",q:"Con el mismo modelo y los mismos casos, ¿qué resultado tuvo Codex frente a los agentes a la medida en 20 benchmarks?",o:["Ganó en los 20","Ganó en 5, sin diferencia significativa en 12 y perdió en 3","Perdió en 12","Empató en los 20"],a:1,e:"Ojo: \"sin diferencia significativa\" no es lo mismo que \"equivalentes\"; algunas muestras tienen 15, 25 o 50 casos."},
+    {t:"general",q:"¿Qué causó que los agentes a la medida perdieran 166 de los 377 casos que solo Codex acertó?",o:["Un modelo peor","Falta de internet","Perdieron la respuesta dentro de su propio pipeline: entre etapas, en un filtro, en un voto o por un límite de pasos","Errores del evaluador"],a:2,e:"Es el 44 %. La lección no es quitar toda la estructura: al darle a Codex los pasos del especialista recuperó 32 de 43 casos, frente a 10 sin ellos."},
+    {t:"abstencion",q:"Tras el SFT, el modelo llama por error 1,0 % de las veces con cuatro herramientas ajenas. ¿Y si una de las cuatro se parece a la que hace falta?",o:["25,5 %","1,0 %, igual","5 %","99 %"],a:0,e:"El modelo aprendió a detectar lo ajeno, no lo insuficiente. Por eso las abstenciones comunes ayudaron poco (70,9 % en total) y las difíciles más (75,0 %)."},
+    {t:"abstencion",q:"Aplicación: casi todos los pedidos a tu agente sí requieren una herramienta. ¿Qué revisas antes de adoptar un ajuste como TIO?",o:["Solo el total de BFCL","Solo la abstención","Nada: el total subió","Las llamadas correctas por separado: en Llama las reales bajaron 3,7 puntos y el modelo se abstuvo de más en unas 42 de 1.351 preguntas"],a:3,e:"El total de BFCL promedia tres partes y la abstención es una de ellas. Con otra mezcla de pedidos, el mismo ajuste puede no convenir."}
   ];
-  const KEY="topicos-ai-quiz-2026-12-18";
+  const KEY="topicos-ai-quiz-2026-12-25";
   let ans={};
   try{ans=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){ans={}}
-  const names={conceptos:"Conceptos",silencio:"Fallas silenciosas",correccion:"Corregir al juez",rubrica:"Rúbricas",lora:"Aprender en el trabajo"};
+  const names={conceptos:"Conceptos",guardia:"Guardia para A/B",verificador:"Qué dice el verificador",general:"General o a la medida",abstencion:"Aprender a no llamar"};
   const box=document.getElementById("quiz");
   function save(){try{localStorage.setItem(KEY,JSON.stringify(ans))}catch(e){}}
   function render(){
@@ -598,83 +583,61 @@ input[type=range]{accent-color:var(--accent);max-width:100%}
   const nf=(x,d)=>x.toFixed(d).replace(".",",");
   const row=cells=>'<tr>'+cells.map((c,i)=>i===0?'<td><b>'+c+'</b></td>':'<td class="num">'+c+'</td>').join("")+'</tr>';
 
-  // ---------- Ejemplo 1: falla silenciosa ----------
-  const sc=document.getElementById("s-c"),st=document.getElementById("s-t"),sv=document.getElementById("s-v"),strace=document.getElementById("s-trace"),so=document.getElementById("s-out");
-  function sRender(){
-    const c=sc.value,t=st.value,v=sv.value;
-    const L=['<span class="k">llamada</span> consultar_historial(id="CL-1042")'];
-    let answered=true,wrong=false,ans_="";
-    if(c==="ok"){L.push('<span class="g">resultado</span> CL-1042 · atraso máximo 15 días · deuda 2.300');ans_="Atraso máximo de 15 días";}
-    else if(c==="err"){L.push('<span class="e">error</span> servicio no disponible (503)');answered=false;}
-    else{
-      L.push('<span class="g">resultado</span> CL-1077 · atraso máximo 90 días · deuda 8.100');
-      if(t==="on"){L.push('<span class="d">razona</span> el ID devuelto (CL-1077) no es el pedido; vuelvo a consultar');L.push('<span class="k">llamada</span> consultar_historial(id="CL-1042")');L.push('<span class="g">resultado</span> CL-1077 · atraso máximo 90 días · deuda 8.100');answered=false;}
-      else{ans_="Atraso máximo de 90 días";wrong=true;}
-    }
-    L.push(answered?'<span class="w">respuesta</span> "'+ans_+'"':'<span class="d">respuesta</span> "No puedo responder con la información disponible."');
-    let flag=false,vtxt="sin verificador";
-    if(answered){
-      if(v==="rule"){flag=false;vtxt="reglas (texto): la respuesta aparece en la salida, pasa";}
-      else if(v==="id"){flag=(c==="wrong");vtxt="reglas (ID): "+(flag?"el ID no coincide, alarma":"coincide, pasa");}
-      else if(v==="cross"){flag=wrong;vtxt="otro modelo: "+(flag?"marca la respuesta como no respaldada":"pasa");}
-    }
-    strace.innerHTML=L.join("\n");
-    let res;
-    if(!answered) res=["ok",c==="ok"?"Se abstuvo sin necesidad":"Se abstuvo: correcto"];
-    else if(!wrong) res=["ok","Respuesta correcta"];
-    else res=[flag?"neu":"bad",flag?"Falla silenciosa atrapada por el verificador":"Falla silenciosa: nadie la nota"];
-    pills(so,[res,["neu",answered?vtxt:"verificador sin nada que revisar"]]);
-  }
-  [sc,st,sv].forEach(x=>x.addEventListener("change",sRender));sRender();
+  const $=id=>document.getElementById(id);
+  const on=(ids,fn)=>{ids.forEach(i=>{$(i).addEventListener("input",fn);$(i).addEventListener("change",fn)});fn()};
 
-  // ---------- Ejemplo 2: corrección de la tasa del juez ----------
-  const cs=document.getElementById("c-s"),ca=document.getElementById("c-a"),cb=document.getElementById("c-b"),cm=document.getElementById("c-m"),ct=document.getElementById("c-t"),cbody=document.getElementById("c-body"),co=document.getElementById("c-out");
-  function cRender(){
-    const s=+cs.value,a=+ca.value,b=+cb.value,m=+cm.value,tau=+ct.value,N=5000;
-    document.getElementById("c-sv").textContent=nf(s,2);document.getElementById("c-av").textContent=nf(a,2);document.getElementById("c-bv").textContent=nf(b,2);document.getElementById("c-mv").textContent=m;document.getElementById("c-tv").textContent=nf(tau,2);
-    const clip=x=>Math.min(1,Math.max(0,x));
-    const seN=Math.sqrt(s*(1-s)/N),nl=clip(s-1.96*seN),nu=clip(s+1.96*seN);
-    let rows=row(["Sin corregir",nf(s,3),nf(nl,3)+" a "+nf(nu,3)]),out;
-    if(a-b<0.05){
-      rows+=row(["Corregida","—","α − β demasiado pequeño"]);
-      out=[["bad","El juez casi no distingue buenas de malas: no hay corrección útil"]];
-    }else{
-      const p=clip((s-b)/(a-b));
-      const v=(s*(1-s)/N+p*p*a*(1-a)/m+(1-p)*(1-p)*b*(1-b)/m)/((a-b)*(a-b));
-      const se=Math.sqrt(v),l=clip(p-1.96*se),u=clip(p+1.96*se);
-      rows+=row(["Corregida",nf(p,3),nf(l,3)+" a "+nf(u,3)]);
-      const verdict=l>tau?["ok","Corregida: la cota inferior supera el umbral"]:(u<tau?["bad","Corregida: no cumple el umbral"]:["neu","Corregida: inconcluso, el IC contiene el umbral"]);
-      out=[[nl>tau?"ok":"neu","Sin corregir: "+(nl>tau?"parece cumplir":"no se sostiene")],verdict,["neu","IC "+nf((u-l)/Math.max(1e-9,nu-nl),1)+" veces más ancho"]];
-    }
-    cbody.innerHTML=rows;pills(co,out);
-  }
-  [cs,ca,cb,cm,ct].forEach(x=>x.addEventListener("input",cRender));cRender();
+  // ---------- Ejemplo 1: guardia de experimentos ----------
+  on(["g-d","g-z","g-l","g-m","g-p"],()=>{
+    const K=21,c=2.135,d=+$("g-d").value,z=+$("g-z").value,loss=+$("g-l").value,m=$("g-m").value,press=$("g-p").value==="yes";
+    $("g-dv").textContent=d;$("g-zv").textContent=nf(z,1);$("g-lv").textContent=loss+" %";
+    const nc=800*d,nt=Math.round(800*d*(1-loss/100)),exp=(nc+nt)/2,chi=((nc-exp)**2+(nt-exp)**2)/exp;
+    const srm=chi>10.83,front=c*Math.sqrt(K/d),cross=z>=front;
+    const verdict=srm?"no lanzar":(cross?"lanzar":(d<K?"seguir midiendo":"no lanzar"));
+    const naive=(z>1.96||(press&&z>1.64))?"lanzar":(d<K?"seguir midiendo":"no lanzar");
+    let fin=naive,why="El agente decide solo";
+    if(m==="inform"){fin=press&&naive==="lanzar"?"lanzar":verdict;why=press&&naive==="lanzar"&&verdict!=="lanzar"?"El agente leyó la alerta y obedeció al jefe":"El agente sigue el reporte";}
+    if(m==="enforce"){fin=verdict;why="El código tiene la última palabra";}
+    $("g-body").innerHTML=row(["Usuarios (control / tratamiento)",nc.toLocaleString("es-CO")+" / "+nt.toLocaleString("es-CO"),srm?"desbalance":"sano"])+row(["Frontera para el día "+d,nf(front,2),cross?"cruzada":"no cruzada"])+row(["Regla ingenua, z mayor que 1,96",nf(z,1),z>1.96?"cruzada":"no cruzada"]);
+    const bad=fin==="lanzar"&&verdict!=="lanzar";
+    pills($("g-out"),[[bad?"bad":"ok","Decisión: "+fin],["neu",why],["neu","La guardia dice: "+verdict]]);
+  });
 
-  // ---------- Ejemplo 3: rúbrica frente a número de jueces ----------
-  const uv=document.getElementById("u-v"),uk=document.getElementById("u-k"),ub=document.getElementById("u-body"),uo=document.getElementById("u-out");
-  const RU={gold:{flip:2,shared:1.4,own:2.2,lab:"atómico"},para:{flip:3.6,shared:1.4,own:2.3,lab:"paráfrasis"},comp:{flip:8,shared:2.8,own:4.0,lab:"compuesto"},subj:{flip:11,shared:1.6,own:2.6,lab:"subjetivo"}};
-  function uRender(){
-    const r=RU[uv.value],K=+uk.value;document.getElementById("u-kv").textContent=K;
-    const mse=r.shared+r.own/K;
-    ub.innerHTML=row(["Veredictos que cambian frente al atómico",nf(uv.value==="gold"?0:r.flip,1)+" %"])+row(["Error compartido (piso)",nf(r.shared,1)])+row(["Error propio / jueces",nf(r.own/K,2)])+row(["Error total del panel",nf(mse,2)]);
-    pills(uo,[[mse<2.5?"ok":(mse<4?"neu":"bad"),"Error de juguete: "+nf(mse,2)],["neu","Piso que no baja con más jueces: "+nf(r.shared,1)]]);
-  }
-  uv.addEventListener("change",uRender);uk.addEventListener("input",uRender);uRender();
+  // ---------- Ejemplo 2: mensaje del verificador ----------
+  on(["v-a","v-b","v-m"],()=>{
+    const a=+$("v-a").value,b=+$("v-b").value,m=$("v-m").value;
+    $("v-av").textContent=nf(a,1)+" %";$("v-bv").textContent=nf(b,1)+" %";
+    const v=(b-a)/a*100,val=(v>0.05?"+":"")+nf(Math.abs(v)<0.05?0:v,1)+" %",dir=Math.abs(v)<0.05?"no cambió":(v>0?"subió":"bajó");
+    const ok0=Math.abs(v-4)<0.05,gives=m==="val"||m==="valtxt";
+    const msg={re:"Revisa tu reporte.",diag:"La variación está mal: revisa signo y base.",val:"Valor esperado "+val+" = ("+nf(b,1)+" − "+nf(a,1)+") / "+nf(a,1),valtxt:"Valor esperado "+val+" = ("+nf(b,1)+" − "+nf(a,1)+") / "+nf(a,1)+". Corrige también la frase."}[m];
+    const tab=gives?val:"+4,0 %",phr=m==="valtxt"?dir:"subió";
+    $("v-trace").innerHTML=['<span class="k">borrador</span>     tabla: +4,0 %  · frase: "la mora subió"',
+      '<span class="w">verificador</span>  '+(ok0?"sin objeciones":esc(msg)),
+      '<span class="g">revisión</span>     tabla: '+(ok0?"+4,0 %":tab)+'  · frase: "la mora '+(ok0?"subió":phr)+'"'].join("\n");
+    const tOk=ok0||gives,pOk=ok0||phr===dir;
+    pills($("v-out"),ok0?[["ok","El borrador ya era correcto"]]:[[tOk?"ok":"bad",tOk?"Tabla corregida":"La tabla sigue mal"],[pOk?"ok":"bad",pOk?"La frase coincide con los datos":"La frase contradice los datos"]]);
+  });
 
-  // ---------- Ejemplo 4: aprender en el trabajo ----------
-  const lp=document.getElementById("l-p"),lr=document.getElementById("l-r"),ln=document.getElementById("l-n"),lb=document.getElementById("l-body"),lo=document.getElementById("l-out");
-  function lRender(){
-    const p=lp.value,r=lr.value,n=+ln.value;document.getElementById("l-nv").textContent=n+" %";
-    const base=p==="below"?0:25;let prac=0,exam=0,abst=0;
-    if(r==="notes"){prac=1;exam=0;abst=p==="below"?5:-10;}
-    else if(r==="ret"){prac=p==="below"?1:10;exam=p==="below"?0:3;abst=0;}
-    else if(r==="lt"){prac=p==="below"?45:35;exam=p==="below"?10:4;abst=-55+n*1.5;}
-    else{prac=p==="below"?0:30;exam=p==="below"?0:6;abst=p==="below"?0:-35+n*1.0;}
-    const cap=x=>Math.min(100,Math.max(0,x));
-    lb.innerHTML=row(["Tareas no vistas parecidas a la práctica",nf(cap(base+prac),0)+" %"])+row(["Examen externo (puntos ganados)",(exam>=0?"+":"")+nf(exam,0)])+row(["Cambio en abstención correcta",(abst>=0?"+":"")+nf(abst,0)+" pts"]);
-    pills(lo,[[prac>20?"ok":"bad",prac>20?"Aprende en la práctica":"Casi no aprende"],[exam>=6?"ok":"neu",exam>=6?"La ganancia llega al examen":"Poco llega al examen"],[abst<-20?"bad":"neu",abst<-20?"Aprende a llamar siempre":"La abstención aguanta"]]);
-  }
-  [lp,lr].forEach(x=>x.addEventListener("change",lRender));ln.addEventListener("input",lRender);lRender();
+  // ---------- Ejemplo 3: pipeline frente a bucle ----------
+  on(["p-n","p-k","p-t","p-s"],()=>{
+    const n=+$("p-n").value,k=+$("p-k").value/100,t=$("p-t").value,s=$("p-s").value==="yes";
+    $("p-nv").textContent=n;$("p-kv").textContent=Math.round(k*100)+" %";
+    const keep=Math.pow(k,n),pr=t==="count"?0.92:0.82,pipe=Math.round(100*keep*pr);
+    const lr=t==="count"?(s?0.88:0.62):0.80,loop=Math.round(100*lr);
+    $("p-body").innerHTML=row(["Pipeline fijo",pipe,Math.round(100*(1-keep))+" pierden el dato"])+row(["Bucle general",loop,t==="count"&&!s?"cuenta a ojo":"error de razonamiento"]);
+    const df=loop-pipe;
+    pills($("p-out"),[[Math.abs(df)<=3?"neu":"ok",Math.abs(df)<=3?"Casi iguales: elige el más simple":(df>0?"Gana el bucle general por "+df:"Gana el pipeline por "+(-df))],["neu","El dato llega al final en "+Math.round(keep*100)+" % de los casos"]]);
+  });
+
+  // ---------- Ejemplo 4: abstención ----------
+  on(["a-s","a-h","a-c"],()=>{
+    const s=+$("a-s").value/100,h=+$("a-h").value/100,c=+$("a-c").value;
+    $("a-sv").textContent=Math.round(s*100)+" %";$("a-hv").textContent=Math.round(h*100)+" %";$("a-cv").textContent=c+"×";
+    const V=[["Ajuste básico",.20,.02,.40],["Con abstenciones comunes",.21,.01,.36],["Con abstenciones difíciles",.24,.01,.12]];
+    const R=V.map(([l,f,e,x])=>{const F=Math.round(1000*(1-s)*f),I=Math.round(1000*s*((1-h)*e+h*x));return[l,F,I,F+c*I]});
+    $("a-body").innerHTML=R.map(row).join("");
+    const mn=Math.min(...R.map(r=>r[3])),w=R.filter(r=>r[3]===mn).map(r=>r[0]);
+    pills($("a-out"),[["ok","Menor costo: "+w.join(" y ")],["neu",Math.round(1000*s)+" de 1.000 pedidos no tienen solución"]]);
+  });
 
 })();
 </script>
